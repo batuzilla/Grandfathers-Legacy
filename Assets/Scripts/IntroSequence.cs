@@ -73,8 +73,18 @@ public class IntroSequence : MonoBehaviour
     IEnumerator Start()
     {
         if (spawner == null) spawner = FindFirstObjectByType<WaveSpawner>();
+
+        // Açık dünyadan dönüş: giriş sahneleri tekrar oynamaz, yerdeki yay/ok zaten alınmıştır.
+        // Dalgaları CastleState kaldığı yerden başlatır.
+        if (GameState.IntroDone)
+        {
+            foreach (var item in throwItems) if (item != null) Destroy(item);
+            yield break;
+        }
+
         if (skipIntro)
         {
+            GameState.IntroDone = true;
             if (spawner != null) spawner.BeginWave();
             yield break;
         }
@@ -125,6 +135,7 @@ public class IntroSequence : MonoBehaviour
 
         yield return BearScene(playerGo, controller, body, animator);
 
+        GameState.IntroDone = true;
         if (spawner != null) spawner.BeginWave();
     }
 
@@ -182,7 +193,7 @@ public class IntroSequence : MonoBehaviour
         return go.transform;
     }
 
-    Transform CreateDede()
+    public Transform CreateDede()
     {
         var go = new GameObject("Dede");
         go.transform.position = doorPos;
@@ -199,7 +210,7 @@ public class IntroSequence : MonoBehaviour
         return go.transform;
     }
 
-    IEnumerator Walk(Transform t, Vector2 to, float speed)
+    public IEnumerator Walk(Transform t, Vector2 to, float speed)
     {
         while (Vector2.Distance(t.position, to) > 0.05f)
         {

@@ -57,6 +57,8 @@ public class BossAnimator : MonoBehaviour
 
     void LateUpdate()
     {
+        if (health != null && health.IsDead) return;   // ölüm animasyonunu HitFeedback oynatır
+
         Vector2 pos = transform.position;
         float speed = rb != null ? rb.linearVelocity.magnitude : (pos - lastPos).magnitude / Mathf.Max(Time.deltaTime, 0.0001f);
         lastPos = pos;

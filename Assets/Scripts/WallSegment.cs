@@ -6,6 +6,9 @@ public class WallSegment : MonoBehaviour
 {
     public Sprite[] crackOverlays;
     public Sprite brokenSprite;
+    [Tooltip("Kırılınca moloz: intactSprites[i] görünümlü duvar rubbleSprites[i] olur")]
+    public Sprite[] intactSprites;
+    public Sprite[] rubbleSprites;
     public Color damagedTint = new Color(0.6f, 0.6f, 0.6f);
     public GameObject dustPrefab;
     public float hitInterval = 0.5f;
@@ -54,6 +57,7 @@ public class WallSegment : MonoBehaviour
         if (Time.time < nextHitTime) return;
         nextHitTime = Time.time + hitInterval;
         health.TakeDamage(damage);
+        GameFx.Smoke((Vector2)transform.position + Random.insideUnitCircle * 0.3f, 0.45f);
     }
 
     public void Repair()
@@ -77,6 +81,14 @@ public class WallSegment : MonoBehaviour
         {
             health.Heal(health.maxHealth);
         }
+    }
+
+    Sprite RubbleFor(Sprite intact)
+    {
+        if (intactSprites != null && rubbleSprites != null)
+            for (int i = 0; i < intactSprites.Length && i < rubbleSprites.Length; i++)
+                if (intactSprites[i] == intact) return rubbleSprites[i];
+        return brokenSprite;
     }
 
     void OnHit(float current, float max)
@@ -105,12 +117,15 @@ public class WallSegment : MonoBehaviour
         crackSr.enabled = false;
         sr.color = Color.white;
 
-        if (brokenSprite != null) sr.sprite = brokenSprite;
+        Sprite rubble = RubbleFor(intactSprite);
+        if (rubble != null) sr.sprite = rubble;
         else sr.enabled = false;
 
         var bar = transform.Find("HealthBar");
         if (bar != null) bar.gameObject.SetActive(false);
 
         if (dustPrefab != null) Instantiate(dustPrefab, transform.position, Quaternion.identity);
+        else GameFx.Smoke(transform.position, 1.1f);
+        GameFx.Shake(0.15f);
     }
 }

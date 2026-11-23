@@ -107,6 +107,7 @@ public class MainMenu : MonoBehaviour
     void Play()
     {
         Click();
+        GameState.NewGame();
         SceneManager.LoadScene(gameScene);
     }
 

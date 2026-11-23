@@ -20,10 +20,13 @@ public class PlayerDeath : MonoBehaviour
         health.OnDied -= Die;
     }
 
+#if UNITY_EDITOR
+    // Test kısayolu: sadece Unity editöründe çalışır, build'de yok.
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.K)) health.TakeDamage(10f);
     }
+#endif
 
     void Die()
     {

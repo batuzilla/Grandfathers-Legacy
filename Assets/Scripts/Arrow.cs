@@ -7,6 +7,7 @@ public class Arrow : MonoBehaviour
     public float damage = 20f;
     public float lifetime = 3f;
     public float spriteAngleOffset = 0f;
+    public float knockback = 4f;
 
     Rigidbody2D rb;
 
@@ -22,10 +23,16 @@ public class Arrow : MonoBehaviour
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.isTrigger) return;
-        if (other.GetComponent<Enemy>() == null) return;
+        var enemy = other.GetComponent<Enemy>();
+        if (enemy == null) return;
 
         var health = other.GetComponent<Health>();
         if (health != null) health.TakeDamage(damage);
+
+        // Vuruş efekti: çarpma noktasında kıvılcım + düşmanı okun yönünde it
+        Vector2 dir = rb != null ? rb.linearVelocity.normalized : (Vector2)transform.right;
+        GameFx.HitSpark(other.ClosestPoint(transform.position));
+        enemy.Knockback(dir * knockback);
 
         Destroy(gameObject);
     }

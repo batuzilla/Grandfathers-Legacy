@@ -17,6 +17,9 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        // Duraklatılmışken input okuma (karakter yön değiştirmesin).
+        if (Time.timeScale == 0f) return;
+
         float moveX = Input.GetAxisRaw("Horizontal");
         float moveY = Input.GetAxisRaw("Vertical");
 

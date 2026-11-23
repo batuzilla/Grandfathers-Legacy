@@ -27,9 +27,11 @@ public class WeaponAim : MonoBehaviour
     public float upRotation = 90f;
 
     private Vector2 lastFacingDirection = Vector2.down;
+    private PlayerController controller;
 
     void Start()
     {
+        controller = GetComponentInParent<PlayerController>();
         bowSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (bowSpriteRenderer != null)
         {
@@ -42,6 +44,10 @@ public class WeaponAim : MonoBehaviour
 
     void Update()
     {
+        // Duraklatılmışken veya cutscene'de (oyuncu kilitliyken) yay dönmesin.
+        if (Time.timeScale == 0f) return;
+        if (controller != null && !controller.enabled) return;
+
         float moveX = Input.GetAxisRaw("Horizontal");
         float moveY = Input.GetAxisRaw("Vertical");
 

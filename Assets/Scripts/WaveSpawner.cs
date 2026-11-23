@@ -35,6 +35,13 @@ public class WaveSpawner : MonoBehaviour
     public System.Action OnWaveStarted;
     public System.Action OnWaveEnded;
     public System.Action OnAllWavesDone;
+    public System.Action OnBossDefeated;
+
+    [Header("Boss sonrası")]
+    [Tooltip("Açıksa boss ölünce oyun bitmez; hikaye oynar ve dalgalar sürer (Final 1)")]
+    public bool continueAfterBoss = true;
+    // Hikaye sahnesi oynarken dalga geri sayımını durdurmak için
+    public bool HoldWaves { get; set; }
 
     public int WaveNumber { get; private set; }
     public bool WaveActive { get; private set; }
@@ -55,7 +62,23 @@ public class WaveSpawner : MonoBehaviour
     {
         if (Started) return;
         Started = true;
-        StartCoroutine(Run());
+        StartCoroutine(Run(startDelay));
+    }
+
+    // Kaleye dönüşte: kaldığı dalgadan devam et (lastWave bitmiş sayılır)
+    public void ResumeAt(int lastWave, float delay)
+    {
+        if (Started) return;
+        Started = true;
+        WaveNumber = lastWave;
+        StartCoroutine(Run(delay));
+    }
+
+    // Boss ölünce sürünün geri kalanı dağılır (duman olup kaybolur, altınları kalır).
+    void ScatterSurvivors()
+    {
+        foreach (var e in Enemy.All.ToArray())
+            if (e != null && !e.IsDead) e.GetComponent<Health>().TakeDamage(99999f);
     }
 
     IEnumerator Countdown(float seconds)
@@ -63,15 +86,16 @@ public class WaveSpawner : MonoBehaviour
         BreakTimeLeft = seconds;
         while (BreakTimeLeft > 0f)
         {
+            if (HoldWaves) { yield return null; continue; }
             BreakTimeLeft -= Time.deltaTime;
             yield return null;
         }
         BreakTimeLeft = 0f;
     }
 
-    IEnumerator Run()
+    IEnumerator Run(float firstDelay)
     {
-        yield return Countdown(startDelay);
+        yield return Countdown(firstDelay);
 
         while (true)
         {
@@ -101,9 +125,20 @@ public class WaveSpawner : MonoBehaviour
             {
                 WaveActive = false;
                 BossWave = false;
+                bossDown = false;
+                ScatterSurvivors();
                 OnWaveEnded?.Invoke();
-                OnAllWavesDone?.Invoke();
-                yield break;
+                OnBossDefeated?.Invoke();
+                if (!continueAfterBoss)
+                {
+                    OnAllWavesDone?.Invoke();
+                    yield break;
+                }
+                // Hikaye bitene kadar bekle, sonra normal dalgalara devam
+                yield return null;
+                while (HoldWaves) yield return null;
+                yield return Countdown(breakTime);
+                continue;
             }
 
             WaveActive = false;

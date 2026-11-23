@@ -1,7 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
+// Duvarlar WallBuilder.Awake'te kayıt olduğu için Pathfinder'ın Awake'i (origin ayarı) önce çalışmalı.
+[DefaultExecutionOrder(-100)]
 public class Pathfinder : MonoBehaviour
 {
     public static Pathfinder Instance { get; private set; }
@@ -9,7 +12,14 @@ public class Pathfinder : MonoBehaviour
 
     public bool Ready { get; private set; }
 
+    // Yol bulma ızgarası bu tilemap'in karolarıyla birebir hizalanır.
+    // Böylece kırık bir duvarın deliği tam bir hücreye denk gelir ve ayılar ortasından geçer.
+    public Tilemap alignTo;
+    static Vector2 origin;   // hücre sınırlarının dünya koordinatındaki kesirli kayması
+
     public LayerMask blockedMask;
+    [Tooltip("Bu tilemap'lerde çarpışmalı karo olan hücreler de dolu sayılır (ör. köşe kuleleri)")]
+    public Tilemap[] solidTilemaps;
     public Vector2Int min = new Vector2Int(-30, -22);
     public Vector2Int max = new Vector2Int(30, 22);
     public float checkSize = 1.3f;
@@ -22,11 +32,12 @@ public class Pathfinder : MonoBehaviour
     static void ResetStatics()
     {
         WallCells.Clear();
+        origin = Vector2.zero;
     }
 
     public static Vector2Int WorldCell(Vector2 p)
     {
-        return new Vector2Int(Mathf.FloorToInt(p.x), Mathf.FloorToInt(p.y));
+        return new Vector2Int(Mathf.FloorToInt(p.x - origin.x), Mathf.FloorToInt(p.y - origin.y));
     }
 
     public static void AddWall(Vector2 pos) { WallCells.Add(WorldCell(pos)); }
@@ -35,6 +46,14 @@ public class Pathfinder : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        SetOrigin(alignTo);
+    }
+
+    public static void SetOrigin(Tilemap map)
+    {
+        if (map == null) { origin = Vector2.zero; return; }
+        Vector3 o = map.CellToWorld(Vector3Int.zero);
+        origin = new Vector2(o.x - Mathf.Floor(o.x), o.y - Mathf.Floor(o.y));
     }
 
     IEnumerator Start()
@@ -52,20 +71,33 @@ public class Pathfinder : MonoBehaviour
         for (int y = 0; y < h; y++)
             for (int x = 0; x < w; x++)
             {
-                Vector2 c = new Vector2(min.x + x + 0.5f, min.y + y + 0.5f);
-                blocked[y * w + x] = Physics2D.OverlapBox(c, size, 0f, blockedMask) != null;
+                Vector2 c = new Vector2(min.x + x + 0.5f, min.y + y + 0.5f) + origin;
+                blocked[y * w + x] = Physics2D.OverlapBox(c, size, 0f, blockedMask) != null || SolidTileAt(c);
             }
         Ready = true;
     }
 
+    bool SolidTileAt(Vector2 world)
+    {
+        if (solidTilemaps == null) return false;
+        foreach (var tm in solidTilemaps)
+        {
+            if (tm == null) continue;
+            var cell = tm.WorldToCell(world);
+            if (tm.HasTile(cell) && tm.GetColliderType(cell) != Tile.ColliderType.None) return true;
+        }
+        return false;
+    }
+
     Vector2Int ToCell(Vector2 p)
     {
-        return new Vector2Int(Mathf.FloorToInt(p.x) - min.x, Mathf.FloorToInt(p.y) - min.y);
+        Vector2Int c = WorldCell(p);
+        return new Vector2Int(c.x - min.x, c.y - min.y);
     }
 
     Vector2 ToWorld(int id)
     {
-        return new Vector2(min.x + id % w + 0.5f, min.y + id / w + 0.5f);
+        return new Vector2(min.x + id % w + 0.5f, min.y + id / w + 0.5f) + origin;
     }
 
     bool InBounds(int x, int y)
@@ -83,22 +115,35 @@ public class Pathfinder : MonoBehaviour
         return WallCells.Contains(new Vector2Int(min.x + x, min.y + y));
     }
 
-    Vector2Int NearestFree(Vector2Int c)
+    // Hedef hücre doluysa en yakın boş hücreyi bulur (wallsBlock: duvar hücreleri de dolu sayılır).
+    Vector2Int NearestFree(Vector2Int c, bool wallsBlock)
     {
         for (int r = 1; r <= 5; r++)
+        {
+            Vector2Int best = c;
+            float bestD = float.MaxValue;
             for (int dy = -r; dy <= r; dy++)
                 for (int dx = -r; dx <= r; dx++)
-                    if (Free(c.x + dx, c.y + dy)) return new Vector2Int(c.x + dx, c.y + dy);
+                {
+                    if (Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dy)) != r) continue;
+                    int x = c.x + dx, y = c.y + dy;
+                    if (!Free(x, y) || (wallsBlock && IsWall(x, y))) continue;
+                    float d = dx * dx + dy * dy;
+                    if (d < bestD) { bestD = d; best = new Vector2Int(x, y); }
+                }
+            if (bestD < float.MaxValue) return best;
+        }
         return c;
     }
 
-    public List<Vector2> FindPath(Vector2 from, Vector2 to)
+    // wallsBlock: askerler duvarları kırmaz, etrafından dolaşır.
+    public List<Vector2> FindPath(Vector2 from, Vector2 to, bool wallsBlock = false)
     {
         if (!Ready) return null;
         Vector2Int s = ToCell(from);
         Vector2Int g = ToCell(to);
         if (!InBounds(s.x, s.y) || !InBounds(g.x, g.y)) return null;
-        if (!Free(g.x, g.y)) g = NearestFree(g);
+        if (!Free(g.x, g.y) || (wallsBlock && IsWall(g.x, g.y))) g = NearestFree(g, wallsBlock);
 
         int n = w * h;
         int goalId = g.y * w + g.x;
@@ -130,6 +175,7 @@ public class Pathfinder : MonoBehaviour
                     if (dx == 0 && dy == 0) continue;
                     int nx = cx + dx, ny = cy + dy;
                     if (!Free(nx, ny)) continue;
+                    if (wallsBlock && IsWall(nx, ny)) continue;
 
                     bool diagonal = dx != 0 && dy != 0;
                     if (diagonal)

@@ -41,8 +41,28 @@ public class InventoryController : MonoBehaviour
         pop = new float[slotCount];
     }
 
+    // Sahne değişirken envanteri GameState'e yaz
+    public void SaveTo()
+    {
+        GameState.Inventory = (Sprite[])items.Clone();
+        GameState.InventoryCounts = (int[])counts.Clone();
+        GameState.InventorySelected = selected;
+    }
+
+    void RestoreFromState()
+    {
+        if (GameState.Inventory == null) return;
+        for (int i = 0; i < slotCount && i < GameState.Inventory.Length; i++)
+        {
+            items[i] = GameState.Inventory[i];
+            counts[i] = GameState.InventoryCounts != null && i < GameState.InventoryCounts.Length ? GameState.InventoryCounts[i] : 1;
+        }
+        selected = Mathf.Clamp(GameState.InventorySelected, 0, slotCount - 1);
+    }
+
     void Start()
     {
+        RestoreFromState();
         BuildUI();
         for (int i = 0; i < slotCount; i++) RefreshSlot(i);
         UpdateEquippedItem();
@@ -97,6 +117,9 @@ public class InventoryController : MonoBehaviour
 
     void HandleInput()
     {
+        // Market/pause açıkken tekerlek market listesini kaydırır, slot değişmesin.
+        if (Time.timeScale == 0f) return;
+
         float scroll = Input.GetAxis("Mouse ScrollWheel");
         if (scroll > 0f) SelectSlot((selected - 1 + slotCount) % slotCount);
         else if (scroll < 0f) SelectSlot((selected + 1) % slotCount);

@@ -61,29 +61,40 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.0.60f1-x86_64\Editor\Data\Tools\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Scripts\Core\CastleState.cs" />
+    <Compile Include="Assets\Scripts\FX\DropShadow.cs" />
     <Compile Include="Assets\Scripts\Menu\MainMenu.cs" />
+    <Compile Include="Assets\Scripts\Core\CameraBounds.cs" />
     <Compile Include="Assets\Scripts\IntroSequence.cs" />
     <Compile Include="Assets\Scripts\Pathfinder.cs" />
     <Compile Include="Assets\Scripts\GateController.cs" />
     <Compile Include="Assets\Scripts\PlayerBowPose.cs" />
     <Compile Include="Assets\Scripts\World\ButterflyFlutter.cs" />
     <Compile Include="Assets\Scripts\WallBuilder.cs" />
+    <Compile Include="Assets\Scripts\World\WorldBearSpawner.cs" />
     <Compile Include="Assets\Scripts\World\RiseAndFade.cs" />
     <Compile Include="Assets\Scripts\WaveSpawner.cs" />
     <Compile Include="Assets\Story\DialogueUI.cs" />
     <Compile Include="Assets\Scripts\PlayerController.cs" />
     <Compile Include="Assets\Scripts\Shop\WaveHUD.cs" />
     <Compile Include="Assets\Scripts\BowShooter.cs" />
+    <Compile Include="Assets\Scripts\World\WorldDeath.cs" />
     <Compile Include="Assets\Scripts\Shop\ShopStation.cs" />
+    <Compile Include="Assets\Scripts\FX\GameFx.cs" />
+    <Compile Include="Assets\Scripts\Core\SpawnPoint.cs" />
     <Compile Include="Assets\Story\HouseUI.cs" />
     <Compile Include="Assets\Scripts\Menu\EditorClipFinder.cs" />
     <Compile Include="Assets\Scripts\Enemy.cs" />
     <Compile Include="Assets\Scripts\CoinUI.cs" />
     <Compile Include="Assets\Scripts\ItemPickup.cs" />
+    <Compile Include="Assets\Scripts\Core\SceneTravel.cs" />
+    <Compile Include="Assets\Scripts\Core\SceneExit.cs" />
+    <Compile Include="Assets\Scripts\Core\GameState.cs" />
     <Compile Include="Assets\Scripts\BossAnimator.cs" />
     <Compile Include="Assets\Scripts\World\DirectionalSheetAnimator.cs" />
     <Compile Include="Assets\Scripts\Menu\AudioManager.cs" />
     <Compile Include="Assets\Scripts\Story\GameOverUI.cs" />
+    <Compile Include="Assets\Scripts\FX\HitFeedback.cs" />
     <Compile Include="Assets\Scripts\WallSegment.cs" />
     <Compile Include="Assets\Scripts\CoinDrop.cs" />
     <Compile Include="Assets\Story\TutorialSequence.cs" />
@@ -98,10 +109,15 @@
     <Compile Include="Assets\Scripts\Coin.cs" />
     <Compile Include="Assets\Scripts\PlayerDeath.cs" />
     <Compile Include="Assets\Scripts\World\SheetUtil.cs" />
+    <Compile Include="Assets\Scripts\FX\FloatingText.cs" />
+    <Compile Include="Assets\Scripts\Soldiers\Soldier.cs" />
+    <Compile Include="Assets\Story\AfterBossSequence.cs" />
     <Compile Include="Assets\Scripts\WeaponAim.cs" />
     <Compile Include="Assets\Scripts\Menu\GameAudio.cs" />
     <Compile Include="Assets\Scripts\Arrow.cs" />
     <Compile Include="Assets\Scripts\Menu\MenuUI.cs" />
+    <Compile Include="Assets\Scripts\Soldiers\SoldierManager.cs" />
+    <Compile Include="Assets\Scripts\Core\Notice.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\Sprites\Ninja Adventure - Asset Pack\LICENSE.txt" />
@@ -601,6 +617,10 @@
     </Reference>
     <Reference Include="System.Runtime.CompilerServices.Unsafe">
       <HintPath>Library\PackageCache\com.unity.collections@aea9d3bd5e19\Unity.Collections.Tests\System.Runtime.CompilerServices.Unsafe\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>Library\PackageCache\com.unity.nuget.newtonsoft-json@74deb55db2a0\Runtime\Newtonsoft.Json.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="netstandard">
@@ -1227,6 +1247,10 @@
       <HintPath>Library\ScriptAssemblies\Unity.Rendering.LightTransport.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="MCPForUnity.Runtime">
+      <HintPath>Library\ScriptAssemblies\MCPForUnity.Runtime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.VisualScripting.Core">
       <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.Core.dll</HintPath>
       <Private>False</Private>
@@ -1281,6 +1305,10 @@
     </Reference>
     <Reference Include="Unity.Multiplayer.Center.Common">
       <HintPath>Library\ScriptAssemblies\Unity.Multiplayer.Center.Common.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MCPForUnity.Editor">
+      <HintPath>Library\ScriptAssemblies\MCPForUnity.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.VisualScripting.Flow.Editor">

@@ -34,13 +34,23 @@ public class HealthBar : MonoBehaviour
         Refresh(health.Current, health.maxHealth);
     }
 
-    void Build()
+    // Tüm can barları aynı 1x1 beyaz sprite'ı paylaşır (her düşman için yeni texture üretmiyoruz).
+    static Sprite sharedSprite;
+
+    static Sprite GetSprite()
     {
+        if (sharedSprite != null) return sharedSprite;
         var tex = new Texture2D(1, 1);
         tex.SetPixel(0, 0, Color.white);
         tex.Apply();
         tex.filterMode = FilterMode.Point;
-        var sprite = Sprite.Create(tex, new Rect(0, 0, 1, 1), new Vector2(0f, 0.5f), 1f);
+        sharedSprite = Sprite.Create(tex, new Rect(0, 0, 1, 1), new Vector2(0f, 0.5f), 1f);
+        return sharedSprite;
+    }
+
+    void Build()
+    {
+        var sprite = GetSprite();
 
         root = new GameObject("HealthBar").transform;
         root.SetParent(transform, false);

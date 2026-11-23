@@ -102,6 +102,7 @@ public class GameAudio : MonoBehaviour
         {
             houseSfxTime = Time.time;
             AudioManager.Play(houseHitSfx, 0.9f);
+            GameFx.Shake(0.08f);
         }
         houseLast = current;
     }

@@ -5,6 +5,13 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class Enemy : MonoBehaviour
 {
+    // Askerler hedef ararken bu listeye bakar.
+    public static readonly List<Enemy> All = new List<Enemy>();
+    public bool IsDead { get { return health == null || health.IsDead; } }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetAll() { All.Clear(); }
+
     public float moveSpeed = 2f;
     public float detectRange = 5f;
     public float attackRange = 0.8f;
@@ -17,6 +24,20 @@ public class Enemy : MonoBehaviour
     public float slotSpread = 2.5f;
 
     public Transform castleTarget;
+
+    [Header("Geri tepme")]
+    [Range(0f, 1f)] public float knockbackResist = 0f;   // boss: 0.8
+    public float strikeShake = 0f;                        // boss vurunca ekran sarsıntısı
+
+    float knockUntil;
+    Vector2 knockVelocity;
+
+    [Header("Açık dünya: hedef yokken dolaş")]
+    public float wanderRadius = 0f;      // 0 = dolaşma yok (kale ayıları)
+    public float wanderSpeedFactor = 0.4f;
+    Vector2 home;
+    Vector2 wanderPoint;
+    float nextWanderTime;
 
     Transform player;
     Health health;
@@ -33,6 +54,12 @@ public class Enemy : MonoBehaviour
     float unstuckUntil;
     Vector2 unstuckDir;
     float lastWallHitTime = -10f;
+    Health playerHealth;
+
+    // Tüm düşmanların paylaştığı sabit diziler: her fizik adımında yeni dizi (çöp) üretmemek için.
+    static readonly Collider2D[] overlapBuffer = new Collider2D[32];
+    static readonly RaycastHit2D[] castBuffer = new RaycastHit2D[16];
+    static ContactFilter2D noFilter = new ContactFilter2D { useTriggers = true };
 
     void Awake()
     {
@@ -45,19 +72,23 @@ public class Enemy : MonoBehaviour
     void Start()
     {
         var p = GameObject.FindGameObjectWithTag("Player");
-        if (p != null) player = p.transform;
+        if (p != null) { player = p.transform; playerHealth = p.GetComponent<Health>(); }
         nextRepathTime = Time.time + Random.Range(0f, repathInterval);
         slotOffset = Random.insideUnitCircle * slotSpread;
         lastCheckPos = rb.position;
+        home = rb.position;
+        wanderPoint = home;
     }
 
     void OnEnable()
     {
+        All.Add(this);
         health.OnDied += Die;
     }
 
     void OnDisable()
     {
+        All.Remove(this);
         health.OnDied -= Die;
     }
 
@@ -65,10 +96,17 @@ public class Enemy : MonoBehaviour
     {
         if (health.IsDead) return;
 
+        // Okla vurulunca kısa süre geriye savrul
+        if (Time.time < knockUntil)
+        {
+            rb.linearVelocity = knockVelocity;
+            return;
+        }
+
         Transform target = ChooseTarget();
         if (target == null)
         {
-            rb.linearVelocity = Vector2.zero;
+            Wander();
             return;
         }
 
@@ -106,12 +144,30 @@ public class Enemy : MonoBehaviour
         if (sr != null && Mathf.Abs(dir.x) > 0.01f) sr.flipX = dir.x < 0;
     }
 
+    // Hedef yokken yuvasının çevresinde yavaşça dolaşır, ara ara durur.
+    void Wander()
+    {
+        if (wanderRadius <= 0f) { rb.linearVelocity = Vector2.zero; return; }
+
+        if (Time.time >= nextWanderTime || Vector2.Distance(rb.position, wanderPoint) < 0.3f)
+        {
+            nextWanderTime = Time.time + Random.Range(2.5f, 5f);
+            wanderPoint = Random.value < 0.35f ? rb.position : home + Random.insideUnitCircle * wanderRadius;
+        }
+
+        Vector2 to = wanderPoint - rb.position;
+        if (to.magnitude < 0.3f) { rb.linearVelocity = Vector2.zero; return; }
+        Vector2 dir = (to.normalized + Separation() * separationStrength).normalized;
+        rb.linearVelocity = dir * moveSpeed * wanderSpeedFactor;
+    }
+
     bool TryHitWall(Vector2 dir)
     {
-        var hits = Physics2D.CircleCastAll(rb.position, 0.2f, dir, wallReach);
-        foreach (var hit in hits)
+        int n = Physics2D.CircleCast(rb.position, 0.2f, dir, noFilter, castBuffer, wallReach);
+        SortByDistance(castBuffer, n);
+        for (int i = 0; i < n; i++)
         {
-            var col = hit.collider;
+            var col = castBuffer[i].collider;
             if (col.gameObject == gameObject || col.isTrigger) continue;
             if (col.GetComponent<Enemy>() != null) continue;
 
@@ -129,6 +185,17 @@ public class Enemy : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    static void SortByDistance(RaycastHit2D[] hits, int count)
+    {
+        for (int i = 1; i < count; i++)
+        {
+            var h = hits[i];
+            int j = i - 1;
+            while (j >= 0 && hits[j].distance > h.distance) { hits[j + 1] = hits[j]; j--; }
+            hits[j + 1] = h;
+        }
     }
 
     void RecalculatePath(Vector2 targetPos)
@@ -172,9 +239,10 @@ public class Enemy : MonoBehaviour
     Vector2 Separation()
     {
         Vector2 push = Vector2.zero;
-        var hits = Physics2D.OverlapCircleAll(rb.position, separationRadius);
-        foreach (var h in hits)
+        int n = Physics2D.OverlapCircle(rb.position, separationRadius, noFilter, overlapBuffer);
+        for (int i = 0; i < n; i++)
         {
+            var h = overlapBuffer[i];
             if (h.gameObject == gameObject) continue;
             if (h.GetComponent<Enemy>() == null) continue;
             Vector2 away = rb.position - (Vector2)h.transform.position;
@@ -188,11 +256,22 @@ public class Enemy : MonoBehaviour
     {
         if (player != null)
         {
-            var ph = player.GetComponent<Health>();
-            bool playerAlive = ph != null && !ph.IsDead;
+            bool playerAlive = playerHealth != null && !playerHealth.IsDead;
             if (playerAlive && Vector2.Distance(transform.position, player.position) <= detectRange)
                 return player;
         }
+
+        // Yakındaki askere saldır (oyuncu yakında değilse)
+        Transform soldier = null;
+        float best = detectRange;
+        foreach (var s in Soldier.All)
+        {
+            if (s == null || !s.IsAlive) continue;
+            float d = Vector2.Distance(transform.position, s.transform.position);
+            if (d < best) { best = d; soldier = s.transform; }
+        }
+        if (soldier != null) return soldier;
+
         return castleTarget;
     }
 
@@ -206,8 +285,16 @@ public class Enemy : MonoBehaviour
         Strike((Vector2)target.position - rb.position);
     }
 
+    public void Knockback(Vector2 velocity, float duration = 0.12f)
+    {
+        if (knockbackResist >= 1f || health.IsDead) return;
+        knockVelocity = velocity * (1f - knockbackResist);
+        knockUntil = Time.time + duration;
+    }
+
     void Strike(Vector2 dir)
     {
+        if (strikeShake > 0f) GameFx.Shake(strikeShake);
         if (anim != null) anim.PlayAttack(dir, attackCooldown);
         var boss = GetComponent<BossAnimator>();
         if (boss != null) boss.Punch();
@@ -215,7 +302,10 @@ public class Enemy : MonoBehaviour
 
     void Die()
     {
+        // Ölüm animasyonu (HitFeedback) oynarken çarpışma olmasın, sonra objeyi sil.
         rb.linearVelocity = Vector2.zero;
-        Destroy(gameObject, 0.1f);
+        rb.simulated = false;
+        foreach (var c in GetComponents<Collider2D>()) c.enabled = false;
+        Destroy(gameObject, 0.35f);
     }
 }

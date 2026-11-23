@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public enum ShopEffect { Custom, HealHouse, HealPlayer, RepairAllWalls }
+public enum ShopEffect { Custom, HealHouse, HealPlayer, RepairAllWalls, HireArcher, HireGuard }
 
 [System.Serializable]
 public class ShopItem
@@ -15,6 +15,8 @@ public class ShopItem
     public ShopEffect effect = ShopEffect.Custom;
     public float amount = 50f;
     public int maxPurchases = 0;
+    [Tooltip("Boss yenilip asker kışlası açılana kadar markette görünmez")]
+    public bool requiresSoldiers;
     public UnityEvent onBuy;
     [HideInInspector] public int bought;
 }
@@ -47,6 +49,7 @@ public class ShopStation : MonoBehaviour
 
     class Row
     {
+        public int itemIndex;
         public Button button;
         public Text label;
     }
@@ -195,12 +198,17 @@ public class ShopStation : MonoBehaviour
     {
         for (int i = content.childCount - 1; i >= 0; i--) Destroy(content.GetChild(i).gameObject);
         rows.Clear();
-        content.sizeDelta = new Vector2(0f, items.Count * RowHeight);
+        int visible = 0;
+        for (int i = 0; i < items.Count; i++) if (IsVisible(items[i])) visible++;
+        content.sizeDelta = new Vector2(0f, visible * RowHeight);
 
+        int slot = 0;
         for (int i = 0; i < items.Count; i++)
         {
             int index = i;
             var item = items[i];
+            if (!IsVisible(item)) continue;
+            int rowPos = slot++;
 
             var row = UIBuild.Image("Row" + i, content, new Color(0.17f, 0.14f, 0.22f, 0.97f));
             var rrt = row.rectTransform;
@@ -208,7 +216,7 @@ public class ShopStation : MonoBehaviour
             rrt.anchorMax = new Vector2(1f, 1f);
             rrt.pivot = new Vector2(0.5f, 1f);
             rrt.sizeDelta = new Vector2(-8f, RowHeight - 10f);
-            rrt.anchoredPosition = new Vector2(0f, -i * RowHeight);
+            rrt.anchoredPosition = new Vector2(0f, -rowPos * RowHeight);
 
             var frame = UIBuild.Image("IconFrame", row.transform, new Color(0.07f, 0.06f, 0.1f, 1f));
             var frt = frame.rectTransform;
@@ -254,7 +262,7 @@ public class ShopStation : MonoBehaviour
             var label = btn.GetComponentInChildren<Text>();
             label.fontSize = 28;
 
-            rows.Add(new Row { button = btn, label = label });
+            rows.Add(new Row { itemIndex = index, button = btn, label = label });
         }
     }
 
@@ -322,13 +330,31 @@ public class ShopStation : MonoBehaviour
     void Refresh()
     {
         coinText.text = "COIN: " + Coin.Total;
-        for (int i = 0; i < rows.Count && i < items.Count; i++)
+        foreach (var row in rows)
         {
-            var it = items[i];
+            var it = items[row.itemIndex];
             bool sold = it.maxPurchases > 0 && it.bought >= it.maxPurchases;
-            rows[i].label.text = sold ? "TÜKENDİ" : it.price + " COIN";
-            rows[i].button.interactable = !sold && Coin.Total >= it.price;
+            bool full = IsHire(it) && !HasFreePost(it);
+            row.label.text = sold ? "TÜKENDİ" : full ? "DOLU" : it.price + " COIN";
+            row.button.interactable = !sold && !full && Coin.Total >= it.price;
         }
+    }
+
+    static bool IsVisible(ShopItem it)
+    {
+        return !it.requiresSoldiers || SoldierManager.Unlocked;
+    }
+
+    static bool IsHire(ShopItem it)
+    {
+        return it.effect == ShopEffect.HireArcher || it.effect == ShopEffect.HireGuard;
+    }
+
+    static bool HasFreePost(ShopItem it)
+    {
+        var m = SoldierManager.Instance;
+        if (m == null) return false;
+        return m.HasFreePost(it.effect == ShopEffect.HireArcher ? SoldierRole.Archer : SoldierRole.Guard);
     }
 
     void Say(string text)
@@ -400,6 +426,17 @@ public class ShopStation : MonoBehaviour
                 if (count == 0) { message = "Tamir edilecek duvar yok."; return false; }
                 message = count + " duvar tamir edildi.";
                 return true;
+
+            case ShopEffect.HireArcher:
+            case ShopEffect.HireGuard:
+            {
+                var role = it.effect == ShopEffect.HireArcher ? SoldierRole.Archer : SoldierRole.Guard;
+                var m = SoldierManager.Instance;
+                if (m == null || !SoldierManager.Unlocked) { message = "Kışla henüz açık değil."; return false; }
+                if (!m.Hire(role)) { message = "Boş nöbet yeri yok."; return false; }
+                message = (role == SoldierRole.Archer ? "Okçu" : "Muhafız") + " yola çıktı! (" + m.Count(role) + "/" + m.Capacity(role) + ")";
+                return true;
+            }
 
             default:
                 if (it.onBuy != null) it.onBuy.Invoke();

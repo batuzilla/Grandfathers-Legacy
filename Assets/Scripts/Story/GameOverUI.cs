@@ -18,6 +18,7 @@ public class GameOverUI : MonoBehaviour
     Text title;
     Text sub;
     bool over;
+    bool victoryPending;
     float shownAt;
 
     void Start()
@@ -82,11 +83,13 @@ public class GameOverUI : MonoBehaviour
 
     void HouseFell()
     {
+        if (victoryPending) return;
         Show("EV YIKILDI!", DefeatText("Dedeni koruyamadın..."), new Color(1f, 0.4f, 0.35f), false);
     }
 
     void PlayerFell()
     {
+        if (victoryPending) return;
         StartCoroutine(ShowLater("ÖLDÜN!", DefeatText("Yeniden dene ve kaleyi koru."), new Color(1f, 0.4f, 0.35f), false, 1.2f));
     }
 
@@ -94,6 +97,8 @@ public class GameOverUI : MonoBehaviour
     {
         if (house == null || house.IsDead) return;
         if (player != null && player.IsDead) return;
+        // Boss öldü: zafer ekranı gelene kadar kalan ayılar artık kaybettiremez.
+        victoryPending = true;
         StartCoroutine(ShowLater("TEBRİKLER!", "Dedeyi korudun, kale ayakta!", new Color(1f, 0.85f, 0.4f), true, winDelay));
     }
 
@@ -136,6 +141,7 @@ public class GameOverUI : MonoBehaviour
     void Restart()
     {
         Time.timeScale = 1f;
+        GameState.NewGame();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 

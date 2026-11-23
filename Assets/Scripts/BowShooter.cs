@@ -37,6 +37,9 @@ public class BowShooter : MonoBehaviour
 
     void Update()
     {
+        // Duraklatılmışken menü butonuna tıklamak yayı germesin.
+        if (Time.timeScale == 0f) return;
+
         UpdateAim();
 
         if (Releasing) return;

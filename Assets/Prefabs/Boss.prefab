@@ -17,6 +17,8 @@ GameObject:
   - component: {fileID: 6873440249526595868}
   - component: {fileID: 2683158213019392775}
   - component: {fileID: 4877381458967951112}
+  - component: {fileID: 2602001406899818095}
+  - component: {fileID: 6723381827890169997}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Enemy
@@ -173,6 +175,8 @@ MonoBehaviour:
   separationStrength: 1.5
   slotSpread: 0.5
   castleTarget: {fileID: 0}
+  knockbackResist: 0.85
+  strikeShake: 0.3
 --- !u!114 &6873440249526595868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -243,3 +247,42 @@ MonoBehaviour:
   fps: 8
   moveThreshold: 0.05
   punchScale: 1.25
+--- !u!114 &2602001406899818095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413162758880753689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edfd20dd4a4999d4bab85ca7317a9445, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flashColor: {r: 1, g: 0.3, b: 0.3, a: 1}
+  flashTime: 0.12
+  squash: 0
+  hitShake: 0.04
+  showDamage: 1
+  damageColor: {r: 1, g: 0.85, b: 0.3, a: 1}
+  deathAnimation: 1
+  deathTime: 0.6
+  deathShake: 0.7
+  explodeOnDeath: 1
+  fxScale: 1.6
+--- !u!114 &6723381827890169997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413162758880753689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63312a971b6e45246893410b3d45f1af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shadowSprite: {fileID: 4093480436322176185, guid: cb65ff50294e00947a313bb3b9012241, type: 3}
+  alpha: 0.55
+  widthFactor: 0.6
+  footOffset: 0.06

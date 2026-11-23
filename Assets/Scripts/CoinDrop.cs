@@ -15,8 +15,9 @@ public class CoinDrop : MonoBehaviour
         int n = Random.Range(minCoins, maxCoins + 1);
         for (int i = 0; i < n; i++)
         {
-            Vector2 offset = Random.insideUnitCircle * 0.5f;
-            Instantiate(coinPrefab, (Vector2)transform.position + offset, Quaternion.identity);
+            Vector2 offset = Random.insideUnitCircle.normalized * Random.Range(0.4f, 0.9f);
+            var coin = Instantiate(coinPrefab, transform.position, Quaternion.identity);
+            coin.LandAt((Vector2)transform.position + offset);
         }
     }
 }

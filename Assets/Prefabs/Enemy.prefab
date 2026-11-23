@@ -17,6 +17,8 @@ GameObject:
   - component: {fileID: 4218965259815912562}
   - component: {fileID: 6873440249526595868}
   - component: {fileID: 7836814483932584680}
+  - component: {fileID: 3021498025345492030}
+  - component: {fileID: 6321147864342484891}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -156,7 +158,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
+  m_Radius: 0.38
 --- !u!114 &1086912785594863273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209,6 +211,8 @@ MonoBehaviour:
   separationStrength: 1.5
   slotSpread: 2.5
   castleTarget: {fileID: 0}
+  knockbackResist: 0
+  strikeShake: 0
 --- !u!114 &6873440249526595868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -246,3 +250,42 @@ MonoBehaviour:
   leftColumn: 1
   upColumn: 2
   rightColumn: 3
+--- !u!114 &3021498025345492030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413162758880753689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edfd20dd4a4999d4bab85ca7317a9445, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flashColor: {r: 1, g: 0.3, b: 0.3, a: 1}
+  flashTime: 0.12
+  squash: 0.25
+  hitShake: 0
+  showDamage: 1
+  damageColor: {r: 1, g: 1, b: 1, a: 1}
+  deathAnimation: 1
+  deathTime: 0.3
+  deathShake: 0.06
+  explodeOnDeath: 0
+  fxScale: 1
+--- !u!114 &6321147864342484891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413162758880753689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63312a971b6e45246893410b3d45f1af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shadowSprite: {fileID: 4093480436322176185, guid: cb65ff50294e00947a313bb3b9012241, type: 3}
+  alpha: 0.55
+  widthFactor: 0.75
+  footOffset: 0.06

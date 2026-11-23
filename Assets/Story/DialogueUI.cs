@@ -102,6 +102,8 @@ public class DialogueUI : MonoBehaviour
 
     static bool Advance()
     {
+        // Oyun duraklatılmışken (pause/market) diyalog ilerlemesin.
+        if (Time.timeScale == 0f) return false;
         return Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || Input.GetMouseButtonDown(0);
     }
 }
