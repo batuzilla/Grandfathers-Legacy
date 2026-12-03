@@ -24,7 +24,9 @@ public class PlayerDeath : MonoBehaviour
     // Test kısayolu: sadece Unity editöründe çalışır, build'de yok.
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.K)) health.TakeDamage(10f);
+        #if UNITY_EDITOR
+        if (Input.GetKeyDown(KeyCode.K)) health.TakeDamage(10f);   // sadece editörde test için
+#endif
     }
 #endif
 

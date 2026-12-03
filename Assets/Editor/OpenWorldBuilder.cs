@@ -47,6 +47,9 @@ public static class OpenWorldBuilder
         BuildGameplay(world, copies);
 
         SceneManager.SetActiveScene(world);
+        PropScatter.RunIn(world);
+        AtmosphereSetup.SetupWorld(world);
+        AtmosphereSetup.WorldLights(world, new[] { CellCenter(new Vector2Int(-17, -12)), CellCenter(new Vector2Int(-11, -12)) });
         EditorSceneManager.SaveScene(world, WorldScenePath);
         EditorSceneManager.CloseScene(world, true);
         AddToBuildSettings(WorldScenePath);
@@ -78,7 +81,7 @@ public static class OpenWorldBuilder
         // Kamera oyuncuyu takip etsin
         var cm = c.cmCam.GetComponent<CinemachineCamera>();
         cm.Follow = c.player.transform;
-        var lens = cm.Lens; lens.OrthographicSize = 9f; cm.Lens = lens;
+        var lens = cm.Lens; lens.OrthographicSize = 8f; cm.Lens = lens;
 
         // Envanter: eldeki silah oyuncunun çocuğu
         var inv = c.canvas.GetComponent<InventoryController>();
@@ -120,46 +123,50 @@ public static class OpenWorldBuilder
         used = new HashSet<Vector2Int>();
         forestOrange = new Dictionary<Vector2Int, bool>();
 
-        // 1) Yollar (3 karo genişliğinde)
-        Rect(-1, MinY, 1, -4, dirt);                 // güney girişten kavşağa
-        Rect(-3, -6, 3, 0, dirt);                    // kavşak meydanı
-        Rect(-1, 0, 1, NorthClearing.y - 3, dirt);   // kuzey yolu
-        Rect(WestClearing.x + 3, -4, -3, -2, dirt);  // batı yolu
-        Rect(3, -4, EastClearing.x - 3, -2, dirt);   // doğu yolu
-        Rect(-11, -15, -2, -13, dirt);               // köye giden patika (güney yolundan batıya)
-        Rect(-19, -19, -9, -11, dirt);               // köy avlusu
+        // 1) Kıvrımlı yollar (düz çizgi yerine hafif yılan gibi kıvrılır)
+        Vector2 cross = new Vector2(0.5f, -2.5f);
+        Road(new Vector2(0.5f, MinY - 1), cross, 1.45f, 11);          // güney girişten kavşağa
+        Blob(cross, 3.3f, 0.22f, 5, dirt);                           // kavşak meydanı
+        Road(cross, NorthClearing, 1.35f, 17);                       // kuzey yolu
+        Road(cross, WestClearing, 1.35f, 23);                        // batı yolu
+        Road(cross, EastClearing, 1.35f, 29);                        // doğu yolu
+        Road(new Vector2(0.5f, -12f), new Vector2(-12f, -14f), 1.15f, 31);   // köye giden patika
+        Blob(Hamlet, 4.6f, 0.18f, 37, dirt);                         // köy avlusu
 
-        // 2) Açıklıklar (gelecekteki ayı yuvaları)
-        Circle(WestClearing, ClearingRadius, dirt);
-        Circle(NorthClearing, ClearingRadius, dirt);
-        Circle(EastClearing, ClearingRadius, dirt);
+        // 2) Açıklıklar (gelecekteki ayı yuvaları) - düzensiz şekilli
+        Blob(WestClearing, ClearingRadius + 0.3f, 0.3f, 41, dirt);
+        Blob(NorthClearing, ClearingRadius + 0.3f, 0.3f, 43, dirt);
+        Blob(EastClearing, ClearingRadius + 0.3f, 0.3f, 47, dirt);
 
         foreach (var d in dirt) { keepClear.Add(d); foreach (var n in Neighbors8(d)) keepClear.Add(n); }
 
-        // 3) Orman sınırı (güney girişi açık)
+        // 3) Orman sınırı (güney girişi açık) - iç kenarı girintili çıkıntılı
         for (int x = MinX; x <= MaxX; x++)
             for (int y = MinY; y <= MaxY; y++)
             {
-                bool edge = x < MinX + Border || x > MaxX - Border || y < MinY + Border || y > MaxY - Border;
+                int dl = Border + Wobble(y, 1), dr = Border + Wobble(y, 2), db = Border + Wobble(x, 3), dt = Border + Wobble(x, 4);
+                bool edge = x < MinX + dl || x > MaxX - dr || y < MinY + db || y > MaxY - dt;
+                if (keepClear.Contains(new Vector2Int(x, y)) && !(x < MinX + Border || x > MaxX - Border || y < MinY + Border || y > MaxY - Border)) edge = false;
                 if (!edge) continue;
                 if (y < MinY + Border && x >= -2 && x <= 2) continue;   // güney giriş boşluğu
                 forest.Add(new Vector2Int(x, y));
             }
 
-        // 4) İç orman adacıkları
-        int[,] patches =
+        // 4) İç orman adacıkları - organik, yuvarlak-düzensiz şekiller
+        float[,] patches =
         {
-            { -30, 6, -24, 11 }, { -19, 10, -12, 14 }, { 8, 12, 15, 16 }, { 18, 8, 23, 13 },
-            { -30, -20, -25, -14 }, { 12, -19, 19, -15 }, { 5, -13, 9, -10 }, { -8, 4, -5, 7 },
-            { 25, -19, 30, -13 }, { -6, 17, -3, 20 }, { 26, 5, 30, 9 }, { 13, -9, 16, -7 },
+            { -27, 8.5f, 3.4f }, { -15.5f, 12, 3.2f }, { 11.5f, 14, 3.6f }, { 20.5f, 10.5f, 3f },
+            { -27.5f, -17, 3.3f }, { 15.5f, -17, 3.4f }, { 7, -11.5f, 2.3f }, { -6.5f, 5.5f, 2.2f },
+            { 27.5f, -16, 3.2f }, { -4.5f, 18.5f, 2.3f }, { 28, 7, 2.6f }, { 14.5f, -8, 1.9f },
+            { -20, 3, 2f }, { 9, 4, 2.2f },
         };
         for (int i = 0; i < patches.GetLength(0); i++)
-            for (int x = patches[i, 0]; x <= patches[i, 2]; x++)
-                for (int y = patches[i, 1]; y <= patches[i, 3]; y++)
-                {
-                    var p = new Vector2Int(x, y);
-                    if (!keepClear.Contains(p)) { forest.Add(p); forestOrange[p] = (i % 3 == 1); }   // her adacık tek renk
-                }
+        {
+            var blob = new HashSet<Vector2Int>();
+            Blob(new Vector2(patches[i, 0], patches[i, 1]), patches[i, 2], 0.2f, 100 + i, blob);
+            foreach (var p in blob)
+                if (!keepClear.Contains(p)) { forest.Add(p); forestOrange[p] = (i % 3 == 1); }   // her adacık tek renk
+        }
 
         // Sınır ormanı: büyük renk blokları (küçük parçalar yarım ağaç gibi görünür)
         foreach (var p in forest)
@@ -205,6 +212,63 @@ public static class OpenWorldBuilder
         go.GetComponent<TilemapRenderer>().sortingOrder = order;
         if (collider) go.AddComponent<TilemapCollider2D>();
         return go.GetComponent<Tilemap>();
+    }
+
+    // İki nokta arasında kıvrımlı yol: düz hat + sinüs sapması (uçlarda sıfır), her adımda daire damgası
+    static void Road(Vector2 a, Vector2 b, float radius, int seed, HashSet<Vector2Int> set = null)
+    {
+        if (set == null) set = dirt;
+        Vector2 d = b - a;
+        float len = d.magnitude;
+        Vector2 perp = new Vector2(-d.y, d.x).normalized;
+        float amp = Mathf.Min(2.6f, len * 0.09f);
+        float freq = 0.8f + (seed % 5) * 0.12f;
+        int steps = Mathf.CeilToInt(len * 2f);
+        for (int i = 0; i <= steps; i++)
+        {
+            float t = i / (float)steps;
+            float wave = Mathf.Sin(t * Mathf.PI * 2f * freq + seed) * amp * Mathf.Sin(t * Mathf.PI);
+            Vector2 p = a + d * t + perp * wave;
+            Disc(p, radius, set);
+        }
+    }
+
+    static void Disc(Vector2 c, float r, HashSet<Vector2Int> set)
+    {
+        int ri = Mathf.CeilToInt(r);
+        for (int x = -ri; x <= ri; x++)
+            for (int y = -ri; y <= ri; y++)
+            {
+                var cell = new Vector2Int(Mathf.FloorToInt(c.x) + x, Mathf.FloorToInt(c.y) + y);
+                if (Vector2.Distance(new Vector2(cell.x + 0.5f, cell.y + 0.5f), c) <= r) set.Add(cell);
+            }
+    }
+
+    // Düzensiz yuvarlak alan: yarıçap açıya göre birkaç sinüsle dalgalanır
+    static void Blob(Vector2 c, float r, float rough, int seed, HashSet<Vector2Int> set)
+    {
+        int ri = Mathf.CeilToInt(r * (1f + rough)) + 1;
+        for (int x = -ri; x <= ri; x++)
+            for (int y = -ri; y <= ri; y++)
+            {
+                var cell = new Vector2Int(Mathf.FloorToInt(c.x) + x, Mathf.FloorToInt(c.y) + y);
+                Vector2 v = new Vector2(cell.x + 0.5f, cell.y + 0.5f) - c;
+                float ang = Mathf.Atan2(v.y, v.x);
+                float rr = r * (1f + rough * (0.6f * Mathf.Sin(ang * 3f + seed) + 0.4f * Mathf.Sin(ang * 5f + seed * 1.7f)));
+                if (v.magnitude <= rr) set.Add(cell);
+            }
+    }
+
+    static void Blob(Vector2Int c, float r, float rough, int seed, HashSet<Vector2Int> set)
+    {
+        Blob(new Vector2(c.x + 0.5f, c.y + 0.5f), r, rough, seed, set);
+    }
+
+    // Orman kenarı için 0-2 arası dalgalı ek kalınlık
+    static int Wobble(int along, int side)
+    {
+        float n = Mathf.PerlinNoise(along * 0.18f + side * 13.1f, side * 7.3f);
+        return Mathf.FloorToInt(n * 3f);
     }
 
     static void Rect(int x0, int y0, int x1, int y1, HashSet<Vector2Int> set)
@@ -308,6 +372,9 @@ public static class OpenWorldBuilder
                 if (keepClear.Contains(p) || used.Contains(p) || forest.Contains(p)) continue;
                 double r = rng.NextDouble();
                 bool orange = rng.NextDouble() < 0.4;
+                // Ağaçlar kümeler hâlinde: gürültü yüksek yerlerde sık, düşük yerlerde seyrek
+                float dens = Mathf.PerlinNoise(x * 0.13f + 3.1f, y * 0.13f + 7.7f);
+                r /= Mathf.Lerp(0.25f, 2.2f, dens * dens);
                 if (r < 0.035)
                 {
                     // uzun ağaç: üst parça + gövde (iki hücre de boş olmalı)

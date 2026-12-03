@@ -21,30 +21,31 @@ public static class MenuUI
 
     public static Button MakeButton(string label, Transform parent, Font font, Vector2 size, Vector2 pos, System.Action onClick)
     {
-        var img = UIBuild.Image(label + "Button", parent, Color.white);
+        // Ninja Adventure ahşap buton: normal / üstüne gelince / basınca ayrı sprite
+        var img = UIBuild.Panel(label + "Button", parent, "button_normal");
         img.raycastTarget = true;
         var rt = img.rectTransform;
         rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
         rt.sizeDelta = size;
         rt.anchoredPosition = pos;
 
-        var outline = img.gameObject.AddComponent<Outline>();
-        outline.effectColor = new Color(1f, 0.85f, 0.4f, 1f);
-        outline.effectDistance = new Vector2(3f, -3f);
-
         var btn = img.gameObject.AddComponent<Button>();
         btn.targetGraphic = img;
-        var colors = btn.colors;
-        colors.normalColor = new Color(0.17f, 0.14f, 0.22f, 1f);
-        colors.highlightedColor = new Color(0.32f, 0.25f, 0.42f, 1f);
-        colors.pressedColor = new Color(0.55f, 0.42f, 0.16f, 1f);
-        colors.selectedColor = colors.normalColor;
-        btn.colors = colors;
+        btn.transition = Selectable.Transition.SpriteSwap;
+        var st = new SpriteState();
+        st.highlightedSprite = Resources.Load<Sprite>("UI/button_hover");
+        st.selectedSprite = img.sprite;
+        st.pressedSprite = Resources.Load<Sprite>("UI/button_pressed");
+        st.disabledSprite = Resources.Load<Sprite>("UI/button_disabled");
+        btn.spriteState = st;
         btn.onClick.AddListener(() => onClick());
 
-        var txt = UIBuild.Text("Label", img.transform, font, 34, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
+        var txt = UIBuild.Text("Label", img.transform, font, 32, FontStyle.Normal, Color.white, TextAnchor.MiddleCenter);
         txt.text = label;
-        UIBuild.Stretch(txt.rectTransform, Vector2.zero, Vector2.zero);
+        var sh = txt.gameObject.AddComponent<Shadow>();
+        sh.effectColor = new Color(0.25f, 0.1f, 0.05f, 1f);
+        sh.effectDistance = new Vector2(3f, -3f);
+        UIBuild.Stretch(txt.rectTransform, new Vector2(0f, 4f), Vector2.zero);
         return btn;
     }
 
@@ -66,9 +67,9 @@ public static class MenuUI
         sliderRt.anchorMax = new Vector2(1f, 1f);
         sliderRt.offsetMin = sliderRt.offsetMax = Vector2.zero;
 
-        var bg = UIBuild.Image("Background", sliderRt, new Color(0.05f, 0.05f, 0.08f, 1f));
-        bg.rectTransform.anchorMin = new Vector2(0f, 0.3f);
-        bg.rectTransform.anchorMax = new Vector2(1f, 0.7f);
+        var bg = UIBuild.Panel("Background", sliderRt, "nine_path_bg_2");
+        bg.rectTransform.anchorMin = new Vector2(0f, 0.15f);
+        bg.rectTransform.anchorMax = new Vector2(1f, 0.85f);
         bg.rectTransform.offsetMin = bg.rectTransform.offsetMax = Vector2.zero;
 
         var fillArea = UIBuild.Rect("Fill Area", sliderRt);
@@ -77,7 +78,7 @@ public static class MenuUI
         fillArea.offsetMin = new Vector2(6f, 0f);
         fillArea.offsetMax = new Vector2(-14f, 0f);
 
-        var fill = UIBuild.Image("Fill", fillArea, new Color(1f, 0.8f, 0.3f, 1f));
+        var fill = UIBuild.Panel("Fill", fillArea, "slider_progress");
         fill.rectTransform.anchorMin = Vector2.zero;
         fill.rectTransform.anchorMax = Vector2.one;
         fill.rectTransform.sizeDelta = new Vector2(10f, 0f);
@@ -89,10 +90,12 @@ public static class MenuUI
         handleArea.offsetMax = new Vector2(-10f, 0f);
 
         var handle = UIBuild.Image("Handle", handleArea, Color.white);
+        handle.sprite = Resources.Load<Sprite>("UI/h_slidder_grabber");
+        handle.preserveAspect = true;
         handle.raycastTarget = true;
         handle.rectTransform.anchorMin = new Vector2(0f, 0f);
         handle.rectTransform.anchorMax = new Vector2(0f, 1f);
-        handle.rectTransform.sizeDelta = new Vector2(22f, 0f);
+        handle.rectTransform.sizeDelta = new Vector2(52f, 0f);
 
         var slider = sliderRt.gameObject.AddComponent<Slider>();
         slider.fillRect = fill.rectTransform;

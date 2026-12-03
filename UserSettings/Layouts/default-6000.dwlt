@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1536
     height: 772.8
   m_ShowMode: 4
-  m_Title: Project
+  m_Title: Game
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 300}
   m_MaxSize: {x: 10000, y: 10000}
@@ -119,7 +119,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 100}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 117
+  controlID: 114
   draggingID: 0
 --- !u!114 &6
 MonoBehaviour:
@@ -167,7 +167,7 @@ MonoBehaviour:
     x: 0
     y: 0
     width: 1360.8
-    height: 451.2
+    height: 667.2
   m_MinSize: {x: 200, y: 50}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
@@ -191,7 +191,7 @@ MonoBehaviour:
     x: 0
     y: 0
     width: 175.2
-    height: 451.2
+    height: 667.2
   m_MinSize: {x: 201, y: 226}
   m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 13}
@@ -217,7 +217,7 @@ MonoBehaviour:
     x: 175.2
     y: 0
     width: 1185.6001
-    height: 451.2
+    height: 667.2
   m_MinSize: {x: 202, y: 226}
   m_MaxSize: {x: 4002, y: 4026}
   m_ActualView: {fileID: 12}
@@ -245,9 +245,9 @@ MonoBehaviour:
   m_Position:
     serializedVersion: 2
     x: 0
-    y: 451.2
+    y: 667.2
     width: 1360.8
-    height: 265.59998
+    height: 49.599976
   m_MinSize: {x: 231, y: 276}
   m_MaxSize: {x: 10001, y: 10026}
   m_ActualView: {fileID: 18}
@@ -306,7 +306,7 @@ MonoBehaviour:
     x: 176.2
     y: 24
     width: 1183.6001
-    height: 425.2
+    height: 641.2
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -361,22 +361,22 @@ MonoBehaviour:
       x: 0
       y: 21
       width: 1183.6001
-      height: 404.2
-    m_Scale: {x: 0.4678241, y: 0.4678241}
-    m_Translation: {x: 591.80005, y: 202.1}
+      height: 620.2
+    m_Scale: {x: 0.7178241, y: 0.7178241}
+    m_Translation: {x: 591.80005, y: 310.1}
     m_MarginLeft: 0
     m_MarginRight: 0
     m_MarginTop: 0
     m_MarginBottom: 0
     m_LastShownAreaInsideMargins:
       serializedVersion: 2
-      x: -1265.0055
+      x: -824.43604
       y: -432
-      width: 2530.011
+      width: 1648.8721
       height: 864
     m_MinimalGUI: 1
-  m_defaultScale: 0.4678241
-  m_LastWindowPixelSize: {x: 1183.6001, y: 425.2}
+  m_defaultScale: 0.7178241
+  m_LastWindowPixelSize: {x: 1183.6001, y: 641.2}
   m_ClearInEditMode: 1
   m_NoCameraWarning: 1
   m_LowResolutionForAspectRatios: 01000000000000000000
@@ -407,7 +407,7 @@ MonoBehaviour:
     x: 0
     y: 24
     width: 174.2
-    height: 425.2
+    height: 641.2
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -424,7 +424,7 @@ MonoBehaviour:
       scrollPos: {x: 0, y: 0}
       m_SelectedIDs: 
       m_LastClickedID: 0
-      m_ExpandedIDs: d8f6ffff0cfbffff
+      m_ExpandedIDs: eaa5feff94c4fefffa4bffff6a58ffff0afbffff
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -473,7 +473,7 @@ MonoBehaviour:
     x: 175.2
     y: 79.200005
     width: 1183.6001
-    height: 425.2
+    height: 641.2
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -849,7 +849,7 @@ MonoBehaviour:
       sizeOverridden: 0
     - dockPosition: 1
       containerId: overlay-container--right
-      displayed: 0
+      displayed: 1
       id: Scene View/Tilemap Focus
       index: 2
       contents: '{"m_Layout":4,"m_Collapsed":false,"m_Floating":false,"m_FloatingSnapOffset":{"x":24.0,"y":0.0},"m_SnapOffsetDelta":{"x":0.0,"y":0.0},"m_FloatingSnapCorner":0,"m_Size":{"x":0.0,"y":0.0},"m_SizeOverridden":false}'
@@ -944,9 +944,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 3.3577895, y: -0.48106498, z: -0.072660245}
+    m_Target: {x: 5.6169677, y: -0.18156788, z: -0.20074867}
     speed: 2
-    m_Value: {x: 3.3577895, y: -0.48106498, z: -0.072660245}
+    m_Value: {x: 5.6169677, y: -0.18156788, z: -0.20074867}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -996,9 +996,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 7.044428
+    m_Target: 19.853325
     speed: 2
-    m_Value: 7.044428
+    m_Value: 19.853325
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1263,9 +1263,9 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 475.2
+    y: 691.2
     width: 1359.8
-    height: 239.59998
+    height: 23.599976
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -1304,10 +1304,10 @@ MonoBehaviour:
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 56.400024}
-    m_SelectedIDs: eac00000
-    m_LastClickedID: 49386
-    m_ExpandedIDs: 0000000070bb000072bb0000
+    scrollPos: {x: 0, y: 255}
+    m_SelectedIDs: d8c60000
+    m_LastClickedID: 50904
+    m_ExpandedIDs: 00000000f4c40000f6c40000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1336,7 +1336,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 0000000070bb000072bb0000
+    m_ExpandedIDs: 00000000f4c40000f6c40000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1364,7 +1364,7 @@ MonoBehaviour:
   m_ListAreaState:
     m_SelectedInstanceIDs: 
     m_LastClickedInstanceID: 0
-    m_HadKeyboardFocusLastEvent: 1
+    m_HadKeyboardFocusLastEvent: 0
     m_ExpandedInstanceIDs: c6230000d4d501009c850300984001005606010056fb00001e200100261a010052230100d6000100deb8000008c00000f8b80000a4c00000a0c000004cbe000068f60000fce300008ee10000e8d00000d2d00000bcd1000030cd0000d4d1000092c70000b4bc0000
     m_RenameOverlay:
       m_UserAcceptedRename: 0

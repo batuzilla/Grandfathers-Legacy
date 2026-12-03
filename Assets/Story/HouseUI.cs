@@ -6,7 +6,7 @@ public class HouseUI : MonoBehaviour
     public Health house;
     public Font font;
     public string label = "EV";
-    public Vector2 size = new Vector2(420f, 30f);
+    public Vector2 size = new Vector2(460f, 52f);
 
     RectTransform fill;
     Text valueText;
@@ -38,10 +38,7 @@ public class HouseUI : MonoBehaviour
     {
         var canvas = UIBuild.GetCanvas();
 
-        var bg = UIBuild.Image("HouseBar", canvas.transform, new Color(0f, 0f, 0f, 0.75f));
-        var outline = bg.gameObject.AddComponent<Outline>();
-        outline.effectColor = new Color(1f, 0.85f, 0.4f, 1f);
-        outline.effectDistance = new Vector2(2f, -2f);
+        var bg = UIBuild.Panel("HouseBar", canvas.transform, "nine_path_bg_2");
 
         var rt = bg.rectTransform;
         rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 1f);
@@ -53,8 +50,8 @@ public class HouseUI : MonoBehaviour
         fill = f.rectTransform;
         fill.anchorMin = Vector2.zero;
         fill.anchorMax = Vector2.one;
-        fill.offsetMin = new Vector2(3f, 3f);
-        fill.offsetMax = new Vector2(-3f, -3f);
+        fill.offsetMin = new Vector2(12f, 12f);
+        fill.offsetMax = new Vector2(-12f, -12f);
 
         valueText = UIBuild.Text("Value", bg.transform, font, 20, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
         UIBuild.Stretch(valueText.rectTransform, Vector2.zero, Vector2.zero);

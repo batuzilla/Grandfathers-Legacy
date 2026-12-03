@@ -210,7 +210,9 @@ public class InventoryController : MonoBehaviour
                 counts[i] = 1;
                 pop[i] = 1f;
                 RefreshSlot(i);
-                UpdateEquippedItem();
+                // Yay alınınca doğrudan ele geçsin
+                if (itemSprite == bowSprite) SelectSlot(i);
+                else UpdateEquippedItem();
                 return true;
             }
         }
@@ -228,6 +230,8 @@ public class InventoryController : MonoBehaviour
 
     public bool HasArrow()
     {
+        // Sınırsız ok açıkken yay tek başına yeter: yayı alan hemen ok atabilir
+        if (infiniteArrows) return true;
         for (int i = 0; i < slotCount; i++)
             if (items[i] != null && items[i] == arrowSprite) return true;
         return false;
@@ -235,7 +239,7 @@ public class InventoryController : MonoBehaviour
 
     public bool ConsumeArrow()
     {
-        if (infiniteArrows) return HasArrow();
+        if (infiniteArrows) return true;
         for (int i = 0; i < slotCount; i++)
         {
             if (items[i] != null && items[i] == arrowSprite)

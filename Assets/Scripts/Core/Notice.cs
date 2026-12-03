@@ -23,10 +23,7 @@ public class Notice : MonoBehaviour
     static void Create()
     {
         var canvas = UIBuild.GetCanvas();
-        var bg = UIBuild.Image("Notice", canvas.transform, new Color(0.08f, 0.07f, 0.11f, 0.9f));
-        var outline = bg.gameObject.AddComponent<Outline>();
-        outline.effectColor = new Color(1f, 0.85f, 0.4f, 1f);
-        outline.effectDistance = new Vector2(2f, -2f);
+        var bg = UIBuild.Panel("Notice", canvas.transform, "nine_path_bg");
         var rt = bg.rectTransform;
         rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 1f);
         rt.pivot = new Vector2(0.5f, 1f);

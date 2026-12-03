@@ -23,6 +23,10 @@ public class PauseMenu : MonoBehaviour
         bg.raycastTarget = true;
         panel = bg.gameObject;
         UIBuild.Stretch(bg.rectTransform, Vector2.zero, Vector2.zero);
+        var win = UIBuild.Panel("Window", panel.transform, "nine_path_bg");
+        win.rectTransform.anchorMin = win.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        win.rectTransform.sizeDelta = new Vector2(760f, 560f);
+        win.rectTransform.anchoredPosition = new Vector2(0f, 10f);
 
         var title = UIBuild.Text("Title", panel.transform, font, 60, FontStyle.Bold, new Color(1f, 0.85f, 0.4f), TextAnchor.MiddleCenter);
         title.text = "DURAKLATILDI";

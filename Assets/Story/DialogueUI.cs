@@ -6,7 +6,7 @@ public class DialogueUI : MonoBehaviour
 {
     public Font font;
     public float charsPerSecond = 45f;
-    public Vector2 panelSize = new Vector2(900f, 170f);
+    public Vector2 panelSize = new Vector2(1000f, 196f);
 
     GameObject panel;
     Image faceImage;
@@ -24,11 +24,8 @@ public class DialogueUI : MonoBehaviour
     {
         var canvas = UIBuild.GetCanvas();
 
-        var panelImg = UIBuild.Image("DialoguePanel", canvas.transform, new Color(0.08f, 0.07f, 0.11f, 0.94f));
+        var panelImg = UIBuild.Panel("DialoguePanel", canvas.transform, "DialogBox");
         panel = panelImg.gameObject;
-        var outline = panel.AddComponent<Outline>();
-        outline.effectColor = new Color(1f, 0.85f, 0.4f, 1f);
-        outline.effectDistance = new Vector2(3f, -3f);
 
         var prt = panelImg.rectTransform;
         prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 0f);
@@ -36,32 +33,32 @@ public class DialogueUI : MonoBehaviour
         prt.anchoredPosition = new Vector2(0f, 24f);
         prt.sizeDelta = panelSize;
 
-        var frame = UIBuild.Image("FaceFrame", panel.transform, new Color(0.16f, 0.14f, 0.2f, 1f));
+        var frame = UIBuild.Panel("FaceFrame", panel.transform, "FacesetBox");
         var frt = frame.rectTransform;
         frt.anchorMin = frt.anchorMax = new Vector2(0f, 0.5f);
         frt.pivot = new Vector2(0f, 0.5f);
-        frt.anchoredPosition = new Vector2(16f, 0f);
-        frt.sizeDelta = new Vector2(138f, 138f);
+        frt.anchoredPosition = new Vector2(22f, 0f);
+        frt.sizeDelta = new Vector2(144f, 144f);
 
         faceImage = UIBuild.Image("Face", frame.transform, Color.white);
         faceImage.preserveAspect = true;
-        UIBuild.Stretch(faceImage.rectTransform, new Vector2(4f, 4f), new Vector2(-4f, -4f));
+        UIBuild.Stretch(faceImage.rectTransform, new Vector2(16f, 16f), new Vector2(-16f, -16f));
 
-        nameText = UIBuild.Text("Name", panel.transform, font, 28, FontStyle.Bold, new Color(1f, 0.85f, 0.4f), TextAnchor.UpperLeft);
+        nameText = UIBuild.Text("Name", panel.transform, font, 32, FontStyle.Bold, new Color(0.75f, 0.32f, 0.12f), TextAnchor.UpperLeft);
         var nrt = nameText.rectTransform;
         nrt.anchorMin = new Vector2(0f, 1f);
         nrt.anchorMax = new Vector2(1f, 1f);
-        nrt.offsetMin = new Vector2(170f, -52f);
-        nrt.offsetMax = new Vector2(-16f, -14f);
+        nrt.offsetMin = new Vector2(190f, -60f);
+        nrt.offsetMax = new Vector2(-28f, -22f);
 
-        bodyText = UIBuild.Text("Body", panel.transform, font, 26, FontStyle.Normal, Color.white, TextAnchor.UpperLeft);
-        UIBuild.Stretch(bodyText.rectTransform, new Vector2(170f, 36f), new Vector2(-16f, -56f));
+        bodyText = UIBuild.BodyText("Body", panel.transform, 30, new Color(0.2f, 0.11f, 0.07f), TextAnchor.UpperLeft);
+        UIBuild.Stretch(bodyText.rectTransform, new Vector2(190f, 30f), new Vector2(-40f, -62f));
 
-        hintText = UIBuild.Text("Hint", panel.transform, font, 18, FontStyle.Italic, new Color(0.7f, 0.7f, 0.75f), TextAnchor.LowerRight);
+        hintText = UIBuild.BodyText("Hint", panel.transform, 20, new Color(0.5f, 0.32f, 0.22f), TextAnchor.LowerRight);
         var hrt = hintText.rectTransform;
         hrt.anchorMin = hrt.anchorMax = new Vector2(1f, 0f);
         hrt.pivot = new Vector2(1f, 0f);
-        hrt.anchoredPosition = new Vector2(-18f, 8f);
+        hrt.anchoredPosition = new Vector2(-30f, 16f);
         hrt.sizeDelta = new Vector2(300f, 28f);
     }
 

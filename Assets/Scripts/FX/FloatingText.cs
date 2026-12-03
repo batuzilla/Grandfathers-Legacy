@@ -17,7 +17,7 @@ public class FloatingText : MonoBehaviour
 
     public static void Spawn(Vector2 pos, string text, Color color, int sortingOrder)
     {
-        if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        if (font == null) font = UIBuild.DefaultFont;
 
         var go = new GameObject("DamageText");
         go.transform.position = pos + new Vector2(Random.Range(-0.2f, 0.2f), 0.5f);
@@ -36,9 +36,9 @@ public class FloatingText : MonoBehaviour
         var tm = go.AddComponent<TextMesh>();
         tm.font = font;
         tm.text = text;
-        tm.fontSize = 48;
-        tm.characterSize = 0.08f;
-        tm.fontStyle = FontStyle.Bold;
+        tm.fontSize = 32;
+        tm.characterSize = 0.1f;
+        tm.fontStyle = FontStyle.Normal;
         tm.anchor = TextAnchor.MiddleCenter;
         tm.alignment = TextAlignment.Center;
         var mr = go.GetComponent<MeshRenderer>();

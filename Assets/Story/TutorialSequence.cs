@@ -53,11 +53,8 @@ public class TutorialSequence : MonoBehaviour
     void Build()
     {
         var canvas = UIBuild.GetCanvas();
-        var bg = UIBuild.Image("TutorialPanel", canvas.transform, new Color(0.08f, 0.07f, 0.11f, 0.85f));
+        var bg = UIBuild.Panel("TutorialPanel", canvas.transform, "nine_path_bg");
         panel = bg.gameObject;
-        var outline = panel.AddComponent<Outline>();
-        outline.effectColor = new Color(1f, 0.85f, 0.4f, 1f);
-        outline.effectDistance = new Vector2(2f, -2f);
 
         var rt = bg.rectTransform;
         rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
@@ -72,7 +69,7 @@ public class TutorialSequence : MonoBehaviour
         hrt.offsetMin = new Vector2(16f, -38f);
         hrt.offsetMax = new Vector2(-16f, -8f);
 
-        body = UIBuild.Text("Body", panel.transform, font, 26, FontStyle.Normal, Color.white, TextAnchor.UpperLeft);
+        body = UIBuild.BodyText("Body", panel.transform, 28, Color.white, TextAnchor.UpperLeft);
         UIBuild.Stretch(body.rectTransform, new Vector2(16f, 30f), new Vector2(-16f, -42f));
 
         var hint = UIBuild.Text("Hint", panel.transform, font, 18, FontStyle.Italic, new Color(0.7f, 0.7f, 0.75f), TextAnchor.LowerRight);

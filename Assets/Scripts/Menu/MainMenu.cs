@@ -14,6 +14,7 @@ public class MainMenu : MonoBehaviour
 
     GameObject mainPanel;
     GameObject settingsPanel;
+    GameObject helpPanel;
 
     void Reset()
     {
@@ -36,72 +37,169 @@ public class MainMenu : MonoBehaviour
         var canvas = UIBuild.GetCanvas();
         MenuUI.ScaleCanvas(canvas);
 
-        var bg = UIBuild.Image("Background", canvas.transform, new Color(0.07f, 0.08f, 0.13f, 1f));
-        UIBuild.Stretch(bg.rectTransform, Vector2.zero, Vector2.zero);
+        // Arka plan: sahnede canlı kale dioraması varsa onu göster, yoksa kayıtlı görüntüye dön
+        bool live = GameObject.Find("MenuDiorama") != null;
+        if (!live)
+        {
+            var bg = UIBuild.Image("Background", canvas.transform, new Color(0.07f, 0.08f, 0.13f, 1f));
+            UIBuild.Stretch(bg.rectTransform, Vector2.zero, Vector2.zero);
+            var shot = Resources.Load<Sprite>("UI/MenuBackground");
+            if (shot != null) { bg.sprite = shot; bg.color = Color.white; bg.gameObject.AddComponent<MenuPan>(); }
+        }
+        var shade = UIBuild.Image("Shade", canvas.transform, new Color(0.03f, 0.03f, 0.08f, live ? 0.18f : 0.45f));
+        UIBuild.Stretch(shade.rectTransform, Vector2.zero, Vector2.zero);
+        Gradient(canvas.transform, "TopShade", true, 360f);
+        Gradient(canvas.transform, "BottomShade", false, 220f);
 
-        var band = UIBuild.Image("Band", canvas.transform, new Color(0.12f, 0.1f, 0.2f, 1f));
-        band.rectTransform.anchorMin = new Vector2(0f, 0.5f);
-        band.rectTransform.anchorMax = new Vector2(1f, 0.5f);
-        band.rectTransform.sizeDelta = new Vector2(0f, 420f);
-        band.rectTransform.anchoredPosition = new Vector2(0f, -60f);
-
-        var t = UIBuild.Text("Title", canvas.transform, font, 96, FontStyle.Bold, new Color(1f, 0.85f, 0.4f), TextAnchor.MiddleCenter);
+        // Başlık
+        var t = UIBuild.Text("Title", canvas.transform, font, 112, FontStyle.Normal, new Color(1f, 0.85f, 0.4f), TextAnchor.MiddleCenter);
         t.text = title;
         t.horizontalOverflow = HorizontalWrapMode.Overflow;
-        t.gameObject.AddComponent<Outline>().effectColor = new Color(0.25f, 0.1f, 0f, 1f);
+        var tol = t.gameObject.AddComponent<Outline>(); tol.effectColor = new Color(0.2f, 0.08f, 0f, 1f); tol.effectDistance = new Vector2(4f, -4f);
+        var tsh = t.gameObject.AddComponent<Shadow>(); tsh.effectColor = new Color(0f, 0f, 0f, 0.6f); tsh.effectDistance = new Vector2(8f, -8f);
         var trt = t.rectTransform;
         trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 1f);
         trt.pivot = new Vector2(0.5f, 1f);
-        trt.anchoredPosition = new Vector2(0f, -110f);
+        trt.anchoredPosition = new Vector2(0f, -90f);
         trt.sizeDelta = new Vector2(1700f, 130f);
 
-        var s = UIBuild.Text("Subtitle", canvas.transform, font, 34, FontStyle.Italic, new Color(0.8f, 0.8f, 0.9f), TextAnchor.MiddleCenter);
+        var s = UIBuild.Text("Subtitle", canvas.transform, font, 32, FontStyle.Normal, new Color(0.92f, 0.9f, 0.82f), TextAnchor.MiddleCenter);
         s.text = subtitle;
+        s.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(3f, -3f);
         var srt = s.rectTransform;
         srt.anchorMin = srt.anchorMax = new Vector2(0.5f, 1f);
         srt.pivot = new Vector2(0.5f, 1f);
-        srt.anchoredPosition = new Vector2(0f, -250f);
+        srt.anchoredPosition = new Vector2(0f, -230f);
         srt.sizeDelta = new Vector2(1200f, 50f);
 
-        var credit = UIBuild.Text("Credit", canvas.transform, font, 20, FontStyle.Normal, new Color(1f, 1f, 1f, 0.45f), TextAnchor.LowerCenter);
-        credit.text = "Prototip  -  Ninja Adventure ve Kenney Tiny Town görselleri (CC0)";
+        // Alt bilgi: dönen ipuçları, sürüm, emeği geçenler
+        var tip = UIBuild.BodyText("Tip", canvas.transform, 26, new Color(1f, 0.95f, 0.8f, 0.9f), TextAnchor.LowerCenter);
+        tip.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2f, -2f);
+        var tiprt = tip.rectTransform;
+        tiprt.anchorMin = new Vector2(0f, 0f); tiprt.anchorMax = new Vector2(1f, 0f);
+        tiprt.pivot = new Vector2(0.5f, 0f);
+        tiprt.anchoredPosition = new Vector2(0f, 64f);
+        tiprt.sizeDelta = new Vector2(-200f, 40f);
+
+        var credit = UIBuild.BodyText("Credit", canvas.transform, 18, new Color(1f, 1f, 1f, 0.5f), TextAnchor.LowerLeft);
+        credit.text = "Görseller: Ninja Adventure & Kenney Tiny Town (CC0)";
         var crt = credit.rectTransform;
-        crt.anchorMin = new Vector2(0f, 0f);
-        crt.anchorMax = new Vector2(1f, 0f);
-        crt.pivot = new Vector2(0.5f, 0f);
-        crt.anchoredPosition = new Vector2(0f, 14f);
-        crt.sizeDelta = new Vector2(0f, 36f);
+        crt.anchorMin = crt.anchorMax = crt.pivot = new Vector2(0f, 0f);
+        crt.anchoredPosition = new Vector2(24f, 16f);
+        crt.sizeDelta = new Vector2(800f, 30f);
 
+        var ver = UIBuild.BodyText("Version", canvas.transform, 18, new Color(1f, 1f, 1f, 0.5f), TextAnchor.LowerRight);
+        ver.text = "Rüstem Yıldırım  ·  v1.0";
+        var vrt = ver.rectTransform;
+        vrt.anchorMin = vrt.anchorMax = vrt.pivot = new Vector2(1f, 0f);
+        vrt.anchoredPosition = new Vector2(-24f, 16f);
+        vrt.sizeDelta = new Vector2(600f, 30f);
+
+        // Ana panel: ahşap çerçeve içinde 4 buton
+        var size = new Vector2(420f, 76f);
         mainPanel = UIBuild.Rect("MainPanel", canvas.transform).gameObject;
-        UIBuild.Stretch((RectTransform)mainPanel.transform, Vector2.zero, Vector2.zero);
-        var size = new Vector2(420f, 80f);
-        MenuUI.MakeButton("OYNA", mainPanel.transform, font, size, new Vector2(0f, 0f), Play);
-        MenuUI.MakeButton("AYARLAR", mainPanel.transform, font, size, new Vector2(0f, -110f), () => ShowSettings(true));
-        MenuUI.MakeButton("ÇIKIŞ", mainPanel.transform, font, size, new Vector2(0f, -220f), Quit);
+        var mprt = (RectTransform)mainPanel.transform;
+        mprt.anchorMin = mprt.anchorMax = new Vector2(0.5f, 0.5f);
+        mprt.sizeDelta = new Vector2(540f, 470f);
+        mprt.anchoredPosition = new Vector2(0f, -150f);
+        var group = mainPanel.AddComponent<CanvasGroup>();
+        var box = UIBuild.Panel("Box", mainPanel.transform, "nine_path_bg");
+        UIBuild.Stretch(box.rectTransform, Vector2.zero, Vector2.zero);
+        MenuUI.MakeButton("OYNA", mainPanel.transform, font, size, new Vector2(0f, 147f), Play);
+        MenuUI.MakeButton("NASIL OYNANIR", mainPanel.transform, font, size, new Vector2(0f, 49f), () => Show(helpPanel));
+        MenuUI.MakeButton("AYARLAR", mainPanel.transform, font, size, new Vector2(0f, -49f), () => Show(settingsPanel));
+        MenuUI.MakeButton("ÇIKIŞ", mainPanel.transform, font, size, new Vector2(0f, -147f), Quit);
 
-        settingsPanel = UIBuild.Rect("SettingsPanel", canvas.transform).gameObject;
-        UIBuild.Stretch((RectTransform)settingsPanel.transform, Vector2.zero, Vector2.zero);
-
-        var header = UIBuild.Text("Header", settingsPanel.transform, font, 52, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
-        header.text = "AYARLAR";
-        var hrt = header.rectTransform;
-        hrt.anchorMin = hrt.anchorMax = new Vector2(0.5f, 0.5f);
-        hrt.sizeDelta = new Vector2(600f, 70f);
-        hrt.anchoredPosition = new Vector2(0f, 80f);
-
+        // Ayarlar
+        settingsPanel = Window(canvas.transform, "SettingsPanel", "AYARLAR", new Vector2(820f, 470f));
         var am = AudioManager.Instance;
-        MenuUI.MakeSlider("Müzik", settingsPanel.transform, font, am.MusicVolume, new Vector2(0f, -10f), v => AudioManager.Instance.MusicVolume = v);
-        MenuUI.MakeSlider("Efekt", settingsPanel.transform, font, am.SfxVolume, new Vector2(0f, -80f), v => AudioManager.Instance.SfxVolume = v);
-        MenuUI.MakeButton("GERİ", settingsPanel.transform, font, size, new Vector2(0f, -190f), () => ShowSettings(false));
+        MenuUI.MakeSlider("Müzik", settingsPanel.transform, font, am.MusicVolume, new Vector2(0f, 40f), v => AudioManager.Instance.MusicVolume = v);
+        MenuUI.MakeSlider("Efekt", settingsPanel.transform, font, am.SfxVolume, new Vector2(0f, -40f), v => AudioManager.Instance.SfxVolume = v);
+        MenuUI.MakeButton("GERİ", settingsPanel.transform, font, size, new Vector2(0f, -160f), () => Show(null));
 
-        ShowSettings(false);
+        // Nasıl oynanır
+        helpPanel = Window(canvas.transform, "HelpPanel", "NASIL OYNANIR", new Vector2(980f, 640f));
+        var help = UIBuild.BodyText("Body", helpPanel.transform, 28, new Color(0.96f, 0.92f, 0.84f), TextAnchor.UpperLeft);
+        help.supportRichText = true;
+        help.text =
+            "<color=#ffd25a>WASD / Ok tuşları</color>  —  Yürü\n" +
+            "<color=#ffd25a>E</color>  —  Yerdekini al, markete gir\n" +
+            "<color=#ffd25a>1-4 / Fare tekerleği</color>  —  Eşya seç (yay seçiliyse elinde)\n" +
+            "<color=#ffd25a>Sol tık basılı tut, bırak</color>  —  Fareye doğru ok at\n" +
+            "<color=#ffd25a>ESC</color>  —  Duraklat\n\n" +
+            "Ayılar dalgalar halinde gelir. Kaleyi ve dedenin evini koru, düşen altınları topla, " +
+            "marketten okçu ve muhafız tut. Kapının dışındaki ormanda daha çok altın var ama dikkat et!";
+        var hrt = help.rectTransform;
+        hrt.anchorMin = Vector2.zero; hrt.anchorMax = Vector2.one;
+        hrt.offsetMin = new Vector2(70f, 150f); hrt.offsetMax = new Vector2(-70f, -130f);
+        MenuUI.MakeButton("GERİ", helpPanel.transform, font, size, new Vector2(0f, -236f), () => Show(null));
+
+        // Açılış kararması ve canlı süsler
+        var fade = UIBuild.Image("Fade", canvas.transform, Color.black);
+        UIBuild.Stretch(fade.rectTransform, Vector2.zero, Vector2.zero);
+        var fx = canvas.gameObject.AddComponent<MenuFx>();
+        fx.title = trt;
+        fx.fade = fade;
+        fx.tip = tip;
+        fx.panel = group;
+        fx.tips = new[] {
+            "İpucu: Yayı aldığın an eline geçer — sol tıkı basılı tutup bırak, ok fırlasın.",
+            "İpucu: Dalgalar arasında kapıdan çıkıp ormanda altın toplayabilirsin.",
+            "İpucu: Okçular duvar köşelerinden, muhafızlar kapının önünden kaleyi korur.",
+            "İpucu: Gece çöktüğünde ayılar gelir. Meşaleler yanınca hazır ol!",
+            "İpucu: Kırık bir duvar ayılara yol açar — marketten tamir ettir.",
+            "İpucu: Ormanda ölürsen altınlarının bir kısmını kaybedersin."
+        };
+
+        Show(null);
     }
 
-    void ShowSettings(bool on)
+    // Ekranın üstünü/altını hafifçe karartan geçiş
+    static void Gradient(Transform parent, string name, bool top, float height)
     {
-        Click();
-        settingsPanel.SetActive(on);
-        mainPanel.SetActive(!on);
+        var tex = new Texture2D(1, 32, TextureFormat.RGBA32, false);
+        tex.wrapMode = TextureWrapMode.Clamp;
+        for (int y = 0; y < 32; y++)
+        {
+            float k = y / 31f;
+            float a = top ? k : 1f - k;
+            tex.SetPixel(0, y, new Color(0.02f, 0.02f, 0.06f, a * a * 0.75f));
+        }
+        tex.Apply();
+        var img = UIBuild.Image(name, parent, Color.white);
+        img.sprite = Sprite.Create(tex, new Rect(0, 0, 1, 32), new Vector2(0.5f, 0.5f));
+        var rt = img.rectTransform;
+        rt.anchorMin = new Vector2(0f, top ? 1f : 0f);
+        rt.anchorMax = new Vector2(1f, top ? 1f : 0f);
+        rt.pivot = new Vector2(0.5f, top ? 1f : 0f);
+        rt.sizeDelta = new Vector2(0f, height);
+        rt.anchoredPosition = Vector2.zero;
+    }
+
+    GameObject Window(Transform parent, string name, string header, Vector2 size)
+    {
+        var win = UIBuild.Panel(name, parent, "nine_path_bg");
+        var rt = win.rectTransform;
+        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+        rt.sizeDelta = size;
+        rt.anchoredPosition = new Vector2(0f, -110f);
+        var h = UIBuild.Text("Header", win.transform, font, 48, FontStyle.Normal, new Color(1f, 0.85f, 0.4f), TextAnchor.MiddleCenter);
+        h.text = header;
+        h.gameObject.AddComponent<Outline>().effectColor = new Color(0.2f, 0.08f, 0f, 1f);
+        var hrt = h.rectTransform;
+        hrt.anchorMin = hrt.anchorMax = new Vector2(0.5f, 1f);
+        hrt.pivot = new Vector2(0.5f, 1f);
+        hrt.sizeDelta = new Vector2(size.x - 80f, 70f);
+        hrt.anchoredPosition = new Vector2(0f, -40f);
+        return win.gameObject;
+    }
+
+    void Show(GameObject panel)
+    {
+        if (panel != null || settingsPanel.activeSelf || helpPanel.activeSelf) Click();
+        settingsPanel.SetActive(panel == settingsPanel);
+        helpPanel.SetActive(panel == helpPanel);
+        mainPanel.SetActive(panel == null);
     }
 
     void Play()

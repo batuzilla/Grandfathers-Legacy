@@ -35,7 +35,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.3, y: 1.3, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -156,8 +156,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.15}
-  m_Radius: 0.3
+  m_Offset: {x: 0, y: -0.2}
+  m_Radius: 0.38
 --- !u!114 &223943582303264893
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,7 +184,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   offset: {x: 0, y: 0.7}
-  width: 0.8
+  width: 0.9
   height: 0.12
   hideWhenFull: 1
 --- !u!114 &9002983339625364366
@@ -222,7 +222,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ea2aa40537dba54eb4c29b515bcf69f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sheet: {fileID: 2800000, guid: e4ac2198f7f2f464d9a8e965e5f6b0e3, type: 3}
+  sheet: {fileID: 2800000, guid: 9e19a22af9954914fb104f6a13902f42, type: 3}
   cell: 16
   fps: 8
   moveThreshold: 0.05

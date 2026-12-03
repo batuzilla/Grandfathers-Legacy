@@ -133,11 +133,8 @@ public class ShopStation : MonoBehaviour
         panel = overlay.gameObject;
         UIBuild.Stretch(overlay.rectTransform, Vector2.zero, Vector2.zero);
 
-        var win = UIBuild.Image("Window", panel.transform, new Color(0.1f, 0.08f, 0.14f, 0.98f));
+        var win = UIBuild.Panel("Window", panel.transform, "nine_path_bg");
         win.raycastTarget = true;
-        var outline = win.gameObject.AddComponent<Outline>();
-        outline.effectColor = new Color(1f, 0.85f, 0.4f, 1f);
-        outline.effectDistance = new Vector2(3f, -3f);
         var wrt = win.rectTransform;
         wrt.anchorMin = wrt.anchorMax = new Vector2(0.5f, 0.5f);
         wrt.sizeDelta = new Vector2(900f, 640f);
@@ -158,7 +155,7 @@ public class ShopStation : MonoBehaviour
         crt.anchoredPosition = new Vector2(-28f, -26f);
         crt.sizeDelta = new Vector2(280f, 40f);
 
-        var scrollImg = UIBuild.Image("Scroll", win.transform, new Color(0f, 0f, 0f, 0.28f));
+        var scrollImg = UIBuild.Panel("Scroll", win.transform, "nine_path_bg_2");
         scrollImg.raycastTarget = true;
         var srt = scrollImg.rectTransform;
         srt.anchorMin = Vector2.zero;
@@ -210,7 +207,7 @@ public class ShopStation : MonoBehaviour
             if (!IsVisible(item)) continue;
             int rowPos = slot++;
 
-            var row = UIBuild.Image("Row" + i, content, new Color(0.17f, 0.14f, 0.22f, 0.97f));
+            var row = UIBuild.Panel("Row" + i, content, "nine_path_panel_interior");
             var rrt = row.rectTransform;
             rrt.anchorMin = new Vector2(0f, 1f);
             rrt.anchorMax = new Vector2(1f, 1f);
@@ -218,7 +215,7 @@ public class ShopStation : MonoBehaviour
             rrt.sizeDelta = new Vector2(-8f, RowHeight - 10f);
             rrt.anchoredPosition = new Vector2(0f, -rowPos * RowHeight);
 
-            var frame = UIBuild.Image("IconFrame", row.transform, new Color(0.07f, 0.06f, 0.1f, 1f));
+            var frame = UIBuild.Panel("IconFrame", row.transform, "inventory_cell");
             var frt = frame.rectTransform;
             frt.anchorMin = frt.anchorMax = new Vector2(0f, 0.5f);
             frt.pivot = new Vector2(0f, 0.5f);
@@ -243,7 +240,7 @@ public class ShopStation : MonoBehaviour
             nrt.offsetMin = new Vector2(116f, 0f);
             nrt.offsetMax = new Vector2(-250f, -8f);
 
-            var desc = UIBuild.Text("Desc", row.transform, font, 22, FontStyle.Normal, new Color(0.82f, 0.82f, 0.88f), TextAnchor.UpperLeft);
+            var desc = UIBuild.BodyText("Desc", row.transform, 24, new Color(0.88f, 0.86f, 0.82f), TextAnchor.UpperLeft);
             desc.text = item.description;
             var drt = desc.rectTransform;
             drt.anchorMin = new Vector2(0f, 0f);

@@ -59,6 +59,10 @@ public class GameOverUI : MonoBehaviour
         bg.raycastTarget = true;
         panel = bg.gameObject;
         UIBuild.Stretch(bg.rectTransform, Vector2.zero, Vector2.zero);
+        var win = UIBuild.Panel("Window", panel.transform, "nine_path_bg");
+        win.rectTransform.anchorMin = win.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        win.rectTransform.sizeDelta = new Vector2(1100f, 560f);
+        win.rectTransform.anchoredPosition = new Vector2(0f, 10f);
 
         title = UIBuild.Text("Title", panel.transform, font, 80, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
         title.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -68,7 +72,7 @@ public class GameOverUI : MonoBehaviour
         trt.sizeDelta = new Vector2(1400f, 110f);
         trt.anchoredPosition = new Vector2(0f, 130f);
 
-        sub = UIBuild.Text("Sub", panel.transform, font, 34, FontStyle.Normal, Color.white, TextAnchor.MiddleCenter);
+        sub = UIBuild.BodyText("Sub", panel.transform, 34, Color.white, TextAnchor.MiddleCenter);
         var srt = sub.rectTransform;
         srt.anchorMin = srt.anchorMax = new Vector2(0.5f, 0.5f);
         srt.sizeDelta = new Vector2(1300f, 100f);
