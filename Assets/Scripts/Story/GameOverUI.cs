@@ -106,6 +106,13 @@ public class GameOverUI : MonoBehaviour
         StartCoroutine(ShowLater("TEBRİKLER!", "Dedeyi korudun, kale ayakta!", new Color(1f, 0.85f, 0.4f), true, winDelay));
     }
 
+    // Final 3: bütün yuvalar kapanınca final sahnesi bu ekranla biter
+    public void Victory(string t, string sub)
+    {
+        victoryPending = true;
+        StartCoroutine(ShowLater(t, sub, new Color(1f, 0.85f, 0.4f), true, 0.2f));
+    }
+
     string DefeatText(string line)
     {
         if (spawner != null && spawner.WaveNumber > 0)

@@ -8,6 +8,8 @@ public static class GameState
     // ---------- Hikaye ----------
     public static bool IntroDone;        // giriş + öğretici + ayı sahnesi bitti
     public static bool BossDefeated;     // Dead Eye yenildi (açık dünya kapısı açılır)
+    public static readonly HashSet<string> ClosedDens = new HashSet<string>();   // Final 3: kapatılan ayı yuvaları
+    public static bool EndingDone;       // final sahnesi oynandı
 
     // ---------- Oyuncu ----------
     public static float PlayerHealth = -1f;     // -1: kayıt yok
@@ -36,6 +38,8 @@ public static class GameState
     {
         IntroDone = false;
         BossDefeated = false;
+        ClosedDens.Clear();
+        EndingDone = false;
         PlayerHealth = -1f;
         Inventory = null;
         InventoryCounts = null;

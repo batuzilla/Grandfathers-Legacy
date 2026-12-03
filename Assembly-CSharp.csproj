@@ -70,6 +70,7 @@
     <Compile Include="Assets\Scripts\GateController.cs" />
     <Compile Include="Assets\Scripts\PlayerBowPose.cs" />
     <Compile Include="Assets\Scripts\World\ButterflyFlutter.cs" />
+    <Compile Include="Assets\Story\EndingSequence.cs" />
     <Compile Include="Assets\Scripts\WallBuilder.cs" />
     <Compile Include="Assets\Scripts\World\WorldBearSpawner.cs" />
     <Compile Include="Assets\Scripts\World\RiseAndFade.cs" />
@@ -99,7 +100,9 @@
     <Compile Include="Assets\Scripts\Atmosphere\CameraOverlay.cs" />
     <Compile Include="Assets\Scripts\Menu\AudioManager.cs" />
     <Compile Include="Assets\Scripts\Story\GameOverUI.cs" />
+    <Compile Include="Assets\Scripts\World\DenHUD.cs" />
     <Compile Include="Assets\Scripts\FX\HitFeedback.cs" />
+    <Compile Include="Assets\Scripts\World\BearDen.cs" />
     <Compile Include="Assets\Scripts\WallSegment.cs" />
     <Compile Include="Assets\Scripts\Atmosphere\AmbientParticles.cs" />
     <Compile Include="Assets\Scripts\Menu\MenuPan.cs" />

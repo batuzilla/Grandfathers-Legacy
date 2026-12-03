@@ -24,7 +24,6 @@ public class TutorialSequence : MonoBehaviour
     {
         new Step { type = TutorialStepType.Move,     text = "W A S D ile hareket et." },
         new Step { type = TutorialStepType.PickBow,  text = "Yerdeki yayı al: yanına git ve [E] tuşuna bas." },
-        new Step { type = TutorialStepType.PickArrow,text = "Oku da al: yanına git ve [E] tuşuna bas." },
         new Step { type = TutorialStepType.EquipBow, text = "Yayı eline al: 1-4 tuşları veya fare tekerleği ile yayın olduğu slotu seç." },
         new Step { type = TutorialStepType.Shoot,    text = "Sol tıkı basılı tut ve bırak: ok fareye doğru fırlar." },
         new Step { type = TutorialStepType.OpenShop, text = "Evin sağındaki tezgâha git ve [E] tuşuna bas. Yıkılan duvarları buradan tamir edersin." },

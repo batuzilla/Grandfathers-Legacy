@@ -23,12 +23,14 @@ public class WorldBearSpawner : MonoBehaviour
 
     void Start()
     {
+        if (GameState.ClosedDens.Count >= BearDen.TotalDens) { enabled = false; return; }   // yuvalar bitti: orman sakin
         foreach (var z in zones)
             for (int i = 0; i < z.count; i++) Spawn(z);
     }
 
     void Update()
     {
+        if (GameState.ClosedDens.Count >= BearDen.TotalDens) return;
         foreach (var z in zones)
         {
             z.alive.RemoveAll(e => e == null || e.IsDead);

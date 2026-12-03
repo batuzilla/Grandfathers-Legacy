@@ -38,7 +38,7 @@ public static class OpenWorldBuilder
     public static void Build()
     {
         rng = new System.Random(1907);
-        EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo();
+        // (Önceden burada kaydetme penceresi açılıyordu; otomatik kurulumu kilitlediği için kaldırıldı. Çalıştırmadan önce sahneni kaydet.)
         var castle = EditorSceneManager.OpenScene(CastleScenePath, OpenSceneMode.Single);
         var world = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
 
@@ -50,6 +50,7 @@ public static class OpenWorldBuilder
         PropScatter.RunIn(world);
         AtmosphereSetup.SetupWorld(world);
         AtmosphereSetup.WorldLights(world, new[] { CellCenter(new Vector2Int(-17, -12)), CellCenter(new Vector2Int(-11, -12)) });
+        DenSetup.Place(world);   // Final 3: ayı yuvaları
         EditorSceneManager.SaveScene(world, WorldScenePath);
         EditorSceneManager.CloseScene(world, true);
         AddToBuildSettings(WorldScenePath);
@@ -469,9 +470,6 @@ public static class OpenWorldBuilder
         wb.bearPrefab = AssetDatabase.LoadAssetAtPath<Enemy>("Assets/Prefabs/Enemy.prefab");
         wb.zones = new[]
         {
-            Zone("Batı açıklığı", WestClearing, 4f, 3),
-            Zone("Kuzey açıklığı", NorthClearing, 4f, 3),
-            Zone("Doğu açıklığı", EastClearing, 4f, 3),
             Zone("Terk edilmiş köy", Hamlet, 4f, 2),
             Zone("Orman yolu", new Vector2Int(14, 3), 4f, 2),
         };

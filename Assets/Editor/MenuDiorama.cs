@@ -24,7 +24,7 @@ public static class MenuDiorama
     [MenuItem("Tools/Grandfather/Ana Menü Dioramasını Kur")]
     public static void Build()
     {
-        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        // kaydetme penceresi açmadan çalışır
         var menu = EditorSceneManager.OpenScene(Menu, OpenSceneMode.Single);
         var castle = EditorSceneManager.OpenScene(Castle, OpenSceneMode.Additive);
 
