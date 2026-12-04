@@ -22,8 +22,8 @@ public class SoldierManager : MonoBehaviour
         new Vector2(-0.47f, -0.95f), new Vector2(-5.47f, 0.05f), new Vector2(4.53f, 0.05f),
     };
 
-    [Header("Askerlerin geldiği yer (kale kapısının dışı)")]
-    public Vector2 entryPoint = new Vector2(-0.47f, -11.5f);
+    [Header("Askerlerin geldiği yer (kale kapısının iç tarafı)")]
+    public Vector2 entryPoint = new Vector2(-0.47f, -5.2f);
 
     readonly Dictionary<int, Soldier> archers = new Dictionary<int, Soldier>();
     readonly Dictionary<int, Soldier> guards = new Dictionary<int, Soldier>();

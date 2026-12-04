@@ -9,6 +9,8 @@ public class AmbientParticles : MonoBehaviour
     public float leavesPerSecond = 4f;
     public Vector2 wind = new Vector2(-0.9f, -0.35f);
     public bool fireflies = true;
+    public bool snow;                    // kar yağışı (karlı dünya)
+    public float snowPerSecond = 45f;
     public float firefliesAtNight = 14f;
     public Vector2 area = new Vector2(34f, 22f);
 
@@ -23,6 +25,7 @@ public class AmbientParticles : MonoBehaviour
 
         if (leafSheet != null) leaves = BuildLeaves();
         if (fireflies) flies = BuildFireflies();
+        if (snow) BuildSnow();
     }
 
     void Update()
@@ -139,6 +142,48 @@ public class AmbientParticles : MonoBehaviour
         size.enabled = true;
         size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(
             new Keyframe(0f, 0.6f), new Keyframe(0.25f, 1.2f), new Keyframe(0.5f, 0.7f), new Keyframe(0.75f, 1.1f), new Keyframe(1f, 0.5f)));
+
+        ps.Play();
+        return ps;
+    }
+
+    ParticleSystem BuildSnow()
+    {
+        var tex = new Texture2D(2, 2);
+        tex.SetPixels(new[] { Color.white, Color.white, Color.white, Color.white });
+        tex.filterMode = FilterMode.Point;
+        tex.Apply();
+        var mat = new Material(Mats.Unlit);
+        mat.mainTexture = tex;
+        var ps = Make("Snow", mat, 42);
+        var shape = ps.shape;
+        shape.scale = new Vector3(area.x * 1.3f, area.y * 1.3f, 0.1f);
+
+        var main = ps.main;
+        main.maxParticles = 600;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(5f, 9f);
+        main.startSpeed = 0f;
+        main.startSize = new ParticleSystem.MinMaxCurve(0.07f, 0.16f);
+        main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 1f, 1f, 0.6f), new Color(0.9f, 0.95f, 1f, 1f));
+
+        var em = ps.emission;
+        em.rateOverTime = snowPerSecond;
+
+        var vel = ps.velocityOverLifetime;
+        vel.enabled = true;
+        vel.space = ParticleSystemSimulationSpace.World;
+        vel.x = new ParticleSystem.MinMaxCurve(-0.6f, -0.1f);
+        vel.y = new ParticleSystem.MinMaxCurve(-1.3f, -0.6f);
+        vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+
+        var noise = ps.noise;
+        noise.enabled = true;
+        noise.strength = 0.4f;
+        noise.frequency = 0.5f;
+
+        var col = ps.colorOverLifetime;
+        col.enabled = true;
+        col.color = Fade(Color.white, 0.1f, 0.85f);
 
         ps.Play();
         return ps;

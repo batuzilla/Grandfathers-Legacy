@@ -21,11 +21,15 @@ public class BearDen : MonoBehaviour
 
     [Header("Ayılar")]
     public float activeRange = 14f;      // oyuncu bu kadar yakınsa yuva uyanır
-    public int maxAlive = 3;
-    public float spawnEvery = 6f;
-    public int enragedMaxAlive = 5;       // can yarının altına inince
-    public float enragedSpawnEvery = 3.5f;
+    public int maxAlive = 2;
+    public float spawnEvery = 7f;
+    public int enragedMaxAlive = 4;       // can yarının altına inince
+    public float enragedSpawnEvery = 4.5f;
     public float bearDetectRange = 8f;
+
+    [Header("Büyü kalkanı")]
+    public bool shielded;                 // içindeki dünya temizlenene kadar hasar almaz
+    public Color shieldColor = new Color(0.45f, 0.75f, 1f, 0.35f);
 
     [Header("Ödül")]
     public int reward = 30;
@@ -41,6 +45,10 @@ public class BearDen : MonoBehaviour
     bool awake;
     float flash;
     Vector3 basePos;
+    SpriteRenderer shield;
+    float nextShieldNotice;
+
+    public bool ShieldUp { get { return shielded && !GameState.ClearedWorlds.Contains(id); } }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics() { All.Clear(); }
@@ -66,6 +74,34 @@ public class BearDen : MonoBehaviour
             eyes.sharedMaterial = Mats.Unlit;   // karanlıkta parlasın
             eyes.enabled = false;
         }
+
+        if (ShieldUp) BuildShield();
+    }
+
+    void BuildShield()
+    {
+        int n = 64;
+        var tex = new Texture2D(n, n, TextureFormat.RGBA32, false);
+        tex.filterMode = FilterMode.Point;
+        for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+            {
+                float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f;
+                float d = Mathf.Sqrt(dx * dx + dy * dy);
+                float a = d > 1f ? 0f : Mathf.Lerp(0.15f, 1f, Mathf.InverseLerp(0.75f, 0.98f, d));
+                if (d > 0.93f && d <= 1f) a = 1f;
+                tex.SetPixel(x, y, new Color(1f, 1f, 1f, a));
+            }
+        tex.Apply();
+        var go = new GameObject("Shield");
+        go.transform.SetParent(transform, false);
+        go.transform.localPosition = new Vector3(0f, 1.1f, 0f);
+        go.transform.localScale = new Vector3(2.6f, 2.1f, 1f);
+        shield = go.AddComponent<SpriteRenderer>();
+        shield.sprite = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), n / 2f);
+        shield.sharedMaterial = Mats.Unlit;
+        shield.sortingOrder = sr.sortingOrder + 2;
+        shield.color = shieldColor;
     }
 
     void OnDestroy() { All.Remove(this); }
@@ -93,6 +129,12 @@ public class BearDen : MonoBehaviour
             if (flash <= 0f) { sr.color = Color.white; transform.position = basePos; }
         }
 
+        if (shield != null)
+        {
+            if (!ShieldUp) { GameFx.Explosion(shield.transform.position, 2.4f); Destroy(shield.gameObject); shield = null; }
+            else { var c = shieldColor; c.a *= 0.75f + 0.25f * Mathf.Sin(Time.time * 2.5f); shield.color = c; }
+        }
+
         if (Closed) return;
 
         // Mağaranın içinde ara sıra parlayan gözler
@@ -110,8 +152,8 @@ public class BearDen : MonoBehaviour
         if (near && !awake)
         {
             awake = true;
-            Notice.Show(displayName + "! Yuvaya ok atarak onu çökert.", 3.5f);
-            Spawn(); Spawn();
+            Notice.Show(ShieldUp ? displayName + " büyülü bir kalkanla korunuyor. Mağaranın ağzından içeri girebilirsin." : displayName + "! Yuvaya ok atarak onu çökert.", 3.5f);
+            Spawn();
             nextSpawn = Time.time + spawnEvery;
         }
         if (!near) { awake = false; return; }
@@ -147,6 +189,17 @@ public class BearDen : MonoBehaviour
     public void Hit(float damage, Vector2 point)
     {
         if (Closed) return;
+        if (ShieldUp)
+        {
+            GameFx.HitSpark(point, 0.6f);
+            if (shield != null) shield.color = new Color(1f, 1f, 1f, 0.8f);
+            if (Time.time > nextShieldNotice)
+            {
+                nextShieldNotice = Time.time + 4f;
+                Notice.Show("Oklar büyü kalkanından sekiyor! Yuvanın içine gir, kalkanın kaynağını yok et.", 3.5f);
+            }
+            return;
+        }
         GameFx.HitSpark(point, 0.5f);
         health.TakeDamage(damage);
     }

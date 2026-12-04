@@ -39,6 +39,7 @@ public class BowShooter : MonoBehaviour
     {
         // Duraklatılmışken menü butonuna tıklamak yayı germesin.
         if (Time.timeScale == 0f) return;
+        if (UIBlock.Active) { if (Drawing) CancelDraw(); return; }   // çanta / inşa açıkken ok atma
 
         UpdateAim();
 
@@ -48,7 +49,7 @@ public class BowShooter : MonoBehaviour
 
         if (!Drawing)
         {
-            if (canShoot && Input.GetMouseButtonDown(0) && Time.time >= nextFireTime) BeginDraw();
+            if (canShoot && Input.GetMouseButton(0) && Time.time >= nextFireTime) BeginDraw();   // basılı tutarken de başlar
             return;
         }
 
@@ -60,8 +61,8 @@ public class BowShooter : MonoBehaviour
 
         if (Input.GetMouseButtonUp(0))
         {
-            if (drawTime >= minDrawTime) StartCoroutine(Release());
-            else CancelDraw();
+            // Kısa bir tık da ok atar (eskiden çok hızlı tıklayınca atış iptal oluyordu)
+            StartCoroutine(Release());
         }
     }
 

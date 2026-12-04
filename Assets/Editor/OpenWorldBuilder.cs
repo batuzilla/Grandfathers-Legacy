@@ -59,9 +59,9 @@ public static class OpenWorldBuilder
 
     // ------------------------------------------------------------------ ortak objeler
 
-    class Copies { public GameObject player, canvas, cmCam; }
+    public class Copies { public GameObject player, canvas, cmCam; }
 
-    static Copies CopyShared(Scene castle, Scene world)
+    public static Copies CopyShared(Scene castle, Scene world)
     {
         var c = new Copies();
         string[] names = { "Main Camera", "Global Light 2D", "CinemachineCamera", "Canvas", "EventSystem", "GameFx", "GlobalVolume" };
@@ -497,7 +497,7 @@ public static class OpenWorldBuilder
         return new WorldBearSpawner.Zone { name = name, center = CellCenter(c), radius = r, count = count, respawnDelay = 35f };
     }
 
-    static void AddToBuildSettings(string path)
+    public static void AddToBuildSettings(string path)
     {
         var list = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
         foreach (var s in list) if (s.path == path) return;

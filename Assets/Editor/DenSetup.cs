@@ -56,6 +56,26 @@ public static class DenSetup
         den.eyesSprite = AssetDatabase.LoadAssetAtPath<Sprite>(Gen + "BearDen_Eyes.png");
         den.bearPrefab = AssetDatabase.LoadAssetAtPath<Enemy>("Assets/Prefabs/Enemy.prefab");
 
+        // Batı yuvası: içinde karlı dünya var, kalkanla korunuyor; ağzından girilir
+        if (id == "west")
+        {
+            den.shielded = true;
+            var ent = new GameObject("Entrance");
+            ent.transform.SetParent(go.transform, false);
+            ent.transform.localPosition = new Vector3(0f, -0.35f, 0f);
+            var eb = ent.AddComponent<BoxCollider2D>();
+            eb.isTrigger = true; eb.size = new Vector2(1.4f, 0.6f);
+            var se = ent.AddComponent<SceneExit>();
+            se.targetScene = "SnowWorld";
+            se.targetSpawn = "FromForest";
+            se.requiresBoss = false;
+            se.arriveMessage = "Yuvanın içi... Her yer buz tutmuş. Soğukta uzun dayanamazsın!";
+            var sp = new GameObject("Spawn_FromDenWest");
+            sp.transform.SetParent(parent, false);
+            sp.transform.position = pos + new Vector2(0f, -2.4f);
+            sp.AddComponent<SpawnPoint>().id = "FromDenWest";
+        }
+
         // Yuvanın üstüne/önüne düşen ağaç ve süsleri temizle
         foreach (var r in world.GetRootGameObjects())
         {

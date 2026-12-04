@@ -87,6 +87,13 @@ public class GateController : MonoBehaviour
 
     void OnWaveEnded()
     {
+        // Kırılan kapıyı dede her dalganın sonunda onarır
+        if (gateWall != null && gateWall.IsBroken)
+        {
+            gateWall.Repair();
+            GameFx.Smoke(closedPos, 1f);
+            Notice.Show("Dede kırılan kapıyı onardı.", 3f);
+        }
         if (!reopenAfterWave || gate == null || !gate.activeSelf) return;
         Play(Raise());
     }

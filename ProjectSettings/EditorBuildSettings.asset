@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Splash.unity
+    guid: 579bea700f3a63c428706cc54e0f1faf
+  - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 883d5d49a2edf5d41b09fd3c614008ad
   - enabled: 1
@@ -14,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/OpenWorld.unity
     guid: 5f3bb0c25de7a82449644089c7757291
+  - enabled: 1
+    path: Assets/Scenes/SnowWorld.unity
+    guid: edb426a6dec0d0948bb25655fb6c6e28
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

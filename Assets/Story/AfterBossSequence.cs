@@ -103,5 +103,6 @@ public class AfterBossSequence : MonoBehaviour
 
         Finished = true;
         spawner.HoldWaves = false;
+        Notice.Show("Ormana giden yol kalenin kuzeyinde. Kapıdan çık, kaleyi dolanıp yeşil oku takip et.", 6f);
     }
 }

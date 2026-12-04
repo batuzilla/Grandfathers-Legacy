@@ -26,6 +26,16 @@ public class Arrow : MonoBehaviour
         var enemy = other.GetComponent<Enemy>();
         if (enemy == null)
         {
+            // Av hayvanı
+            var deer = other.GetComponent<Deer>();
+            if (deer != null)
+            {
+                var dh = other.GetComponent<Health>();
+                if (dh != null && !dh.IsDead) dh.TakeDamage(damage);
+                GameFx.HitSpark(other.ClosestPoint(transform.position));
+                Destroy(gameObject);
+                return;
+            }
             // Ayı yuvasına saplanan ok yuvaya hasar verir
             var den = other.GetComponent<BearDen>();
             if (den != null && !den.Closed)

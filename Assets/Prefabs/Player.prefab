@@ -450,8 +450,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33a156c54a617a04b97b9757b066141a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  holdDistance: 0.38
-  holdHeight: -0.12
+  holdDistance: 0.6
+  holdHeight: 0.04
+  maxPull: 0.32
+  stringColor: {r: 0.93, g: 0.9, b: 0.82, a: 1}
 --- !u!1 &2157903219630937976
 GameObject:
   m_ObjectHideFlags: 0

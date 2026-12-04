@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class GameOverUI : MonoBehaviour
 {
     public static bool IsOver;
+    Button restartButton;
 
     public Health house;
     public Health player;
@@ -79,7 +80,7 @@ public class GameOverUI : MonoBehaviour
         srt.anchoredPosition = new Vector2(0f, 40f);
 
         var size = new Vector2(420f, 76f);
-        MenuUI.MakeButton("YENİDEN DENE  [R]", panel.transform, font, size, new Vector2(0f, -90f), Restart);
+        restartButton = MenuUI.MakeButton("YENİDEN DENE  [R]", panel.transform, font, size, new Vector2(0f, -90f), Restart);
         MenuUI.MakeButton("ANA MENÜ  [M]", panel.transform, font, size, new Vector2(0f, -180f), ToMenu);
 
         panel.SetActive(false);
@@ -135,6 +136,11 @@ public class GameOverUI : MonoBehaviour
         title.text = t;
         title.color = c;
         sub.text = s;
+        if (restartButton != null)
+        {
+            var label = restartButton.GetComponentInChildren<Text>();
+            if (label != null) label.text = win ? "YENİDEN OYNA  [R]" : "YENİDEN DENE  [R]";
+        }
         panel.SetActive(true);
         Time.timeScale = 0f;
 

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class MainMenu : MonoBehaviour
 {
     public string gameScene = "SampleScene";
-    public string title = "DEDENİN KALESİ";
+    public string title = "GRANDFATHER LEGACY";
     public string subtitle = "Dedemizden kalan kaleyi koru!";
     public Font font;
 

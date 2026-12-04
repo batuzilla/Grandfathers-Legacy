@@ -21361,7 +21361,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameScene: SampleScene
-  title: "DEDEN\u0130N KALES\u0130"
+  title: GRANDFATHER LEGACY
   subtitle: Dedemizden kalan kaleyi koru!
   font: {fileID: 0}
   menuMusic: {fileID: 8300000, guid: 85ba2cda7e98e8a4fbdadf4acb8c18e7, type: 3}

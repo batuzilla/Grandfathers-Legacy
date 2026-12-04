@@ -10,6 +10,7 @@ public static class GameState
     public static bool BossDefeated;     // Dead Eye yenildi (açık dünya kapısı açılır)
     public static readonly HashSet<string> ClosedDens = new HashSet<string>();   // Final 3: kapatılan ayı yuvaları
     public static bool EndingDone;       // final sahnesi oynandı
+    public static readonly HashSet<string> ClearedWorlds = new HashSet<string>();   // içi temizlenen yuva dünyaları (kalkan düşer)
 
     // ---------- Oyuncu ----------
     public static float PlayerHealth = -1f;     // -1: kayıt yok
@@ -30,6 +31,13 @@ public static class GameState
     public static readonly List<int> ArcherPosts = new List<int>();
     public static readonly List<int> GuardPosts = new List<int>();
 
+    // ---------- Hayatta kalma ----------
+    public class PlacedBuild { public string scene, id; public Vector2 pos; }
+    public static readonly Dictionary<string, HashSet<Vector3Int>> RemovedTiles = new Dictionary<string, HashSet<Vector3Int>>();   // kesilen ağaç / kırılan kaya (z=1 kaya)
+    public static readonly List<PlacedBuild> Placed = new List<PlacedBuild>();
+    public static string CheckpointScene = "";
+    public static Vector2 CheckpointPos;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void Init() { NewGame(); }
 
@@ -40,6 +48,11 @@ public static class GameState
         BossDefeated = false;
         ClosedDens.Clear();
         EndingDone = false;
+        ClearedWorlds.Clear();
+        RemovedTiles.Clear();
+        Placed.Clear();
+        CheckpointScene = "";
+        Bag.Clear();
         PlayerHealth = -1f;
         Inventory = null;
         InventoryCounts = null;

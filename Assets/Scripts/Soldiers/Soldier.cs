@@ -39,6 +39,8 @@ public class Soldier : MonoBehaviour
     Vector2 pathGoal;
     List<Vector2> path;
     int pathIndex;
+    float stuckTime;
+    Vector2 lastPos;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics() { All.Clear(); }
@@ -157,6 +159,19 @@ public class Soldier : MonoBehaviour
             dir = toPoint.normalized;
         }
         rb.linearVelocity = dir * moveSpeed;
+
+        // Duvara takılıp ilerleyemiyorsa (2 sn) duman içinde nöbet noktasına geçer
+        if ((rb.position - lastPos).sqrMagnitude < 0.0004f) stuckTime += Time.fixedDeltaTime;
+        else stuckTime = 0f;
+        lastPos = rb.position;
+        if (stuckTime > 2f)
+        {
+            stuckTime = 0f;
+            GameFx.Smoke(rb.position, 0.6f);
+            rb.position = Post;
+            transform.position = Post;
+            GameFx.Smoke(Post, 0.6f);
+        }
     }
 
     static Enemy NearestEnemy(Vector2 from, float maxDist)

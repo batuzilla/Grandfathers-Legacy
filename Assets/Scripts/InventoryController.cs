@@ -36,6 +36,11 @@ public class InventoryController : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        // Yay ve ok resimleri sahnede ters bağlanmışsa düzelt (yay eline gelmiyordu)
+        if (bowSprite != null && arrowSprite != null && bowSprite.texture.name == "Arrow" && arrowSprite.texture.name != "Arrow")
+        {
+            var t = bowSprite; bowSprite = arrowSprite; arrowSprite = t;
+        }
         items = new Sprite[slotCount];
         counts = new int[slotCount];
         pop = new float[slotCount];
@@ -119,6 +124,7 @@ public class InventoryController : MonoBehaviour
     {
         // Market/pause açıkken tekerlek market listesini kaydırır, slot değişmesin.
         if (Time.timeScale == 0f) return;
+        if (UIBlock.Active) return;
 
         float scroll = Input.GetAxis("Mouse ScrollWheel");
         if (scroll > 0f) SelectSlot((selected - 1 + slotCount) % slotCount);

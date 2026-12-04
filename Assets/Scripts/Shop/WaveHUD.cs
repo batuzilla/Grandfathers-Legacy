@@ -27,6 +27,10 @@ public class WaveHUD : MonoBehaviour
     void Update()
     {
         if (spawner == null || !spawner.Started) { label.text = ""; return; }
+        // Final: yuvalar kapandı, dalgalar bitti
+        if (GameState.ClosedDens.Count >= BearDen.TotalDens) { label.text = ""; return; }
+        // Dalgalar bekletiliyorsa (sahne/konuşma sırasında) geri sayım gösterme
+        if (spawner.HoldWaves && !spawner.WaveActive) { label.text = ""; return; }
 
         if (spawner.WaveActive)
         {

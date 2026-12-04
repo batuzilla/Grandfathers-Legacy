@@ -38780,7 +38780,7 @@ MonoBehaviour:
   - {x: -0.47, y: -0.95}
   - {x: -5.47, y: 0.05}
   - {x: 4.53, y: 0.05}
-  entryPoint: {x: -0.47, y: -11.5}
+  entryPoint: {x: -0.47, y: -5.2}
 --- !u!4 &605757226
 Transform:
   m_ObjectHideFlags: 0
@@ -47827,6 +47827,7 @@ GameObject:
   - component: {fileID: 1124480892}
   - component: {fileID: 1124480893}
   - component: {fileID: 1124480894}
+  - component: {fileID: 1124480895}
   m_Layer: 0
   m_Name: Story
   m_TagString: Untagged
@@ -48049,7 +48050,7 @@ MonoBehaviour:
       f\u0131rlar."
     infoSeconds: 5
   - type: 5
-    text: "Evin sa\u011F\u0131ndaki tezg\xE2ha git ve [E] tu\u015Funa bas. Y\u0131k\u0131lan
+    text: "Evin sol alt\u0131ndaki tezg\xE2ha git ve [E] tu\u015Funa bas. Y\u0131k\u0131lan
       duvarlar\u0131 buradan tamir edersin."
     infoSeconds: 5
   - type: 6
@@ -48125,6 +48126,22 @@ MonoBehaviour:
     text: "Bu gece me\u015Faleleri korkudan de\u011Fil, bayram i\xE7in yakaca\u011F\u0131z!"
   - dede: 0
     text: "Dedenin kalesi... art\u0131k hepimizin kalesi."
+--- !u!114 &1124480895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1124480883}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c0b915ec8f0e9748ad7df732ffa54fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 0}
+  label: Orman
+  onlyAfterBoss: 1
+  hideDuringWaves: 1
 --- !u!1 &1131060148
 GameObject:
   m_ObjectHideFlags: 0
@@ -66381,8 +66398,8 @@ MonoBehaviour:
   maxArrowStack: 20
   infiniteArrows: 1
   weaponPivot: {fileID: 52680757}
-  bowSprite: {fileID: -4346244404228752641, guid: feca7c7d44356e24084234f925d02a2c, type: 3}
-  arrowSprite: {fileID: -6251451809504726511, guid: 78cfc536f092f7c478758db573962bce, type: 3}
+  bowSprite: {fileID: -6251451809504726511, guid: 78cfc536f092f7c478758db573962bce, type: 3}
+  arrowSprite: {fileID: -4346244404228752641, guid: feca7c7d44356e24084234f925d02a2c, type: 3}
 --- !u!114 &1596006346
 MonoBehaviour:
   m_ObjectHideFlags: 0

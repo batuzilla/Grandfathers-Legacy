@@ -97,10 +97,13 @@ public class DialogueUI : MonoBehaviour
         panel.SetActive(false);
     }
 
+    public static bool TestAutoAdvance;
+
     static bool Advance()
     {
         // Oyun duraklatılmışken (pause/market) diyalog ilerlemesin.
         if (Time.timeScale == 0f) return false;
+        if (TestAutoAdvance) return true;   // sadece otomatik test sırasında
         return Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || Input.GetMouseButtonDown(0);
     }
 }

@@ -1,0 +1,3 @@
+SnowFloor.png ve SnowNature.png: Ninja Adventure Asset Pack (CC0) TilesetFloor ve TilesetNature kopyaları, karlı dünya için dilimlendi. AI ile üretilmedi.
+Resources/Items ve Resources/Build görselleri: Ninja Adventure Asset Pack (CC0) Items/Resource, Items/Tool, FX/Particle ve tileset_camp parçaları. AI ile üretilmedi.
+Resources/Animals/Deer*.png: Ninja Adventure Horse (CC0) kodla geyik rengine boyanıp boynuz eklendi. Items/hide.png ve furcoat.png: kodla çizildi (Claude). Steam AI etiketi için değiştirilecekler listesine ekle.
