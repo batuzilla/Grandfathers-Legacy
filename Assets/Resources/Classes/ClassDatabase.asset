@@ -1,0 +1,335 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f36865e1a025520449e6cb280ee410f9, type: 3}
+  m_Name: ClassDatabase
+  m_EditorClassIdentifier: 
+  baseSheet: {fileID: 2800000, guid: d4c288db24e284d4b950321a3b590816, type: 3}
+  classes:
+  - id: warrior
+    heroName: Aldric
+    title: "SAVA\u015E\xC7I"
+    description: "A\u011F\u0131r z\u0131rhl\u0131 \xF6n saf sava\u015F\xE7\u0131s\u0131.
+      Darbeleri kalkan\u0131yla kar\u015F\u0131lar, yak\u0131n d\xF6v\xFC\u015Fte
+      sars\u0131lmaz."
+    weapon: "K\u0131l\u0131\xE7 ve kalkan"
+    tint: {r: 0.75, g: 0.82, b: 0.9, a: 1}
+    maxHealth: 140
+    speedMul: 0.95
+    damageMul: 1
+    damageTakenMul: 0.8
+    starHealth: 5
+    starDamage: 3
+    starSpeed: 2
+    starEase: 5
+    sheet: {fileID: 2800000, guid: d4c288db24e284d4b950321a3b590816, type: 3}
+    face: {fileID: -7527145504033472756, guid: af576b27eebfbf14eb41387fb0bdf024, type: 3}
+    attack: 1
+    weaponIcon: {fileID: -6251451809504726511, guid: 4a61ef2b5be5336498b55c3dd36d5493, type: 3}
+    weaponHand: {fileID: -6251451809504726511, guid: 4a61ef2b5be5336498b55c3dd36d5493, type: 3}
+    handAngle: -90
+    handDistance: 0.52
+    handSize: 0.8
+    handUpright: 0
+    attackHint: "Sol t\u0131k: k\u0131l\u0131\xE7la savur. Sa\u011F t\u0131k bas\u0131l\u0131:
+      kalkanla korun (hasar\u0131n %70'ini engeller ama yava\u015Flars\u0131n)."
+    attackDamage: 26
+    attackCooldown: 0.42
+    knockback: 5
+    attackSfx: {fileID: 8300000, guid: ec2c61a3d6e2714498832ba96a221e26, type: 3}
+    hitSfx: {fileID: 8300000, guid: 952fc02e3a522b94eb21150f5487b1cb, type: 3}
+    meleeRange: 1.35
+    meleeArc: 120
+    slashSheet: {fileID: 2800000, guid: 74e025647818d4d4288fa5f530e0c49a, type: 3}
+    slashCell: 32
+    slashScale: 1.3
+    canBlock: 1
+    blockDamage: 0.3
+    rageBonus: 0
+    projectileSheet: {fileID: 0}
+    projectileCellW: 16
+    projectileCellH: 16
+    projectileTint: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 10
+    projectileScale: 1
+    projectileLife: 1.6
+    impactSheet: {fileID: 0}
+    impactCell: 32
+    magazine: 0
+    reloadTime: 1.4
+    lifesteal: 0
+    slowOnHit: 0
+    slowSeconds: 2
+  - id: archer
+    heroName: Vesper
+    title: "OK\xC7U"
+    description: "Orman\u0131n sessiz avc\u0131s\u0131. Uzaktan vurur, h\u0131zl\u0131
+      hareket eder, yak\u0131na gelen d\xFC\u015Fmana kar\u015F\u0131 k\u0131r\u0131lgand\u0131r."
+    weapon: Yay
+    tint: {r: 0.6, g: 0.9, b: 0.5, a: 1}
+    maxHealth: 90
+    speedMul: 1.15
+    damageMul: 1.2
+    damageTakenMul: 1
+    starHealth: 2
+    starDamage: 4
+    starSpeed: 5
+    starEase: 4
+    sheet: {fileID: 2800000, guid: e4ac2198f7f2f464d9a8e965e5f6b0e3, type: 3}
+    face: {fileID: -7527145504033472756, guid: 8c35e49b047c6a94dbb75e6e08f0812f, type: 3}
+    attack: 0
+    weaponIcon: {fileID: 0}
+    weaponHand: {fileID: 0}
+    handAngle: 0
+    handDistance: 0.4
+    handSize: 1
+    handUpright: 0
+    attackHint: "Sol t\u0131k\u0131 bas\u0131l\u0131 tut ve b\u0131rak: ok fareye
+      do\u011Fru f\u0131rlar."
+    attackDamage: 20
+    attackCooldown: 0.5
+    knockback: 4
+    attackSfx: {fileID: 0}
+    hitSfx: {fileID: 0}
+    meleeRange: 1.3
+    meleeArc: 110
+    slashSheet: {fileID: 0}
+    slashCell: 32
+    slashScale: 1.3
+    canBlock: 0
+    blockDamage: 0.3
+    rageBonus: 0
+    projectileSheet: {fileID: 0}
+    projectileCellW: 16
+    projectileCellH: 16
+    projectileTint: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 10
+    projectileScale: 1
+    projectileLife: 1.6
+    impactSheet: {fileID: 0}
+    impactCell: 32
+    magazine: 0
+    reloadTime: 1.4
+    lifesteal: 0
+    slowOnHit: 0
+    slowSeconds: 2
+  - id: mage
+    heroName: Isolde
+    title: "B\xDCY\xDCC\xDC"
+    description: "Element b\xFCy\xFClerinin ustas\u0131. Kalabal\u0131klar\u0131
+      dondurur ve yakar, ama can\u0131 azd\u0131r."
+    weapon: "Buz asas\u0131"
+    tint: {r: 0.55, g: 0.8, b: 1, a: 1}
+    maxHealth: 80
+    speedMul: 1
+    damageMul: 1.35
+    damageTakenMul: 1.1
+    starHealth: 1
+    starDamage: 5
+    starSpeed: 3
+    starEase: 2
+    sheet: {fileID: 2800000, guid: 9cd35008347463c4cb6c1f808da81bbe, type: 3}
+    face: {fileID: -7527145504033472756, guid: 356438524d4b51343af490c4da5cd1b2, type: 3}
+    attack: 2
+    weaponIcon: {fileID: -6251451809504726511, guid: f1e5848e0da10d742aa149c2a48ca0a0, type: 3}
+    weaponHand: {fileID: -6251451809504726511, guid: f1e5848e0da10d742aa149c2a48ca0a0, type: 3}
+    handAngle: -90
+    handDistance: 0.5
+    handSize: 0.8
+    handUpright: 0
+    attackHint: "Sol t\u0131k: buz topu f\u0131rlat. Vurdu\u011Fun d\xFC\u015Fman
+      bir s\xFCre yava\u015Flar."
+    attackDamage: 22
+    attackCooldown: 0.5
+    knockback: 2
+    attackSfx: {fileID: 8300000, guid: ed69e2e16d096164c897df2ffff9e454, type: 3}
+    hitSfx: {fileID: 8300000, guid: 1c903b04eb670b045ae29ec752ba3171, type: 3}
+    meleeRange: 1.3
+    meleeArc: 110
+    slashSheet: {fileID: 0}
+    slashCell: 32
+    slashScale: 1.3
+    canBlock: 0
+    blockDamage: 0.3
+    rageBonus: 0
+    projectileSheet: {fileID: 2800000, guid: 08f9562e89597f840a76d7af3e3cc2ff, type: 3}
+    projectileCellW: 16
+    projectileCellH: 16
+    projectileTint: {r: 0.6, g: 0.9, b: 1, a: 1}
+    projectileSpeed: 9
+    projectileScale: 1.2
+    projectileLife: 1.6
+    impactSheet: {fileID: 2800000, guid: b0cc55de00713e6459a4821a7b34d4c5, type: 3}
+    impactCell: 32
+    magazine: 0
+    reloadTime: 1.4
+    lifesteal: 0
+    slowOnHit: 0.45
+    slowSeconds: 2
+  - id: necromancer
+    heroName: Vexis
+    title: NECROMANCER
+    description: "\xD6l\xFCleri aya\u011Fa kald\u0131ran karanl\u0131k b\xFCy\xFCc\xFC.
+      \u0130skelet ordusu onun yerine sava\u015F\u0131r."
+    weapon: Lanetli kitap
+    tint: {r: 0.7, g: 0.5, b: 0.95, a: 1}
+    maxHealth: 90
+    speedMul: 0.95
+    damageMul: 1.1
+    damageTakenMul: 1
+    starHealth: 2
+    starDamage: 4
+    starSpeed: 2
+    starEase: 3
+    sheet: {fileID: 2800000, guid: 908dd4ec9f9add34e82a4aa6653bfa18, type: 3}
+    face: {fileID: -7527145504033472756, guid: 17b8b69e00d21d34e8916c3578bc21ff, type: 3}
+    attack: 2
+    weaponIcon: {fileID: -6251451809504726511, guid: 625b3c59a1992434e8d95a2cb1ae1029, type: 3}
+    weaponHand: {fileID: -6251451809504726511, guid: 625b3c59a1992434e8d95a2cb1ae1029, type: 3}
+    handAngle: 0
+    handDistance: 0.38
+    handSize: 0.9
+    handUpright: 1
+    attackHint: "Sol t\u0131k: lanetli ruh g\xF6nder. Verdi\u011Fin hasar\u0131n
+      bir k\u0131sm\u0131 sana can olarak d\xF6ner."
+    attackDamage: 18
+    attackCooldown: 0.55
+    knockback: 1.5
+    attackSfx: {fileID: 8300000, guid: 9bad8d3a85e417b4781bae6cebe65a81, type: 3}
+    hitSfx: {fileID: 8300000, guid: f34fdfb0c391f67449084363ec3c936d, type: 3}
+    meleeRange: 1.3
+    meleeArc: 110
+    slashSheet: {fileID: 0}
+    slashCell: 32
+    slashScale: 1.3
+    canBlock: 0
+    blockDamage: 0.3
+    rageBonus: 0
+    projectileSheet: {fileID: 2800000, guid: 08587346371434b4aa3ebc392fac84d3, type: 3}
+    projectileCellW: 32
+    projectileCellH: 32
+    projectileTint: {r: 0.85, g: 0.6, b: 1, a: 1}
+    projectileSpeed: 7
+    projectileScale: 0.8
+    projectileLife: 2
+    impactSheet: {fileID: 2800000, guid: 45c14956143681a47a7a7cda36579321, type: 3}
+    impactCell: 32
+    magazine: 0
+    reloadTime: 1.4
+    lifesteal: 0.25
+    slowOnHit: 0
+    slowSeconds: 2
+  - id: gunslinger
+    heroName: Hank
+    title: "TET\u0130K\xC7\u0130"
+    description: "H\u0131zl\u0131 el, keskin g\xF6z. Tek mermiyle kritik vuru\u015F
+      yapar, \u015Farj\xF6r de\u011Fi\u015Ftirirken savunmas\u0131zd\u0131r."
+    weapon: "Alt\u0131patlar"
+    tint: {r: 1, g: 0.75, b: 0.45, a: 1}
+    maxHealth: 100
+    speedMul: 1.05
+    damageMul: 1.25
+    damageTakenMul: 1
+    starHealth: 3
+    starDamage: 4
+    starSpeed: 4
+    starEase: 3
+    sheet: {fileID: 2800000, guid: 20be3165d8d781e458bf3c8ae734209c, type: 3}
+    face: {fileID: -7527145504033472756, guid: 7767fd7ded200ca49aaa6f0daafdc69e, type: 3}
+    attack: 3
+    weaponIcon: {fileID: 21300000, guid: cd5f5dcebddb6ec4c85a0715fede4452, type: 3}
+    weaponHand: {fileID: 21300000, guid: cd5f5dcebddb6ec4c85a0715fede4452, type: 3}
+    handAngle: 0
+    handDistance: 0.42
+    handSize: 0.7
+    handUpright: 0
+    attackHint: "Sol t\u0131k: ate\u015F et. 6 mermin var; bitince kendili\u011Finden
+      ya da [R] ile doldurursun."
+    attackDamage: 30
+    attackCooldown: 0.2
+    knockback: 3
+    attackSfx: {fileID: 8300000, guid: a423d5359677d8f45839f0136ae00994, type: 3}
+    hitSfx: {fileID: 8300000, guid: fcc8c48341e784c4b8f792ae909ac9bc, type: 3}
+    meleeRange: 1.3
+    meleeArc: 110
+    slashSheet: {fileID: 0}
+    slashCell: 32
+    slashScale: 1.3
+    canBlock: 0
+    blockDamage: 0.3
+    rageBonus: 0
+    projectileSheet: {fileID: 2800000, guid: e6ad793db77dbf146a8277189fda14fe, type: 3}
+    projectileCellW: 6
+    projectileCellH: 3
+    projectileTint: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 22
+    projectileScale: 1
+    projectileLife: 0.9
+    impactSheet: {fileID: 0}
+    impactCell: 32
+    magazine: 6
+    reloadTime: 1.3
+    lifesteal: 0
+    slowOnHit: 0
+    slowSeconds: 2
+  - id: berserker
+    heroName: Ulfric
+    title: BERSERKER
+    description: "\xD6fkesiyle sava\u015Fan vah\u015Fi sava\u015F\xE7\u0131. Hasar
+      ald\u0131k\xE7a g\xFC\xE7lenir, z\u0131rh giymez."
+    weapon: "\xC7ift balta"
+    tint: {r: 1, g: 0.45, b: 0.4, a: 1}
+    maxHealth: 160
+    speedMul: 1.1
+    damageMul: 1.3
+    damageTakenMul: 1.15
+    starHealth: 4
+    starDamage: 5
+    starSpeed: 4
+    starEase: 2
+    sheet: {fileID: 2800000, guid: 65223b53f6686fd47893749376bfef7f, type: 3}
+    face: {fileID: -7527145504033472756, guid: 6d526a2e8ec679342955abf47f725152, type: 3}
+    attack: 1
+    weaponIcon: {fileID: -6251451809504726511, guid: ea35873ca2c454e4199817d62b0ffee6, type: 3}
+    weaponHand: {fileID: -6251451809504726511, guid: ea35873ca2c454e4199817d62b0ffee6, type: 3}
+    handAngle: -90
+    handDistance: 0.48
+    handSize: 0.85
+    handUpright: 0
+    attackHint: "Sol t\u0131k: baltayla geni\u015F savur. Can\u0131n azald\u0131k\xE7a
+      daha sert vurursun."
+    attackDamage: 30
+    attackCooldown: 0.55
+    knockback: 6
+    attackSfx: {fileID: 8300000, guid: ed1e9248edc6db34ba6e48c305e7bb58, type: 3}
+    hitSfx: {fileID: 8300000, guid: d86258f5abb8c0547b57922bef5e00f8, type: 3}
+    meleeRange: 1.45
+    meleeArc: 150
+    slashSheet: {fileID: 2800000, guid: 016f72ef1b3fee94db8cd10824bce56d, type: 3}
+    slashCell: 32
+    slashScale: 1.5
+    canBlock: 0
+    blockDamage: 0.3
+    rageBonus: 0.6
+    projectileSheet: {fileID: 0}
+    projectileCellW: 16
+    projectileCellH: 16
+    projectileTint: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 10
+    projectileScale: 1
+    projectileLife: 1.6
+    impactSheet: {fileID: 0}
+    impactCell: 32
+    magazine: 0
+    reloadTime: 1.4
+    lifesteal: 0
+    slowOnHit: 0
+    slowSeconds: 2

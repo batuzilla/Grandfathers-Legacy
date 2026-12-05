@@ -34,6 +34,7 @@ public class MenuWalker : MonoBehaviour
 
     void Update()
     {
+        if (frames == null || sr == null) return;   // oyun açıkken kod yeniden derlenirse
         if (wait > 0f)
         {
             wait -= Time.deltaTime;

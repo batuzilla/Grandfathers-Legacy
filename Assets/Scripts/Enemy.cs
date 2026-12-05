@@ -272,6 +272,15 @@ public class Enemy : MonoBehaviour
         }
         if (soldier != null) return soldier;
 
+        // Necromancer iskeletleri
+        foreach (var m in Minion.All)
+        {
+            if (m == null || !m.IsAlive) continue;
+            float d = Vector2.Distance(transform.position, m.transform.position);
+            if (d < best) { best = d; soldier = m.transform; }
+        }
+        if (soldier != null) return soldier;
+
         return castleTarget;
     }
 
@@ -306,6 +315,7 @@ public class Enemy : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
         rb.simulated = false;
         foreach (var c in GetComponents<Collider2D>()) c.enabled = false;
+        if (GetComponent<BossAnimator>() == null) Corpse.Spawn(this, sr);   // ceset bir süre yerde kalır
         Destroy(gameObject, 0.35f);
     }
 }

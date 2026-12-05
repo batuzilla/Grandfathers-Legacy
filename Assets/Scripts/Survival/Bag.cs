@@ -116,11 +116,13 @@ public static class UIBlock
 {
     public static bool InventoryOpen;
     public static bool BuildOpen;
+    public static bool SkillTreeOpen;
+    public static bool ConsoleOpen;
     public static int EscFrame = -1;
-    public static bool Active { get { return InventoryOpen || BuildOpen; } }
+    public static bool Active { get { return InventoryOpen || BuildOpen || SkillTreeOpen || ConsoleOpen; } }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics() { InventoryOpen = false; BuildOpen = false; EscFrame = -1; }
+    static void ResetStatics() { InventoryOpen = false; BuildOpen = false; SkillTreeOpen = false; ConsoleOpen = false; EscFrame = -1; }
 }
 
 

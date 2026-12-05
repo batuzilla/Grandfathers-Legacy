@@ -15,6 +15,8 @@ public class MainMenu : MonoBehaviour
     GameObject mainPanel;
     GameObject settingsPanel;
     GameObject helpPanel;
+    NewGameFlow flow;
+    GameObject subtitleGo, tipGo;
 
     void Reset()
     {
@@ -65,6 +67,7 @@ public class MainMenu : MonoBehaviour
 
         var s = UIBuild.Text("Subtitle", canvas.transform, font, 32, FontStyle.Normal, new Color(0.92f, 0.9f, 0.82f), TextAnchor.MiddleCenter);
         s.text = subtitle;
+        subtitleGo = s.gameObject;
         s.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(3f, -3f);
         var srt = s.rectTransform;
         srt.anchorMin = srt.anchorMax = new Vector2(0.5f, 1f);
@@ -75,6 +78,7 @@ public class MainMenu : MonoBehaviour
         // Alt bilgi: dönen ipuçları, sürüm, emeği geçenler
         var tip = UIBuild.BodyText("Tip", canvas.transform, 26, new Color(1f, 0.95f, 0.8f, 0.9f), TextAnchor.LowerCenter);
         tip.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2f, -2f);
+        tipGo = tip.gameObject;
         var tiprt = tip.rectTransform;
         tiprt.anchorMin = new Vector2(0f, 0f); tiprt.anchorMax = new Vector2(1f, 0f);
         tiprt.pivot = new Vector2(0.5f, 0f);
@@ -133,6 +137,9 @@ public class MainMenu : MonoBehaviour
         hrt.anchorMin = Vector2.zero; hrt.anchorMax = Vector2.one;
         hrt.offsetMin = new Vector2(70f, 150f); hrt.offsetMax = new Vector2(-70f, -130f);
         MenuUI.MakeButton("GERİ", helpPanel.transform, font, size, new Vector2(0f, -236f), () => Show(null));
+
+        // Yeni oyun: zorluk ve sınıf seçimi
+        flow = new NewGameFlow(canvas.transform, font, () => Show(null), StartGame, Click);
 
         // Açılış kararması ve canlı süsler
         var fade = UIBuild.Image("Fade", canvas.transform, Color.black);
@@ -197,6 +204,8 @@ public class MainMenu : MonoBehaviour
     void Show(GameObject panel)
     {
         if (panel != null || settingsPanel.activeSelf || helpPanel.activeSelf) Click();
+        if (flow != null) flow.Close();
+        SetFlowChrome(false);
         settingsPanel.SetActive(panel == settingsPanel);
         helpPanel.SetActive(panel == helpPanel);
         mainPanel.SetActive(panel == null);
@@ -205,6 +214,20 @@ public class MainMenu : MonoBehaviour
     void Play()
     {
         Click();
+        mainPanel.SetActive(false);
+        SetFlowChrome(true);
+        flow.Open();
+    }
+
+    // Seçim ekranındayken alt başlığı ve ipucunu gizle (yer açmak için)
+    void SetFlowChrome(bool open)
+    {
+        if (subtitleGo != null) subtitleGo.SetActive(!open);
+        if (tipGo != null) tipGo.SetActive(!open);
+    }
+
+    void StartGame()
+    {
         GameState.NewGame();
         SceneManager.LoadScene(gameScene);
     }

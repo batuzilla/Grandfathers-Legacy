@@ -25,7 +25,7 @@ public class PlayerDeath : MonoBehaviour
     void Update()
     {
         #if UNITY_EDITOR
-        if (Input.GetKeyDown(KeyCode.K)) health.TakeDamage(10f);   // sadece editörde test için
+        if (Input.GetKeyDown(KeyCode.F9)) health.TakeDamage(10f);   // K artık skill ağacı   // sadece editörde test için
 #endif
     }
 #endif

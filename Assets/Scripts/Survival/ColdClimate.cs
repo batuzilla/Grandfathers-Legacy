@@ -25,6 +25,7 @@ public class ColdClimate : MonoBehaviour
         var p = GameObject.FindGameObjectWithTag("Player");
         if (p != null) { player = p.GetComponent<Health>(); playerT = p.transform; }
         Warmth = max;
+        drainPerSecond *= Difficulty.ColdDrain;
         BuildUI();
         Invoke("Hint", 2.5f);
     }

@@ -43,6 +43,8 @@ public class BowShooter : MonoBehaviour
 
         UpdateAim();
 
+        if (!PlayerClass.UsesBow) { if (Drawing) CancelDraw(); return; }   // diğer sınıfların silahı ClassWeapon'da
+
         if (Releasing) return;
 
         bool canShoot = (health == null || !health.IsDead) && BowInHand() && InventoryController.Instance.HasArrow();
@@ -65,6 +67,9 @@ public class BowShooter : MonoBehaviour
             StartCoroutine(Release());
         }
     }
+
+    // Okçu olmayan sınıflar saldırınca da "atış" olayı tetiklensin (öğretici vb.)
+    public void NotifyShot() { if (Shot != null) Shot(); }
 
     void UpdateAim()
     {
@@ -139,6 +144,7 @@ public class BowShooter : MonoBehaviour
         Vector2 dir = AimDir;
         Vector2 spawnPos = (Vector2)transform.position + dir * spawnDistance;
         Arrow arrow = Instantiate(arrowPrefab, spawnPos, Quaternion.identity);
+        arrow.damage *= PlayerClass.DamageMul;
         arrow.Launch(dir);
         GameAudio.Shoot();
         if (Shot != null) Shot();

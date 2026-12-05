@@ -178,7 +178,7 @@ public class InventoryController : MonoBehaviour
         if (has)
         {
             items[i].texture.filterMode = FilterMode.Point;
-            icons[i].sprite = items[i];
+            icons[i].sprite = items[i] == bowSprite ? PlayerClass.WeaponIcon(items[i]) : items[i];   // silah eşyası sınıfa göre görünür
         }
 
         bool isArrow = has && items[i] == arrowSprite && !infiniteArrows;

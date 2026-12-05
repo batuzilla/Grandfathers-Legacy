@@ -87,6 +87,12 @@ public class BowAim : MonoBehaviour
         float angle = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg;
         pivot.localRotation = Quaternion.Euler(0f, 0f, angle);
 
+        // Okçu değilse yayı gizle (eldeki silahı ClassWeapon çizer)
+        bool bow = PlayerClass.UsesBow;
+        if (bowSr != null) bowSr.enabled = bow;
+        if (bowString != null) bowString.enabled = bow;
+        if (!bow) { if (nocked != null) nocked.enabled = false; return; }
+
         // Yukarı nişan alınca yay karakterin arkasında kalır
         int order = d.y > 0.35f ? body.sortingOrder - 1 : body.sortingOrder + 1;
         if (bowSr != null) bowSr.sortingOrder = order;

@@ -80,6 +80,20 @@ public class TutorialSequence : MonoBehaviour
         irt.offsetMax = new Vector2(-16f, 32f);
     }
 
+    // Okçu olmayan sınıflarda yay adımlarının metnini sınıfın silahına göre değiştir
+    static string ClassText(Step step)
+    {
+        var c = PlayerClass.Current;
+        if (PlayerClass.UsesBow || c == null) return step.text;
+        switch (step.type)
+        {
+            case TutorialStepType.PickBow: return "Yerdeki silahını (" + c.weapon.ToLowerInvariant() + ") al: yanına git ve [E] tuşuna bas.";
+            case TutorialStepType.EquipBow: return "Silahını eline al: 1-4 tuşları veya fare tekerleği ile silahın olduğu slotu seç.";
+            case TutorialStepType.Shoot: return string.IsNullOrEmpty(c.attackHint) ? "Sol tık ile saldır." : c.attackHint;
+        }
+        return step.text;
+    }
+
     public IEnumerator Run(GameObject playerGo)
     {
         if (skipTutorial || steps == null || steps.Length == 0) yield break;
@@ -101,7 +115,7 @@ public class TutorialSequence : MonoBehaviour
             var step = steps[i];
             header.text = "GÖREV " + (i + 1) + "/" + steps.Length;
             header.color = new Color(1f, 0.85f, 0.4f);
-            body.text = step.text;
+            body.text = ClassText(step);
             body.color = Color.white;
 
             Vector2 startPos = playerGo.transform.position;

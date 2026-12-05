@@ -67,6 +67,7 @@ public static class GameState
         ArcherPosts.Clear();
         GuardPosts.Clear();
         Coin.ResetTotal();
+        Progression.Reset();
         SoldierManager.ResetForNewGame();
     }
 
