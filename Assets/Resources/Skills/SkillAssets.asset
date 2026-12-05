@@ -1,0 +1,259 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad676d5b355c1a547a0f5db692246e50, type: 3}
+  m_Name: SkillAssets
+  m_EditorClassIdentifier: 
+  entries:
+  - key: icon/Necromancy
+    asset: {fileID: -7841636702536913860, guid: b938b6eeba715cb43a549ec3ee35c257, type: 3}
+  - key: icon/NecromancyDisabled
+    asset: {fileID: 8888807003042603230, guid: 73ba682cf0bf6c344898f5af4a61e9bf, type: 3}
+  - key: icon/DefenseUpgrade
+    asset: {fileID: -205144704122338166, guid: 1de4af244077b9a4ba1f35539019187d, type: 3}
+  - key: icon/DefenseUpgradeDisabled
+    asset: {fileID: -4875109684069104391, guid: 846dccf132988404594d225102a4501f, type: 3}
+  - key: icon/Arrow
+    asset: {fileID: -4346244404228752641, guid: 398e661db38125d49b0068ebd0282cc5, type: 3}
+  - key: icon/ArrowDisabled
+    asset: {fileID: 5907182157201046979, guid: db41800fb1c51ad4ab4cee43da032119, type: 3}
+  - key: icon/BookDeath
+    asset: {fileID: -4266006809109801912, guid: 5915a812fd60e7643b627f9e2cd12443, type: 3}
+  - key: icon/BookDeathDisabled
+    asset: {fileID: 8394093727861830896, guid: 51915dc2eaf02d84ab88bcc64ebd6e01, type: 3}
+  - key: icon/BookRock
+    asset: {fileID: 227716384124514126, guid: db364087a9b0338478e476140dc59d78, type: 3}
+  - key: icon/BookRockDisabled
+    asset: {fileID: -6187609063261458846, guid: 186f2fab4a861324d81966b52b0dd550, type: 3}
+  - key: icon/Mist
+    asset: {fileID: -6300487355759073710, guid: 6844e7b13aa5e0c41a97be4ae48b7e20, type: 3}
+  - key: icon/MistDisabled
+    asset: {fileID: 5305982934229770357, guid: fd674212c7cb69a46b4ca789f4341405, type: 3}
+  - key: icon/Downgrade
+    asset: {fileID: -7360022419767180686, guid: eafc93b1d4b406746865b9ea2844ab8f, type: 3}
+  - key: icon/DowngradeDisabled
+    asset: {fileID: 5625821179235631209, guid: c67ae310395f12a47b5e256d2c7b2881, type: 3}
+  - key: icon/Permutation
+    asset: {fileID: -5370881635111855658, guid: e4aa3f2783305174eb003b7af3b784f3, type: 3}
+  - key: icon/PermutationDisabled
+    asset: {fileID: -165801936803986104, guid: 5be5566f7188cd143ad1a3f606933c1a, type: 3}
+  - key: icon/Vision
+    asset: {fileID: 1737981779093564301, guid: 52750262fe79ee44e916ac1c1ead53b2, type: 3}
+  - key: icon/VisionDisabled
+    asset: {fileID: -7741498612556650137, guid: e9d954f327d9d424e978a09805a18257, type: 3}
+  - key: icon/Death
+    asset: {fileID: 6991849013916550155, guid: 5ebbda74e5b2b1642aa2d8debaea760f, type: 3}
+  - key: icon/DeathDisabled
+    asset: {fileID: 5030345850210862311, guid: dfb7b7481fb600a418e7d97f716d3ef5, type: 3}
+  - key: icon/Heal
+    asset: {fileID: 2903848411162822477, guid: b4dfdb0ba1ae1cb45ac76559d1530a02, type: 3}
+  - key: icon/HealDisabled
+    asset: {fileID: -5369262818884664796, guid: 7f0e2dddb98bf86498a0ead172f19d61, type: 3}
+  - key: icon/Guard
+    asset: {fileID: -7809785511404226330, guid: ea07ce131bc87004cb1bc6b8b938f1b9, type: 3}
+  - key: icon/GuardDisabled
+    asset: {fileID: -9086109538686587390, guid: 048fe9e1291778b4f81a2be0e721008b, type: 3}
+  - key: icon/Explosion
+    asset: {fileID: 5986030973748356752, guid: f15d7201df0594e4190a954a06033ecf, type: 3}
+  - key: icon/ExplosionDisabled
+    asset: {fileID: 4737790460393868095, guid: b446c580de69ac4449dacdf6ead36b70, type: 3}
+  - key: icon/OrbDarkness
+    asset: {fileID: 4790974726906249773, guid: 0cdee82b8d514194b9b9f29f16658e06, type: 3}
+  - key: icon/Amulet
+    asset: {fileID: 9090724530243979454, guid: 707a1926cc8c56b48af2e17d71ecd7b3, type: 3}
+  - key: icon/AmuletDisabled
+    asset: {fileID: 4314777603211036712, guid: 5fdf05d09a9227f4c828bdda2c35571f, type: 3}
+  - key: sheet/Skeleton
+    asset: {fileID: 2800000, guid: 9d615ea72990f37489d77b1dc66fc7b8, type: 3}
+  - key: sheet/SkeletonDemon
+    asset: {fileID: 2800000, guid: 8322177d46f2aad4aa323d51f6c32660, type: 3}
+  - key: fx/Arrow
+    asset: {fileID: 2800000, guid: 58fb7501965e3c74780f65cf674ef939, type: 3}
+  - key: fx/CurseHit
+    asset: {fileID: 2800000, guid: 45c14956143681a47a7a7cda36579321, type: 3}
+  - key: fx/CurseArea
+    asset: {fileID: 2800000, guid: 08587346371434b4aa3ebc392fac84d3, type: 3}
+  - key: fx/ShieldCircle
+    asset: {fileID: 2800000, guid: c0b0c341156bb4d4d8bd031f2da2e0ae, type: 3}
+  - key: sfx/Summon
+    asset: {fileID: 8300000, guid: 6b084bda421088841bfcf452c0e58b0f, type: 3}
+  - key: sfx/Curse
+    asset: {fileID: 8300000, guid: 2218a31900c33484b93b6cfaaae33855, type: 3}
+  - key: sfx/Shield
+    asset: {fileID: 8300000, guid: d98f598e235502242a72651eee10e748, type: 3}
+  - key: icon/Punch
+    asset: {fileID: -4335222134116007343, guid: f402fd49acc33a2469e684bf7a74f617, type: 3}
+  - key: icon/PunchDisabled
+    asset: {fileID: -2901649544164628132, guid: 1864c2e65c711764bbf1bdde8e77eea7, type: 3}
+  - key: icon/Armor
+    asset: {fileID: -2757887451555568444, guid: 99375ca7abb4ea649b417434f58f5179, type: 3}
+  - key: icon/ArmorDisabled
+    asset: {fileID: 4148080115581500812, guid: 3355b8ac9a86c3742b1d644038b762ee, type: 3}
+  - key: icon/Counter
+    asset: {fileID: 4952043566522609014, guid: ef988fe07b46f614d896bf0ff7384c6f, type: 3}
+  - key: icon/CounterDisabled
+    asset: {fileID: 8388006183239225241, guid: c54ab300e7e79ae4d87d9ecaf2ba9c70, type: 3}
+  - key: icon/AttackUpgrade
+    asset: {fileID: 6969427886737629405, guid: 6637959b5f322474099972afeecd1800, type: 3}
+  - key: icon/AttackUpgradeDisabled
+    asset: {fileID: 6924032870136856138, guid: 631ba4592eb25774bac9502d3e51d934, type: 3}
+  - key: icon/Cut
+    asset: {fileID: 1509163340474212072, guid: 4d368196d1eccae478a442b421d65d46, type: 3}
+  - key: icon/CutDisabled
+    asset: {fileID: -7635884486496366486, guid: f5453f5e9f6c796429474f4aa07fdd0a, type: 3}
+  - key: icon/MagicWeapon
+    asset: {fileID: -2472764754003397310, guid: 16ac0843e8d743f419319f4e5a148ffe, type: 3}
+  - key: icon/MagicWeaponDisabled
+    asset: {fileID: 390511881444352954, guid: cc88455baa33e0d41ab7fe02c5a1024d, type: 3}
+  - key: icon/Kunai
+    asset: {fileID: -2812528802495159281, guid: 58ebf7826ba160d4883debc645bbeb95, type: 3}
+  - key: icon/KunaiDisabled
+    asset: {fileID: 125891195964541933, guid: e3571dcdb1d23bc4f999f671e4dc6817, type: 3}
+  - key: icon/Shuriken
+    asset: {fileID: -6454969007074664543, guid: 3f89f43ba342af44891d82f37a8bdfeb, type: 3}
+  - key: icon/ShurikenDisabled
+    asset: {fileID: 2483768934073473708, guid: 5e7b8bc524338ad49a703ea070b1d1f0, type: 3}
+  - key: icon/Sing
+    asset: {fileID: 8291091261204200300, guid: 48f9af31d367e1444b5f674e84fefa44, type: 3}
+  - key: icon/SingDisabled
+    asset: {fileID: 9069534994783486700, guid: 02b7225d910b96f46b02fcd600a97f55, type: 3}
+  - key: icon/Sun
+    asset: {fileID: 8740491524576469797, guid: 8ea87eb3330cbd64891e2364559f8131, type: 3}
+  - key: icon/SunDisabled
+    asset: {fileID: -1003272928850769830, guid: c4f1f36c8ce93154a90c130e0c39bf7d, type: 3}
+  - key: icon/Helmet
+    asset: {fileID: 309628545801974608, guid: 31ebd89c8e2d9f145b62fc73b94c61d5, type: 3}
+  - key: icon/HelmetDisabled
+    asset: {fileID: 5763196811459676258, guid: 9e2b0295581d14d42af6010f99654e48, type: 3}
+  - key: icon/Upgrade
+    asset: {fileID: 2952564868547622667, guid: d5d9b6292cb2bac40b19c90c4e2c9914, type: 3}
+  - key: icon/UpgradeDisabled
+    asset: {fileID: 6947000435717592655, guid: c63e1e1459442ed40b8d58c5f7f1f215, type: 3}
+  - key: icon/BookLight
+    asset: {fileID: -8836097412167140908, guid: eab79bfb942301c4c8a13926b06115f1, type: 3}
+  - key: icon/BookLightDisabled
+    asset: {fileID: 1065856819767142914, guid: c57016894603e9f4482a4d57f3969850, type: 3}
+  - key: icon/Rain
+    asset: {fileID: 8371938986527376862, guid: dda00d41b8dc6d247ba7c986426de7fe, type: 3}
+  - key: icon/RainDisabled
+    asset: {fileID: -7454524637175940654, guid: a876d7c2f18253343b1f23d296004cf8, type: 3}
+  - key: icon/OrbFire
+    asset: {fileID: -748796600851884618, guid: f44e02310a0487642b9b6c60faf603ff, type: 3}
+  - key: icon/Moon
+    asset: {fileID: 7699978436774145253, guid: 9b44e27cafef67a44a290a581bcfca1e, type: 3}
+  - key: icon/MoonDisabled
+    asset: {fileID: 4871607612715244758, guid: 93ef007526686c5478bd17a343e2df17, type: 3}
+  - key: icon/Boot
+    asset: {fileID: -2241300882062069919, guid: f44f22b7b122af848b8545a6ac863bff, type: 3}
+  - key: icon/BootDisabled
+    asset: {fileID: 8259108488230064799, guid: 2eeb0593940f3b84294455b8f8974f24, type: 3}
+  - key: icon/BookWind
+    asset: {fileID: 2691710865796840110, guid: b238989398329e04799e0ab04b3dc29d, type: 3}
+  - key: icon/BookWindDisabled
+    asset: {fileID: -5990433502739071456, guid: 65db928a5cd9c5b4e805b740705a275e, type: 3}
+  - key: icon/Camouflage
+    asset: {fileID: -7000909238271953471, guid: 11a7828a309661e4d944c0ea7de02dda, type: 3}
+  - key: icon/CamouflageDisabled
+    asset: {fileID: 21292694329522463, guid: 365fc6b7c84aa7b40b3f3bcb42a9dd94, type: 3}
+  - key: icon/Harvest
+    asset: {fileID: -8116214026003213516, guid: dc125b4784f41954ebc26c38f4ca473a, type: 3}
+  - key: icon/HarvestDisabled
+    asset: {fileID: -4512089817499133246, guid: 04dc6deaf9555e84da418feeb309410b, type: 3}
+  - key: icon/Snow
+    asset: {fileID: -8394923397258659077, guid: 8bb801e2ce756ab49b95151c0f022795, type: 3}
+  - key: icon/SnowDisabled
+    asset: {fileID: -2386069393459200036, guid: 0a2e515598605c14b838bb999865355e, type: 3}
+  - key: icon/BookIce
+    asset: {fileID: -4032401457969885615, guid: 132a82c236e58694e84474cb2e5c3dd0, type: 3}
+  - key: icon/BookIceDisabled
+    asset: {fileID: 6039945985693437965, guid: 6d232e269a1b1b14babc0787a7ca649b, type: 3}
+  - key: icon/OrbWater
+    asset: {fileID: -7148899402789621793, guid: 2cde835bf55815e4e8fb1a24d72a2899, type: 3}
+  - key: icon/Fireball
+    asset: {fileID: -6607481912129624618, guid: fa5f6908335e347409a28e790717521e, type: 3}
+  - key: icon/FireballDisabled
+    asset: {fileID: -3899677564991089478, guid: 6ea1fd4333c5c9b4d8ae0ea1c053f58e, type: 3}
+  - key: icon/BookFire
+    asset: {fileID: 3678123434473875571, guid: 2dd850edaf2fbdb4c800541411b7784f, type: 3}
+  - key: icon/BookFireDisabled
+    asset: {fileID: -9112597352476588617, guid: 82b4365ae9f43654d8e070b0ed4a4323, type: 3}
+  - key: icon/Alchemy
+    asset: {fileID: -1149312594620663861, guid: ed1787ae2c2a3f34e8c5ac52c5d8bdb4, type: 3}
+  - key: icon/AlchemyDisabled
+    asset: {fileID: -2106000824908903442, guid: 177d3b278c7593c4aa1de89bf422d26f, type: 3}
+  - key: icon/RockSpike
+    asset: {fileID: 4006003791991473683, guid: 31262587e17ab5846b9589c0e8fd4c1c, type: 3}
+  - key: icon/RockSpikeDisabled
+    asset: {fileID: 5721799984867193860, guid: 773eb2020a196fb4ead2b51a6aceb5ab, type: 3}
+  - key: icon/BookThunder
+    asset: {fileID: -8635129562309920127, guid: abb3221ae45c8c44d87f996d677df1e6, type: 3}
+  - key: icon/BookThunderDisabled
+    asset: {fileID: 511996926093877116, guid: 68e7507d2468b3b40a44cb8fc7c2b161, type: 3}
+  - key: icon/OrbLight
+    asset: {fileID: -4914556104979311393, guid: d6d32693f82e28e4f9b1885a3b52f86d, type: 3}
+  - key: icon/LuckUpgrade
+    asset: {fileID: -8761773375332735843, guid: 78cf0c385e5eae64fb6568bccb0ac62a, type: 3}
+  - key: icon/LuckUpgradeDisabled
+    asset: {fileID: 4714366474040319412, guid: 6e03ef816562d0a4683cd986b103e9dc, type: 3}
+  - key: icon/Ring
+    asset: {fileID: 4004708080983207187, guid: 552f522b9277e74489585e9744e3d7ab, type: 3}
+  - key: icon/RingDisabled
+    asset: {fileID: -5328719671071971995, guid: f8a4dcb70fbc69b4ab7d900d129c5742, type: 3}
+  - key: icon/Repair
+    asset: {fileID: -696002883184369294, guid: c417eb1b5a440a54090ca8fcf1e6d4a0, type: 3}
+  - key: icon/RepairDisabled
+    asset: {fileID: -3452202424265925179, guid: f777b617fd04c164195f87cb5420dd8a, type: 3}
+  - key: icon/Scroll
+    asset: {fileID: 897710771807637462, guid: 2c09bf0016c99c74688411556eda519e, type: 3}
+  - key: icon/ScrollDisabled
+    asset: {fileID: 132522856593005287, guid: ecdcac5394ed3d446aeb5bfb1bfd7fa9, type: 3}
+  - key: icon/Money
+    asset: {fileID: 5670732621190257608, guid: ff931324bdfecc143aa2585bf731ec29, type: 3}
+  - key: icon/MoneyDisabled
+    asset: {fileID: -889348885263673179, guid: e3a7afb862d3965419856b317ea9cb20, type: 3}
+  - key: icon/Hook
+    asset: {fileID: -1426486914805705407, guid: 47b4a1e31fa988e4e958082008733590, type: 3}
+  - key: icon/HookDisabled
+    asset: {fileID: -8994887164953213916, guid: edcd56fd72bfa9e499e2996d4a089684, type: 3}
+  - key: icon/Potion
+    asset: {fileID: -2880734798192188640, guid: 5ed4071a5d2f49f4d97dcc9c24da6540, type: 3}
+  - key: icon/PotionDisabled
+    asset: {fileID: -7002799341200567584, guid: c6d42f24772dcb04895ba3d89e8ed3df, type: 3}
+  - key: fx/SlashCurved
+    asset: {fileID: 2800000, guid: 74e025647818d4d4288fa5f530e0c49a, type: 3}
+  - key: fx/CircularSlash
+    asset: {fileID: 2800000, guid: 016f72ef1b3fee94db8cd10824bce56d, type: 3}
+  - key: fx/Ice
+    asset: {fileID: 2800000, guid: b0cc55de00713e6459a4821a7b34d4c5, type: 3}
+  - key: fx/Snow
+    asset: {fileID: 2800000, guid: 594de79b4a2be0f44bdd49b17b9aadf6, type: 3}
+  - key: fx/Fireball
+    asset: {fileID: 2800000, guid: 02ccb730c7cf3b34a8658ebb2a3d0b79, type: 3}
+  - key: fx/Rock
+    asset: {fileID: 2800000, guid: 0ed90ff6b19a5934592502495511e1d5, type: 3}
+  - key: fx/Dynamite
+    asset: {fileID: 2800000, guid: d12b92b094dd94447bbfa144fa6a7375, type: 3}
+  - key: fx/Smoke
+    asset: {fileID: 2800000, guid: aa348c33c3c136147be6d4a9f23ee5e4, type: 3}
+  - key: fx/Fire
+    asset: {fileID: 2800000, guid: 0bf11e823920ed4469fd58482c6065c2, type: 3}
+  - key: sheet/Knight
+    asset: {fileID: 2800000, guid: 8c73dba9a0e19014d89f797b7da3f4cb, type: 3}
+  - key: sfx/Impact
+    asset: {fileID: 8300000, guid: 5df33dd0a1d89914d97d6530e6abdbcc, type: 3}
+  - key: sfx/Slash
+    asset: {fileID: 8300000, guid: 3b5a5fc7c9a89134292f31671550cca9, type: 3}
+  - key: sfx/Ice
+    asset: {fileID: 8300000, guid: a2119c5730ab8ed41bb144554a726d3e, type: 3}
+  - key: sfx/Fire
+    asset: {fileID: 8300000, guid: 50f3566f964e6db41b1c5733bb1a6a0f, type: 3}
+  - key: sfx/Gun
+    asset: {fileID: 8300000, guid: a423d5359677d8f45839f0136ae00994, type: 3}

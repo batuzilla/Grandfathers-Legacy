@@ -129,10 +129,13 @@ public class MainMenu : MonoBehaviour
             "<color=#ffd25a>WASD / Ok tuşları</color>  —  Yürü\n" +
             "<color=#ffd25a>E</color>  —  Yerdekini al, markete gir\n" +
             "<color=#ffd25a>1-4 / Fare tekerleği</color>  —  Eşya seç (yay seçiliyse elinde)\n" +
-            "<color=#ffd25a>Sol tık basılı tut, bırak</color>  —  Fareye doğru ok at\n" +
+            "<color=#ffd25a>Sol tık</color>  —  Saldır (sınıfına göre kılıç, ok, büyü, tabanca...)\n" +
+            "<color=#ffd25a>E basılı tut</color>  —  Ağaç, kaya, çalı topla      <color=#ffd25a>B</color>  —  İnşa et\n" +
+            "<color=#ffd25a>K</color>  —  Yetenek ağacı      <color=#ffd25a>Q F C X R G</color>  —  Yetenekler\n" +
+                "<color=#ffd25a>J</color>  —  Dedenin günlüğü      <color=#ffd25a>H</color>  —  Patates ye (+30 can)\n" +
             "<color=#ffd25a>ESC</color>  —  Duraklat\n\n" +
-            "Ayılar dalgalar halinde gelir. Kaleyi ve dedenin evini koru, düşen altınları topla, " +
-            "marketten okçu ve muhafız tut. Kapının dışındaki ormanda daha çok altın var ama dikkat et!";
+            "Ayılar dalgalar halinde gelir. Dedenin evini koru: etraftan malzeme topla, çit, duvar, kule ve mancınık kur. " +
+            "Ayılardan düşen altınla daha güçlü yapılar açılır.";
         var hrt = help.rectTransform;
         hrt.anchorMin = Vector2.zero; hrt.anchorMax = Vector2.one;
         hrt.offsetMin = new Vector2(70f, 150f); hrt.offsetMax = new Vector2(-70f, -130f);
@@ -152,9 +155,9 @@ public class MainMenu : MonoBehaviour
         fx.tips = new[] {
             "İpucu: Yayı aldığın an eline geçer — sol tıkı basılı tutup bırak, ok fırlasın.",
             "İpucu: Dalgalar arasında kapıdan çıkıp ormanda altın toplayabilirsin.",
-            "İpucu: Okçular duvar köşelerinden, muhafızlar kapının önünden kaleyi korur.",
+            "İpucu: Dalgalar arasında ağaç ve kaya topla, [B] ile üssünü büyüt.",
             "İpucu: Gece çöktüğünde ayılar gelir. Meşaleler yanınca hazır ol!",
-            "İpucu: Kırık bir duvar ayılara yol açar — marketten tamir ettir.",
+            "İpucu: Pazar tezgâhı kurarsan tüccardan duvar tamiri ve asker alabilirsin.",
             "İpucu: Ormanda ölürsen altınlarının bir kısmını kaybedersin."
         };
 

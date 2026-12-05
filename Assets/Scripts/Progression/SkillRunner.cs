@@ -26,6 +26,8 @@ public class SkillRunner : MonoBehaviour
         shooter = GetComponent<BowShooter>();
         cam = Camera.main;
         ClassId = PlayerClass.Current != null ? PlayerClass.Current.id : "";
+        SkillBuffs.Reset();
+        PlayerDamage.Reset();
         impl = ClassSkillSet.Create(ClassId, this);
         Progression.Changed += ApplyPassives;
         ApplyPassives();
@@ -38,7 +40,22 @@ public class SkillRunner : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
-    void ApplyPassives() { if (impl != null) impl.ApplyPassives(); }
+    void ApplyPassives()
+    {
+        if (impl == null) return;
+        SkillBuffs.BonusMaxHealth = 0f;
+        impl.ApplyPassives();
+        // Can bonusu (Dayanıklılık, Kalın Deri)
+        var c = PlayerClass.Current;
+        if (c != null && Health != null)
+        {
+            // Can: sınıf + yetenek bonusu + seviye bonusu (her seviye +8)
+            float old = Health.maxHealth;
+            float max = c.maxHealth + SkillBuffs.BonusMaxHealth + Progression.LevelHealthBonus;
+            Health.SetMax(max);
+            if (max > old + 0.01f && !Health.IsDead && old > 0f) Health.Heal(max - old);   // seviye atlayınca yeni can dolu gelsin
+        }
+    }
 
     public Vector2 MouseWorld
     {
@@ -56,6 +73,12 @@ public class SkillRunner : MonoBehaviour
     {
         if (s == null || Progression.God) return 0f;
         return readyAt.TryGetValue(s.id, out var t) ? Mathf.Max(0f, t - Time.time) : 0f;
+    }
+
+    // Bir yeteneğin kalan bekleme süresini ölçekle (Rüzgâr Gibi vb.)
+    public void ScaleCooldown(SkillDef s, float k)
+    {
+        if (s != null && readyAt.TryGetValue(s.id, out var t)) readyAt[s.id] = Time.time + Mathf.Max(0f, t - Time.time) * k;
     }
 
     void Update()
@@ -81,7 +104,7 @@ public class SkillRunner : MonoBehaviour
             FloatingText.Spawn((Vector2)transform.position + Vector2.up, Mathf.CeilToInt(Remaining(s)) + " sn", new Color(1f, 1f, 1f, 0.8f), 40);
             return;
         }
-        if (impl.Cast(s)) readyAt[s.id] = Time.time + s.cooldown;
+        if (impl.Cast(s)) readyAt[s.id] = Time.time + s.cooldown * SkillBuffs.CooldownMul;
     }
 }
 
@@ -96,6 +119,11 @@ public abstract class ClassSkillSet
         switch (classId)
         {
             case "necromancer": return new NecromancerSkills(runner);
+            case "warrior": return new WarriorSkills(runner);
+            case "archer": return new ArcherSkills(runner);
+            case "mage": return new MageSkills(runner);
+            case "gunslinger": return new GunslingerSkills(runner);
+            case "berserker": return new BerserkerSkills(runner);
             default: return null;   // diğer sınıflar sırayla eklenecek
         }
     }
@@ -108,4 +136,18 @@ public abstract class ClassSkillSet
     protected static bool Has(string id) { return Progression.Has(id); }
     protected static int Rank(string id) { return Progression.Rank(id); }
     protected static float DamageMul => PlayerClass.DamageMul;
+    protected ClassWeapon W => r.Weapon;
+    protected Health H => r.Health;
+    protected BowShooter Bow => r.GetComponent<BowShooter>();
+    protected float HpRatio => H != null && H.maxHealth > 0f ? H.Current / H.maxHealth : 1f;
+
+    // Savaş dışında can yenileme (İkinci Nefes, Yenilenme)
+    float lastHurtHp = -1f, lastHurtTime;
+    protected void Regen(float perSecond, float afterSeconds)
+    {
+        if (H == null || H.IsDead) return;
+        if (lastHurtHp >= 0f && H.Current < lastHurtHp - 0.01f) lastHurtTime = Time.time;
+        if (Time.time - lastHurtTime >= afterSeconds && H.Current < H.maxHealth) H.Heal(perSecond * Time.deltaTime);
+        lastHurtHp = H.Current;
+    }
 }

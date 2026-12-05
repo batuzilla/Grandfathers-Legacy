@@ -180,6 +180,7 @@ public class WaveSpawner : MonoBehaviour
         Transform p = spawnPoints[Random.Range(0, spawnPoints.Length)];
         Enemy e = Instantiate(prefab, p.position, Quaternion.identity);
         e.castleTarget = target;
+        if (prefab == enemyPrefab) EnemyVariant.Apply(e, WaveNumber);
         alive++;
 
         var hp = e.GetComponent<Health>();

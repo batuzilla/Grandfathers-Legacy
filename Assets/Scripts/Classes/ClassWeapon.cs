@@ -17,6 +17,20 @@ public class ClassWeapon : MonoBehaviour
     public int splitEvery;              // >0: her N. mermi üçe bölünür (Ruh Fırtınası)
     public System.Action<Enemy, Vector2, float> ExtraHit;   // (düşman, nokta, hasar) Çürüme vb.
     int shotCount;
+    public int comboEvery;              // her N. kılıç vuruşu 2 kat (Kombo)
+    public float bonusSlow;             // Derin Soğuk
+    public float bonusRage;             // Kızgınlık
+    public int bonusMagazine;           // Büyük Şarjör
+    public float reloadMul = 1f;        // Hızlı Doldurma
+    public float projSpeedMul = 1f;     // Sabit El
+    public int projPierce;              // Delici Mermi
+    public bool infiniteAmmo;           // Kurşun Yağmuru vb.
+    int swingCount;
+
+    public int MagSize => c != null && c.magazine > 0 ? c.magazine + bonusMagazine + WeaponTier.MagBonus(c) : 0;
+    public void AddAmmo(int n) { if (c != null && c.magazine > 0) ammo = Mathf.Min(MagSize, ammo + n); }
+    public void EmptyMag() { ammo = 0; StartReload(); }
+    public void FullMag() { ammo = MagSize; reloadEnd = -1f; }
 
     public ClassInfo Info => c;
     public int Ammo => ammo;
@@ -42,6 +56,11 @@ public class ClassWeapon : MonoBehaviour
 
     public void Setup(ClassInfo info) { c = info; built = false; }
 
+    void OnEnable() { WeaponTier.Changed += OnTierChanged; }
+    void OnDestroy() { WeaponTier.Changed -= OnTierChanged; }
+    void OnTierChanged() { built = false; }
+    float sparkleAt;
+
     Vector2 Aim => shooter != null ? shooter.AimDir : Vector2.right;
 
     void Build()
@@ -65,9 +84,10 @@ public class ClassWeapon : MonoBehaviour
             var go = new GameObject("ClassHand");
             go.transform.SetParent(handRoot, false);
             hand = go.AddComponent<SpriteRenderer>();
-            hand.sprite = c.weaponHand;
-            c.weaponHand.texture.filterMode = FilterMode.Point;
-            handScale = c.weaponHand.pixelsPerUnit / 16f;   // tüm oyun 16 piksel = 1 birim
+            var hs = WeaponTier.HandSprite(c);
+            hand.sprite = hs;
+            hs.texture.filterMode = FilterMode.Point;
+            handScale = hs.pixelsPerUnit / 16f * WeaponTier.Current(c).sizeMul;   // tüm oyun 16 piksel = 1 birim
         }
 
         slash = Combat.Frames(c.slashSheet, c.slashCell, c.slashCell);
@@ -89,7 +109,7 @@ public class ClassWeapon : MonoBehaviour
                 pose[col] = Sprite.Create(baseSheet, new Rect(col * cell, baseSheet.height - (row + 1) * cell, cell, cell), pv, ppu);
         }
 
-        ammo = c.magazine;
+        ammo = MagSize;
         reloadEnd = -1f;
         if (c.magazine > 0) BuildAmmoUI();
     }
@@ -110,7 +130,7 @@ public class ClassWeapon : MonoBehaviour
         ammoText.gameObject.SetActive(true);
     }
 
-    void OnDisable() { Blocking = false; }
+    void OnDisable() { Blocking = false; WeaponTier.Changed -= OnTierChanged; }
 
     void Update()
     {
@@ -123,12 +143,12 @@ public class ClassWeapon : MonoBehaviour
         if (reloadEnd > 0f && Time.time >= reloadEnd)
         {
             reloadEnd = -1f;
-            ammo = c.magazine;
+            ammo = MagSize;
         }
         if (ammoText != null)
         {
-            ammoText.enabled = inHand;
-            ammoText.text = Reloading ? "DOLDURULUYOR..." : "MERMİ " + ammo + "/" + c.magazine + "   [R]";
+            ammoText.enabled = inHand && !DialogueUI.Showing;
+            ammoText.text = Reloading ? "DOLDURULUYOR..." : "MERMİ " + ammo + "/" + MagSize + "   [R]";
         }
 
         if (Time.timeScale == 0f || UIBlock.Active) return;
@@ -138,7 +158,7 @@ public class ClassWeapon : MonoBehaviour
 
         Blocking = c.canBlock && Input.GetMouseButton(1);
 
-        if (c.magazine > 0 && Input.GetKeyDown(KeyCode.R) && ammo < c.magazine && !Reloading) StartReload();
+        if (c.magazine > 0 && Input.GetKeyDown(KeyCode.R) && ammo < MagSize && !Reloading) StartReload();
 
         if (!Blocking && Input.GetMouseButton(0) && Time.time >= nextAttack) Attack();
     }
@@ -146,13 +166,14 @@ public class ClassWeapon : MonoBehaviour
     void StartReload()
     {
         if (Reloading) return;
-        reloadEnd = Time.time + c.reloadTime;
+        reloadEnd = Time.time + c.reloadTime * reloadMul;
     }
 
     float RageMul()
     {
-        if (c.rageBonus <= 0f || health == null || health.maxHealth <= 0f) return 1f;
-        return 1f + c.rageBonus * (1f - health.Current / health.maxHealth);
+        float rage = c.rageBonus + bonusRage;
+        if (rage <= 0f || health == null || health.maxHealth <= 0f) return 1f;
+        return 1f + rage * (1f - health.Current / health.maxHealth);
     }
 
     void Attack()
@@ -172,10 +193,11 @@ public class ClassWeapon : MonoBehaviour
 
         System.Action<Enemy, Vector2> onHit = (e, p) =>
         {
-            float ls = c.lifesteal + bonusLifesteal;
+            float ls = c.lifesteal + bonusLifesteal + WeaponTier.LifestealBonus(c);
             if (ls > 0f && health != null) health.Heal(dmg * ls);
             ExtraHit?.Invoke(e, p, dmg);
-            if (c.slowOnHit > 0f && e != null) EnemySlow.Apply(e, c.slowOnHit, c.slowSeconds);
+            float slow = c.slowOnHit + bonusSlow + WeaponTier.SlowBonus(c);
+            if (slow > 0f && e != null) EnemySlow.Apply(e, Mathf.Min(0.9f, slow), c.slowSeconds);
             if (c.hitSfx != null) AudioManager.Play(c.hitSfx, 0.6f);
         };
 
@@ -185,9 +207,16 @@ public class ClassWeapon : MonoBehaviour
             {
                 swingT = 0f;
                 swingFlip = !swingFlip;
+                swingCount++;
+                if (comboEvery > 0 && swingCount % comboEvery == 0)
+                {
+                    dmg *= 2f;
+                    FloatingText.Spawn(origin + Vector2.up, "KOMBO!", new Color(1f, 0.6f, 0.3f), 45);
+                }
                 float ang = Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg;
-                Combat.PlayFx(slash, origin + aim * (c.meleeRange * 0.5f), ang, c.slashScale, 22f, Color.white, order, swingFlip);
-                int n = Combat.Arc(origin, aim, c.meleeRange, c.meleeArc, dmg, c.knockback, onHit);
+                float range = c.meleeRange + WeaponTier.RangeBonus(c);
+                Combat.PlayFx(slash, origin + aim * (range * 0.5f), ang, c.slashScale * (range / c.meleeRange), 22f, Color.white, order, swingFlip);
+                int n = Combat.Arc(origin, aim, range, c.meleeArc + WeaponTier.ArcBonus(c), dmg, c.knockback + WeaponTier.KnockBonus(c), onHit);
                 if (n > 0) GameFx.Shake(0.08f);
                 break;
             }
@@ -198,15 +227,15 @@ public class ClassWeapon : MonoBehaviour
                     for (int k = -1; k <= 1; k++)
                     {
                         Vector2 d2 = Quaternion.Euler(0f, 0f, k * 15f) * aim;
-                        ClassProjectile.Spawn(origin + d2 * 0.5f, d2, c, projFrames, impact, dmg, onHit);
+                        Fire(origin + d2 * 0.5f, d2, dmg, onHit);
                     }
                 }
-                else ClassProjectile.Spawn(origin + aim * 0.5f, aim, c, projFrames, impact, dmg, onHit);
+                else Fire(origin + aim * 0.5f, aim, dmg, onHit);
                 break;
             case AttackStyle.Gun:
-                ammo--;
+                if (!infiniteAmmo) ammo--;
                 recoil = 1f;
-                ClassProjectile.Spawn(origin + aim * 0.6f, aim, c, projFrames, impact, dmg, onHit);
+                Fire(origin + aim * 0.6f, aim, dmg, onHit);
                 GameFx.Shake(0.05f);
                 if (ammo <= 0) StartReload();
                 break;
@@ -216,6 +245,22 @@ public class ClassWeapon : MonoBehaviour
         if (shooter != null) shooter.NotifyShot();   // öğretici "saldır" adımı için
         Attacked?.Invoke(this);
     }
+
+    // Sınıfın mermisini at (yetenekler de kullanır)
+    public ClassProjectile Fire(Vector2 pos, Vector2 dir, float dmg, System.Action<Enemy, Vector2> onHit = null, float scale = 1f)
+    {
+        if (c == null) return null;
+        var pr = ClassProjectile.Spawn(pos, dir, c, projFrames, impact, dmg, onHit);
+        if (projSpeedMul != 1f) pr.SpeedUp(projSpeedMul);
+        pr.pierce += projPierce;
+        scale *= WeaponTier.ProjScale(c);
+        if (scale != 1f) pr.transform.localScale *= scale;
+        return pr;
+    }
+
+    // Yeteneklerin silahla ateş etmesi için (mermi harcamadan)
+    public float BaseDamage => c != null ? c.attackDamage * PlayerClass.DamageMul * RageMul() * bonusDamageMul : 0f;
+    public void Recoil() { recoil = 1f; poseT = 0.15f; }
 
     void LateUpdate()
     {
@@ -259,6 +304,14 @@ public class ClassWeapon : MonoBehaviour
 
         hand.sortingLayerID = body.sortingLayerID;
         hand.sortingOrder = aim.y > 0.35f ? body.sortingOrder - 1 : body.sortingOrder + 1;
-        hand.color = Blocking ? new Color(0.7f, 0.85f, 1f) : Color.white;
+        var td = WeaponTier.Current(c);
+        Color tint = td.tint;
+        if (td.glow) tint = Color.Lerp(tint, Color.white, 0.2f + 0.2f * Mathf.Sin(Time.time * 5f));
+        hand.color = Blocking ? new Color(0.7f, 0.85f, 1f) : tint;
+        if (td.glow && Time.time >= sparkleAt && pivot != null && pivot.gameObject.activeInHierarchy)
+        {
+            sparkleAt = Time.time + Random.Range(0.35f, 0.7f);
+            GameFx.HitSpark((Vector2)ht.position + Random.insideUnitCircle * 0.15f, 0.18f);
+        }
     }
 }

@@ -35,12 +35,12 @@ public static class PlayerClass
     }
 
     public static bool UsesBow => Current == null || Current.attack == AttackStyle.Bow;
-    public static float SpeedMul => (Current != null ? Current.speedMul : 1f) * (ClassWeapon.Blocking ? 0.5f : 1f);
-    public static float DamageMul => Current != null ? Current.damageMul : 1f;
-    public static float DamageTakenMul => (Current != null ? Current.damageTakenMul : 1f) * (ClassWeapon.Blocking && Current != null ? Current.blockDamage : 1f);
+    public static float SpeedMul => (Current != null ? Current.speedMul : 1f) * (ClassWeapon.Blocking ? SkillBuffs.BlockSpeed : 1f) * SkillBuffs.Speed;
+    public static float DamageMul => (Current != null ? Current.damageMul : 1f) * WeaponTier.DamageMul;
+    public static float DamageTakenMul => (Current != null ? Current.damageTakenMul : 1f) * (ClassWeapon.Blocking && Current != null ? (SkillBuffs.BlockDamage >= 0f ? SkillBuffs.BlockDamage : Current.blockDamage) : 1f) * SkillBuffs.DamageTaken;
 
     // Çantada / yerde silah eşyası yerine sınıfın silah ikonunu göster
-    public static Sprite WeaponIcon(Sprite fallback) { var c = Current; return c != null && !UsesBow && c.weaponIcon != null ? c.weaponIcon : fallback; }
+    public static Sprite WeaponIcon(Sprite fallback) { var c = Current; return c != null && !UsesBow && WeaponTier.Icon(c) != null ? WeaponTier.Icon(c) : fallback; }
 
     // Her sahne yüklenince oyuncuya sınıfı uygula (sahne dosyalarına dokunmadan).
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]

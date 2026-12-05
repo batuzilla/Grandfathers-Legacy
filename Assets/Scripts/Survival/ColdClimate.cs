@@ -12,6 +12,7 @@ public class ColdClimate : MonoBehaviour
     public float coatMinutes = 10f;          // kürk montla dolu bar kaç dakikada biter
 
     public static float Warmth = 100f;
+    public static float DrainMul = 1f;   // Kurt Ruhu vb.
 
     Health player;
     Transform playerT;
@@ -79,7 +80,7 @@ public class ColdClimate : MonoBehaviour
 
         float heat = HeatSource.WarmthAt(playerT.position);
         bool coat = Bag.Count("furcoat") > 0;
-        float drain = coat ? max / (coatMinutes * 60f) : drainPerSecond * (Atmosphere.Night > 0.5f ? nightMultiplier : 1f);
+        float drain = (coat ? max / (coatMinutes * 60f) : drainPerSecond * (Atmosphere.Night > 0.5f ? nightMultiplier : 1f)) * DrainMul;
         float rate = heat > 0f ? heat : -drain;
         Warmth = Mathf.Clamp(Warmth + rate * Time.deltaTime, 0f, max);
 

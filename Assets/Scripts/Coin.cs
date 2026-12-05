@@ -23,6 +23,8 @@ public class Coin : MonoBehaviour
         OnTotalChanged?.Invoke(Total);
     }
 
+    public static float GoldMul = 1f;
+
     public static void Add(int amount)
     {
         Total += amount;
@@ -112,7 +114,7 @@ public class Coin : MonoBehaviour
     {
         if (collected || !other.CompareTag("Player")) return;
         collected = true;
-        Total += value;
+        Total += Mathf.Max(1, Mathf.RoundToInt(value * Difficulty.Loot * GoldMul));   // zorluk + Ödül Avcısı
         OnTotalChanged?.Invoke(Total);
         GameFx.HitSpark(transform.position, 0.3f);
         Destroy(gameObject);

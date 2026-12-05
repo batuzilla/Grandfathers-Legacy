@@ -16,6 +16,36 @@ public class EnemyStatus : MonoBehaviour
     GameObject doomMark;
 
     public bool Cursed => Time.time < curseUntil;
+
+    float stunUntil, frozenUntil;
+    float burnDps, burnUntil, burnTick;
+    public bool burnSpreads;
+    public bool Frozen => Time.time < frozenUntil;
+    public bool Stunned => Time.time < stunUntil;
+    public bool Burning => Time.time < burnUntil;
+
+    public static bool IsStunned(Enemy e)
+    {
+        var s = e != null ? e.GetComponent<EnemyStatus>() : null;
+        return s != null && s.Stunned;
+    }
+
+    // Sersemlet (freeze = buzla dondur: mavi, Kırılgan bonusu)
+    public void Stun(float seconds, bool freeze = false)
+    {
+        if (IsBoss) seconds *= 0.4f;
+        stunUntil = Mathf.Max(stunUntil, Time.time + seconds);
+        if (freeze) frozenUntil = Mathf.Max(frozenUntil, Time.time + seconds);
+        enemy.Knockback(Vector2.zero, seconds);
+        EnemySlow.Apply(enemy, 1f, seconds, freeze ? new Color(0.5f, 0.85f, 1f) : new Color(1f, 1f, 0.6f));
+    }
+
+    public void Burn(float dps, float seconds, bool spreads)
+    {
+        burnDps = Mathf.Max(burnDps, dps);
+        burnUntil = Mathf.Max(burnUntil, Time.time + seconds);
+        burnSpreads |= spreads;
+    }
     public bool IsBoss => GetComponent<BossAnimator>() != null;
 
     public static EnemyStatus Of(Enemy e)
@@ -83,6 +113,20 @@ public class EnemyStatus : MonoBehaviour
         }
         else dotDps = 0f;
 
+        // Yanma
+        if (now < burnUntil)
+        {
+            burnTick += Time.deltaTime;
+            if (burnTick >= 0.25f)
+            {
+                burnTick = 0f;
+                health.TakeDamage(burnDps * 0.25f);
+                if (Random.value < 0.5f) GameFx.Play(SkillAssets.Get<Texture2D>("fx/Fire"), 12, 8, 12f, (Vector2)transform.position + Random.insideUnitCircle * 0.3f, 0.5f);
+                if (health.IsDead) return;
+            }
+        }
+        else burnDps = 0f;
+
         // Lanet
         bool cursed = now < curseUntil;
         health.incomingMul = cursed ? curseMul : 1f;
@@ -133,6 +177,16 @@ public class EnemyStatus : MonoBehaviour
     void OnDied()
     {
         if (health != null) health.incomingMul = 1f;
+        // Alev Yayılımı
+        if (Burning && burnSpreads)
+        {
+            foreach (var e in Enemy.All)
+            {
+                if (e == null || e.IsDead || e == enemy) continue;
+                if (Vector2.Distance(e.transform.position, transform.position) > 2.5f) continue;
+                Of(e).Burn(burnDps, 3f, true);
+            }
+        }
         if (!(Cursed && contagious)) return;
         // Bulaşıcı Lanet: yakındakilere geç
         float left = curseUntil - Time.time;

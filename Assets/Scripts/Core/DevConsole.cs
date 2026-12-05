@@ -141,6 +141,7 @@ public class DevConsole : MonoBehaviour
                 Print("god — sınırsız mod (aç/kapa): en yüksek seviye, 99 puan, 99999 altın, 99'ar malzeme, ölümsüzlük, bekleme süresi yok");
                 Print("gold N — altın ekle    level N — seviyeye çık    xp N — XP ekle    points N — yetenek puanı ekle");
                 Print("heal — canı doldur    respec — yetenekleri ücretsiz sıfırla    clear — ekranı temizle");
+                Print("day N — günü ayarla    night — akşamı getir    bloodmoon — bu gece Kanlı Ay    weapon N — silah seviyesi (0-2)    smith — demirciyi getir    bridge — köprüyü onar");
                 break;
             case "god":
                 Progression.God = !Progression.God;
@@ -149,7 +150,7 @@ public class DevConsole : MonoBehaviour
                     Progression.SetLevel(Progression.MaxLevel);
                     Progression.AddPoints(99);
                     Coin.Add(99999);
-                    foreach (var id in new[] { "wood", "stone", "stick", "pebble", "hide" }) Bag.Add(id, 99);
+                    foreach (var id in new[] { "wood", "stone", "stick", "pebble", "hide", "iron" }) Bag.Add(id, 99);
                     Heal();
                     Print("<color=#7dff7a>GOD MODU AÇIK</color> — ölümsüzsün, bekleme süresi yok, her şey sınırsız.");
                 }
@@ -181,6 +182,41 @@ public class DevConsole : MonoBehaviour
                 Progression.Respec();
                 Progression.God = god;
                 Print("Yetenekler sıfırlandı. Puan: " + Progression.SkillPoints);
+                break;
+            case "day":
+                GameState.Day = Mathf.Max(1, hasNum ? n : GameState.Day + 1);
+                Print("Gün: " + GameState.Day);
+                break;
+            case "night":
+                GameState.DayTime = 0.75f;
+                Print("Akşam oluyor...");
+                break;
+            case "bloodmoon":
+                GameState.Day = ((GameState.Day / DayNight.BloodMoonEvery) + 1) * DayNight.BloodMoonEvery;
+                GameState.DayTime = 0.75f;
+                Print("Kanlı Ay birazdan doğuyor (Gün " + GameState.Day + "). Oyunun başlamış olması gerekir (giriş bitmiş, dalgalar başlamış).");
+                break;
+            case "weapon":
+                GameState.WeaponTier = Mathf.Clamp(hasNum ? n : GameState.WeaponTier + 1, 0, WeaponTier.Max);
+                {
+                    var pl = GameObject.FindGameObjectWithTag("Player");
+                    var cw = pl != null ? pl.GetComponent<ClassWeapon>() : null;
+                    if (cw != null) cw.Setup(PlayerClass.Current);
+                }
+                Print("Silah: " + WeaponTier.Current(PlayerClass.Current).name);
+                break;
+            case "smith":
+            {
+                var ba = FindFirstObjectByType<BlacksmithArrival>();
+                if (ba == null) { Print("Demirci yalnızca kale sahnesinde."); break; }
+                GameState.SmithArrived = true;
+                Forge.Build(ba.forgePos, ba.smithSheet, ba.smithFace);
+                Print("Demirhane doğudaki köy meydanında kuruldu.");
+                break;
+            }
+            case "bridge":
+                GameState.BridgeRepaired = true;
+                Print("Köprü onarıldı (sahne yeniden yüklenince görünür).");
                 break;
             case "clear":
                 lines.Clear();

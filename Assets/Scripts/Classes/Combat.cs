@@ -6,7 +6,7 @@ using UnityEngine;
 public static class Combat
 {
     // Bir şeye vurulduysa true. Vurulan düşman varsa enemy dolar.
-    public static bool Hit(Collider2D other, float damage, Vector2 dir, Vector2 point, float knockback, out Enemy enemy)
+    public static bool Hit(Collider2D other, float damage, Vector2 dir, Vector2 point, float knockback, out Enemy enemy, bool fromPlayer = true)
     {
         enemy = null;
         if (other == null || other.isTrigger) return false;
@@ -16,10 +16,12 @@ public static class Combat
         {
             if (e.IsDead) return false;
             var h = other.GetComponent<Health>();
-            if (h != null) h.TakeDamage(damage);
+            float d = fromPlayer ? PlayerDamage.Roll(h, damage, point) : damage;
+            if (h != null) h.TakeDamage(d);
             GameFx.HitSpark(point);
             if (knockback > 0f) e.Knockback(dir * knockback);
             enemy = e;
+            if (fromPlayer) PlayerDamage.OnHit?.Invoke(e, point, d);
             return true;
         }
 

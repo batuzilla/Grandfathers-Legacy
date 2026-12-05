@@ -26,7 +26,7 @@ public class SkillHud : MonoBehaviour
         canvasGo = new GameObject("SkillHudCanvas", typeof(Canvas), typeof(CanvasScaler));
         var canvas = canvasGo.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 50;
+        canvas.sortingOrder = -5;   // diyalog ve menülerin altında kalsın
         MenuUI.ScaleCanvas(canvas);
 
         // XP çubuğu
@@ -135,7 +135,7 @@ public class SkillHud : MonoBehaviour
             s.time.text = rem > 0f ? Mathf.CeilToInt(rem).ToString() : "";
         }
 
-        bool hide = UIBlock.SkillTreeOpen;
+        bool hide = UIBlock.SkillTreeOpen || DialogueUI.Showing;
         if (canvasGo.activeSelf == hide) canvasGo.SetActive(!hide);
     }
 }

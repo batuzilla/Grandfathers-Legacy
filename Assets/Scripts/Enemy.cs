@@ -14,6 +14,7 @@ public class Enemy : MonoBehaviour
 
     public float moveSpeed = 2f;
     public float detectRange = 5f;
+    public static Enemy LastAttacker;   // şu an vuran düşman (Diken Zırh vb. için)
     public float attackRange = 0.8f;
     public float attackDamage = 10f;
     public float attackCooldown = 1f;
@@ -257,7 +258,7 @@ public class Enemy : MonoBehaviour
         if (player != null)
         {
             bool playerAlive = playerHealth != null && !playerHealth.IsDead;
-            if (playerAlive && Vector2.Distance(transform.position, player.position) <= detectRange)
+            if (playerAlive && !SkillBuffs.Stealthed && Vector2.Distance(transform.position, player.position) <= detectRange)
                 return player;
         }
 
@@ -287,9 +288,12 @@ public class Enemy : MonoBehaviour
     void TryAttack(Transform target)
     {
         if (Time.time < nextAttackTime) return;
+        if (EnemyStatus.IsStunned(this)) return;
         var h = target.GetComponent<Health>();
         if (h == null) return;
+        LastAttacker = this;
         h.TakeDamage(attackDamage);
+        LastAttacker = null;
         nextAttackTime = Time.time + attackCooldown;
         Strike((Vector2)target.position - rb.position);
     }

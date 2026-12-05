@@ -34,10 +34,17 @@ public static class UIBuild
             f.material.mainTexture.filterMode = FilterMode.Point;
     }
 
+    // Kendi ayrı canvas'ı olan sistemler (HUD, yetenek ağacı, konsol) ortak canvas sanılmasın
+    static bool IsPrivate(Canvas c)
+    {
+        string n = c.name;
+        return n == "SkillHudCanvas" || n == "SkillTreeCanvas" || n == "DevConsoleCanvas";
+    }
+
     public static Canvas GetCanvas()
     {
         foreach (var c in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
-            if (c.isRootCanvas && c.renderMode != RenderMode.WorldSpace && c.name != "SceneTravel") return c;
+            if (c.isRootCanvas && c.renderMode != RenderMode.WorldSpace && c.name != "SceneTravel" && !IsPrivate(c)) return c;
 
         var go = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         var canvas = go.GetComponent<Canvas>();

@@ -53,7 +53,7 @@ public class Health : MonoBehaviour
         if (IsDead) return;
         if (isPlayer)
         {
-            if (Progression.God) return;
+            if (Progression.God || Time.time < SkillBuffs.InvulnUntil) return;
             amount *= Difficulty.PlayerDamageTaken * PlayerClass.DamageTakenMul;
         }
         amount *= incomingMul;

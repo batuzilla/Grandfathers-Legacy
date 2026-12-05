@@ -42,8 +42,20 @@ public class PlayerController : MonoBehaviour
         animator.SetFloat("Speed", moveInput.magnitude);
     }
 
+    Vector2 dashVel;
+    float dashUntil;
+    public bool Dashing => Time.time < dashUntil;
+
+    // Takla / atılma gibi yetenekler: kısa süre sabit hızla it (duvarlara çarpar)
+    public void Dash(Vector2 velocity, float duration)
+    {
+        dashVel = velocity;
+        dashUntil = Time.time + duration;
+    }
+
     void FixedUpdate()
     {
+        if (Time.time < dashUntil) { rb.linearVelocity = dashVel; return; }
         rb.linearVelocity = moveInput * moveSpeed * PlayerClass.SpeedMul;
     }
 }

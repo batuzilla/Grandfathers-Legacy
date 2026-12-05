@@ -12,6 +12,9 @@ public class ClassProjectile : MonoBehaviour
     Color tint;
     System.Action<Enemy, Vector2> onHit;
     bool done;
+    public bool fromPlayer = true;
+    public int pierce;                 // kaç düşmanın içinden geçer
+    readonly System.Collections.Generic.HashSet<Collider2D> hitSet = new System.Collections.Generic.HashSet<Collider2D>();
 
     public static ClassProjectile Spawn(Vector2 pos, Vector2 dir, ClassInfo c, Sprite[] frames, Sprite[] impact, float damage, System.Action<Enemy, Vector2> onHit)
     {
@@ -54,6 +57,8 @@ public class ClassProjectile : MonoBehaviour
         return p;
     }
 
+    public void SpeedUp(float k) { if (rb != null) rb.linearVelocity *= k; }
+
     void Update()
     {
         life -= Time.deltaTime;
@@ -67,12 +72,14 @@ public class ClassProjectile : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (done) return;
+        if (done || hitSet.Contains(other)) return;
         Vector2 p = other.ClosestPoint(transform.position);
-        if (!Combat.Hit(other, damage, dir, p, knockback, out var enemy)) return;   // okta olduğu gibi diğer şeylerin içinden geçer
-        done = true;
+        if (!Combat.Hit(other, damage, dir, p, knockback, out var enemy, fromPlayer)) return;   // okta olduğu gibi diğer şeylerin içinden geçer
+        hitSet.Add(other);
         onHit?.Invoke(enemy, p);
         if (impact != null) Combat.PlayFx(impact, p, 0f, 1f, 18f, Color.white);
+        if (pierce > 0 && enemy != null) { pierce--; return; }
+        done = true;
         Destroy(gameObject);
     }
 }

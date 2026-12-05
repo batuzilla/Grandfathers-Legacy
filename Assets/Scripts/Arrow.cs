@@ -9,7 +9,13 @@ public class Arrow : MonoBehaviour
     public float spriteAngleOffset = 0f;
     public float knockback = 4f;
 
+    // Oyuncunun okları için (askerlerin oklarında false kalır)
+    [HideInInspector] public bool fromPlayer;
+    [HideInInspector] public int pierce;                                     // Delici Ok
+    public System.Action<Enemy, Vector2, float> onHit;                      // Patlayan Ok vb.
+
     Rigidbody2D rb;
+    readonly System.Collections.Generic.HashSet<Collider2D> hitSet = new System.Collections.Generic.HashSet<Collider2D>();
 
     public void Launch(Vector2 direction)
     {
@@ -22,7 +28,7 @@ public class Arrow : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.isTrigger) return;
+        if (other.isTrigger || hitSet.Contains(other)) return;
         var enemy = other.GetComponent<Enemy>();
         if (enemy == null)
         {
@@ -31,7 +37,7 @@ public class Arrow : MonoBehaviour
             if (deer != null)
             {
                 var dh = other.GetComponent<Health>();
-                if (dh != null && !dh.IsDead) dh.TakeDamage(damage);
+                if (dh != null && !dh.IsDead) dh.TakeDamage(fromPlayer ? PlayerDamage.Roll(dh, damage, transform.position) : damage);
                 GameFx.HitSpark(other.ClosestPoint(transform.position));
                 Destroy(gameObject);
                 return;
@@ -45,15 +51,23 @@ public class Arrow : MonoBehaviour
             }
             return;
         }
+        if (enemy.IsDead) return;
+        hitSet.Add(other);
 
         var health = other.GetComponent<Health>();
-        if (health != null) health.TakeDamage(damage);
+        Vector2 point = other.ClosestPoint(transform.position);
+        float dmg = fromPlayer ? PlayerDamage.Roll(health, damage, point) : damage;
+        if (health != null) health.TakeDamage(dmg);
 
         // Vuruş efekti: çarpma noktasında kıvılcım + düşmanı okun yönünde it
         Vector2 dir = rb != null ? rb.linearVelocity.normalized : (Vector2)transform.right;
-        GameFx.HitSpark(other.ClosestPoint(transform.position));
+        GameFx.HitSpark(point);
         enemy.Knockback(dir * knockback);
 
+        if (fromPlayer) PlayerDamage.OnHit?.Invoke(enemy, point, dmg);
+        onHit?.Invoke(enemy, point, dmg);
+
+        if (pierce > 0) { pierce--; return; }
         Destroy(gameObject);
     }
 }

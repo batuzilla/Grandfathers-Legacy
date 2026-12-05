@@ -31,7 +31,7 @@ public class Atmosphere : MonoBehaviour
     // 0 = gündüz, 1 = gece. Meşaleler, ateş böcekleri, güneş huzmesi buna bakar.
     public static float Night { get; private set; }
 
-    float night;
+    float night, blood;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics() { Night = 0f; }
@@ -55,7 +55,9 @@ public class Atmosphere : MonoBehaviour
             float c = 0.5f - 0.5f * Mathf.Cos(Time.time / cycleSeconds * Mathf.PI * 2f);
             return Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.1f, 0.9f, c)) * 0.9f + 0.1f;
         }
-        return spawner != null && spawner.WaveActive ? 1f : 0f;
+        bool wave = spawner != null && spawner.WaveActive;
+        if (DayNight.Instance != null) return Mathf.Max(DayNight.Darkness, wave ? 0.45f : 0f);   // gece-gündüz döngüsü
+        return wave ? 1f : 0f;
     }
 
     void Update()
@@ -69,7 +71,9 @@ public class Atmosphere : MonoBehaviour
         Night = night;
         if (globalLight == null) return;
         float k = Mathf.SmoothStep(0f, 1f, night);
-        globalLight.color = Color.Lerp(dayColor, nightColor, k);
+        blood = Mathf.MoveTowards(blood, DayNight.BloodMoonActive ? 1f : 0f, Time.deltaTime * 0.4f);
+        Color nc = Color.Lerp(nightColor, new Color(1f, 0.35f, 0.35f), blood);
+        globalLight.color = Color.Lerp(dayColor, nc, k);
         globalLight.intensity = Mathf.Lerp(dayIntensity, nightIntensity, k);
     }
 }

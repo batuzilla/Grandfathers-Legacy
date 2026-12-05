@@ -139,13 +139,42 @@ public class BowShooter : MonoBehaviour
         Releasing = false;
     }
 
+    // Yetenek kancaları (Vesper)
+    [HideInInspector] public int multiEvery;      // her N. atış 3 ok
+    [HideInInspector] public int pierce;          // her ok kaç düşmanı deler
+    public System.Action<Arrow> ArrowMod;         // ateşli ok vb.
+    int shots;
+
+    // Yeteneklerin ok atması için (Nişancı Atışı, Ölüm Oku, Patlayan Ok)
+    public Arrow SpawnArrow(Vector2 dir, float damageMul, float speedMul = 1f, float scale = 1f)
+    {
+        Vector2 spawnPos = (Vector2)transform.position + dir * spawnDistance;
+        Arrow a = Instantiate(arrowPrefab, spawnPos, Quaternion.identity);
+        a.damage *= PlayerClass.DamageMul * damageMul;
+        a.speed *= speedMul;
+        a.fromPlayer = true;
+        a.pierce = pierce;
+        if (scale != 1f) a.transform.localScale *= scale;
+        if (WeaponTier.FireArrows)
+        {
+            foreach (var asr in a.GetComponentsInChildren<SpriteRenderer>()) asr.color = new Color(1f, 0.6f, 0.3f);
+            a.onHit += (e, p, d) => { if (e != null) EnemyStatus.Of(e).Burn(6f, 3f, false); };
+        }
+        if (ArrowMod != null) ArrowMod(a);
+        a.Launch(dir);
+        return a;
+    }
+
     void Shoot()
     {
         Vector2 dir = AimDir;
-        Vector2 spawnPos = (Vector2)transform.position + dir * spawnDistance;
-        Arrow arrow = Instantiate(arrowPrefab, spawnPos, Quaternion.identity);
-        arrow.damage *= PlayerClass.DamageMul;
-        arrow.Launch(dir);
+        shots++;
+        if (multiEvery > 0 && shots % multiEvery == 0)
+        {
+            SpawnArrow(Quaternion.Euler(0f, 0f, 12f) * dir, 1f);
+            SpawnArrow(Quaternion.Euler(0f, 0f, -12f) * dir, 1f);
+        }
+        SpawnArrow(dir, 1f);
         GameAudio.Shoot();
         if (Shot != null) Shot();
     }

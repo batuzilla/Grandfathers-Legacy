@@ -15,6 +15,13 @@ public class Minion : MonoBehaviour
 
     float damage, attackCooldown = 0.8f, attackRange = 0.75f, speed = 3.2f, life, aggroRange = 7f, aoeRadius;
     bool archer;
+    float buffMul = 1f, buffUntil;
+    float Dmg => damage * (Time.time < buffUntil ? buffMul : 1f);
+    public void BuffDamage(float mul, float seconds) { buffMul = mul; buffUntil = Time.time + seconds; }
+
+    // Oyuncu yerine bir noktayı korur (asker çadırı)
+    bool hasHome; Vector2 home; float homeRadius;
+    public void SetHome(Vector2 pos, float radius) { hasHome = true; home = pos; homeRadius = radius; followOffset = Vector2.zero; }
     Health health;
     SpriteRenderer sr;
     Sprite[] walk;   // [satır*4 + sütun]
@@ -86,7 +93,7 @@ public class Minion : MonoBehaviour
         }
         else
         {
-            goal = player != null ? (Vector2)player.position + followOffset : pos;
+            goal = hasHome ? home : (player != null ? (Vector2)player.position + followOffset : pos);
             stopDist = 0.25f;
         }
 
@@ -118,11 +125,12 @@ public class Minion : MonoBehaviour
     Enemy FindTarget()
     {
         Enemy best = null;
-        float bd = aggroRange;
+        float bd = hasHome ? homeRadius + 3f : aggroRange;
         Vector2 me = transform.position;
         foreach (var e in Enemy.All)
         {
             if (e == null || e.IsDead) continue;
+            if (hasHome && Vector2.Distance(home, e.transform.position) > homeRadius) continue;
             float d = Vector2.Distance(me, e.transform.position);
             if (d < bd) { bd = d; best = e; }
         }
@@ -138,7 +146,7 @@ public class Minion : MonoBehaviour
 
         if (archer)
         {
-            ClassProjectile.SpawnRaw((Vector2)transform.position + dirN * 0.4f, dirN, arrowFrames, null, Color.white, 11f, 1f, 1.2f, damage, 2f, null);
+            ClassProjectile.SpawnRaw((Vector2)transform.position + dirN * 0.4f, dirN, arrowFrames, null, Color.white, 11f, 1f, 1.2f, Dmg, 2f, null).fromPlayer = false;
             return;
         }
 
@@ -164,7 +172,7 @@ public class Minion : MonoBehaviour
     {
         var h = e.GetComponent<Health>();
         if (h == null || h.IsDead) return;
-        h.TakeDamage(damage);
+        h.TakeDamage(Dmg);
         GameFx.HitSpark(e.transform.position);
         e.Knockback(dir * knock);
     }

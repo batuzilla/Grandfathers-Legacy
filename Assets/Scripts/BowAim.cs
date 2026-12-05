@@ -18,6 +18,7 @@ public class BowAim : MonoBehaviour
     SpriteRenderer nocked;
     LineRenderer bowString;
     float snap;                          // bırakınca kirişin titremesi
+    int shownTier = 0;
 
     void Start()
     {
@@ -92,6 +93,20 @@ public class BowAim : MonoBehaviour
         if (bowSr != null) bowSr.enabled = bow;
         if (bowString != null) bowString.enabled = bow;
         if (!bow) { if (nocked != null) nocked.enabled = false; return; }
+
+        // Demirci seviyesi: yay görünüşü
+        if (bowSr != null && shownTier != WeaponTier.Tier)
+        {
+            shownTier = WeaponTier.Tier;
+            var def = WeaponTier.Current(PlayerClass.Current);
+            var s = Resources.Load<Sprite>("Weapons/" + def.sprite);
+            if (s != null) bowSr.sprite = WithoutString(s);
+        }
+        if (bowSr != null)
+        {
+            var def = WeaponTier.Current(PlayerClass.Current);
+            bowSr.color = def.glow ? Color.Lerp(def.tint, Color.white, 0.2f + 0.2f * Mathf.Sin(Time.time * 5f)) : def.tint;
+        }
 
         // Yukarı nişan alınca yay karakterin arkasında kalır
         int order = d.y > 0.35f ? body.sortingOrder - 1 : body.sortingOrder + 1;

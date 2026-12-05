@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-public enum TutorialStepType { Move, PickBow, PickArrow, EquipBow, Shoot, OpenShop, Info }
+public enum TutorialStepType { Move, PickBow, PickArrow, EquipBow, Shoot, OpenShop, Info, Gather, Build }
 
 public class TutorialSequence : MonoBehaviour
 {
@@ -119,6 +119,8 @@ public class TutorialSequence : MonoBehaviour
             body.color = Color.white;
 
             Vector2 startPos = playerGo.transform.position;
+            int startRes = Bag.Count("wood") + Bag.Count("stone") + Bag.Count("stick") + Bag.Count("pebble");
+            int startPlaced = GameState.Placed.Count;
             float timer = 0f;
 
             while (true)
@@ -145,6 +147,12 @@ public class TutorialSequence : MonoBehaviour
                         break;
                     case TutorialStepType.OpenShop:
                         done = shopOpened;
+                        break;
+                    case TutorialStepType.Gather:
+                        done = Bag.Count("wood") + Bag.Count("stone") + Bag.Count("stick") + Bag.Count("pebble") >= startRes + 2;
+                        break;
+                    case TutorialStepType.Build:
+                        done = GameState.Placed.Count > startPlaced;
                         break;
                     case TutorialStepType.Info:
                         timer += Time.deltaTime;

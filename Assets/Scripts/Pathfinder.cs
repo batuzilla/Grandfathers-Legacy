@@ -77,6 +77,14 @@ public class Pathfinder : MonoBehaviour
         Ready = true;
     }
 
+    // Yeni yapı kurulunca yol ızgarasını tazele (kule, çadır vb. engel olur)
+    public static void Rebuild()
+    {
+        if (Instance == null || !Instance.Ready) return;
+        Physics2D.SyncTransforms();
+        Instance.Build();
+    }
+
     bool SolidTileAt(Vector2 world)
     {
         if (solidTilemaps == null) return false;

@@ -9,6 +9,9 @@ public static class Progression
     public const int MaxLevel = 12;          // 11 puan seviyeden
     public const int PointsPerBoss = 1;      // Dead Eye + 3 dünya boss'u = 4 puan  -> toplam ~15 (ağaç 17 puan istiyor)
     public const int RespecGoldPerPoint = 25;
+    public const float HealthPerLevel = 8f;   // her seviye azami cana eklenir
+
+    public static float LevelHealthBonus => (Level - 1) * HealthPerLevel;
 
     public static int XpToNext(int level) { return 40 + 35 * (level - 1); }
 
@@ -45,14 +48,14 @@ public static class Progression
     public static void AddXp(int amount)
     {
         if (amount <= 0 || IsMaxLevel) return;
-        Xp += amount;
+        Xp += Mathf.RoundToInt(amount * SkillBuffs.XpMul);
         while (!IsMaxLevel && Xp >= XpToNext(Level))
         {
             Xp -= XpToNext(Level);
             Level++;
             SkillPoints++;
             LeveledUp?.Invoke(Level);
-            Notice.Show("SEVİYE " + Level + "!  +1 yetenek puanı  [K] ağacı aç", 4f);
+            Notice.Show("SEVİYE " + Level + "!  +1 yetenek puanı, +" + (int)HealthPerLevel + " azami can  [K] ağacı aç", 4f);
         }
         if (IsMaxLevel) Xp = 0;
         Changed?.Invoke();

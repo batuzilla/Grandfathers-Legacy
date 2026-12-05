@@ -62,9 +62,14 @@ public class DialogueUI : MonoBehaviour
         hrt.sizeDelta = new Vector2(300f, 28f);
     }
 
+    public static bool Showing;   // HUD'lar diyalog açıkken gizlensin
+
+    void OnDestroy() { Showing = false; }
+
     public IEnumerator ShowLine(string speaker, Sprite face, string text)
     {
         panel.SetActive(true);
+        Showing = true;
         nameText.text = speaker;
         faceImage.enabled = face != null;
         if (face != null)
@@ -95,6 +100,7 @@ public class DialogueUI : MonoBehaviour
     public void Hide()
     {
         panel.SetActive(false);
+        Showing = false;
     }
 
     public static bool TestAutoAdvance;

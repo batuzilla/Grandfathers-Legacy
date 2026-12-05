@@ -17,6 +17,7 @@ public static class Bag
 
     public static int Count(string id)
     {
+        if (id == "gold") return Coin.Total;   // altın Coin sisteminde tutuluyor
         int n;
         return counts.TryGetValue(id, out n) ? n : 0;
     }
@@ -40,6 +41,7 @@ public static class Bag
         if (!Has(costs)) return false;
         foreach (var c in costs)
         {
+            if (c.id == "gold") { Coin.Spend(c.amount); continue; }
             counts[c.id] -= c.amount;
             if (counts[c.id] <= 0) { counts.Remove(c.id); order.Remove(c.id); }
         }
@@ -76,6 +78,9 @@ public static class ItemDB
         { "pickaxe", "Taş Kazma" },
         { "hide", "Geyik Derisi" },
         { "furcoat", "Kürk Mont" },
+        { "gold", "Altın" },
+        { "iron", "Demir" },
+        { "potato", "Patates" },
     };
     static readonly Dictionary<string, Sprite> icons = new Dictionary<string, Sprite>();
 
@@ -118,11 +123,12 @@ public static class UIBlock
     public static bool BuildOpen;
     public static bool SkillTreeOpen;
     public static bool ConsoleOpen;
+    public static bool SmithOpen;
     public static int EscFrame = -1;
-    public static bool Active { get { return InventoryOpen || BuildOpen || SkillTreeOpen || ConsoleOpen; } }
+    public static bool Active { get { return InventoryOpen || BuildOpen || SkillTreeOpen || ConsoleOpen || SmithOpen; } }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics() { InventoryOpen = false; BuildOpen = false; SkillTreeOpen = false; ConsoleOpen = false; EscFrame = -1; }
+    static void ResetStatics() { InventoryOpen = false; BuildOpen = false; SkillTreeOpen = false; ConsoleOpen = false; SmithOpen = false; EscFrame = -1; }
 }
 
 

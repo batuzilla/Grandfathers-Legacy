@@ -162,9 +162,10 @@ public class Deer : MonoBehaviour
     {
         rb.linearVelocity = Vector2.zero;
         rb.simulated = false;
-        Bag.Add("hide", hides);
+        int got = hides * SkillBuffs.HideMul;
+        Bag.Add("hide", got);
         Vector2 c = (Vector2)transform.position + Vector2.up * 0.6f;
-        FloatingText.Spawn(c + Vector2.up * 0.5f, "+" + hides + " " + ItemDB.Name("hide"), new Color(1f, 0.9f, 0.6f), 60);
+        FloatingText.Spawn(c + Vector2.up * 0.5f, "+" + got + " " + ItemDB.Name("hide"), new Color(1f, 0.9f, 0.6f), 60);
         GameFx.Smoke(c, 0.8f);
         GameAudio.EnemyDie();
         Destroy(gameObject, 0.15f);
