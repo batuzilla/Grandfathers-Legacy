@@ -38,6 +38,8 @@ public static class UIBuild
     static bool IsPrivate(Canvas c)
     {
         string n = c.name;
+        // Sahneler arası yaşayan (DontDestroyOnLoad) canvas'lar ortak arayüz için kullanılmaz: üstüne kurulan pencereler sahne değişince kopyalanırdı
+        if (c.gameObject.scene.name == "DontDestroyOnLoad") return true;
         return n == "SkillHudCanvas" || n == "SkillTreeCanvas" || n == "DevConsoleCanvas";
     }
 

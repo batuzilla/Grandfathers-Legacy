@@ -17,6 +17,8 @@ public static class GameState
     public static Sprite[] Inventory;
     public static int[] InventoryCounts;
     public static int InventorySelected;
+    public static string[] InventoryKeys;      // diskten yüklenen el çantası (sprite yerine anahtar: bow/arrow/isim)
+    public static float PlaySeconds;           // toplam oynama süresi (kayıt yuvasında gösterilir)
 
     // ---------- Sahne geçişi ----------
     public static string SpawnId = "";          // yeni sahnede oyuncunun doğacağı SpawnPoint
@@ -43,11 +45,14 @@ public static class GameState
     public static bool SmithArrived;      // Demirci Usta köye yerleşti mi
     public static int WeaponTier;         // demircide geliştirilen silah seviyesi (0-2)
     public static int Day = 1;            // gece-gündüz döngüsü
-    public static float DayTime;          // 0..1 (0.76 akşam, 0.94 şafak)
+    public static float DayTime;          // 0..1 (0 = 06:00, 1 = 02:00, bkz. GameClock)
+    public static string Armor = "";     // giyilen zırh (envanterdeki karakter yuvası): "furcoat"
     public static int BloodMoons;         // atlatılan Kanlı Ay sayısı
     public static int HouseLevel = 1;     // ev seviyesi (1-3): yeni yapılar açar
     public static readonly HashSet<int> JournalPages = new HashSet<int>();      // bulunan dede günlüğü sayfaları
     public static readonly HashSet<string> QuestsDone = new HashSet<string>();
+    public static readonly HashSet<string> Villagers = new HashSet<string>();
+    public static readonly HashSet<string> TipsShown = new HashSet<string>();   // gösterilen öğretici ipuçları   // köye yerleşen NPC'ler (farmer, hunter, healer)
     public static readonly Dictionary<int, float> FarmPlantedAt = new Dictionary<int, float>();   // tarla no -> ekim zamanı (Time.time)
     public static int Harvests;    // kuzey nehrindeki köprü tamir edildi mi
     public static Vector2 CheckpointPos;
@@ -71,6 +76,8 @@ public static class GameState
         Inventory = null;
         InventoryCounts = null;
         InventorySelected = 0;
+        InventoryKeys = null;
+        PlaySeconds = 0f;
         SpawnId = "";
         PendingMessage = "";
         CastleSaved = false;
@@ -88,11 +95,14 @@ public static class GameState
         SmithArrived = false;
         WeaponTier = 0;
         Day = 1;
-        DayTime = 0.1f;
+        DayTime = 0f;
+        Armor = "";
         BloodMoons = 0;
         HouseLevel = 1;
         JournalPages.Clear();
         QuestsDone.Clear();
+        Villagers.Clear();
+        TipsShown.Clear();
         FarmPlantedAt.Clear();
         Harvests = 0;
         SoldierManager.ResetForNewGame();

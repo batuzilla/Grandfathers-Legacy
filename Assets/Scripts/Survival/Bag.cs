@@ -19,7 +19,11 @@ public static class Bag
     {
         if (id == "gold") return Coin.Total;   // altın Coin sisteminde tutuluyor
         int n;
-        return counts.TryGetValue(id, out n) ? n : 0;
+        if (counts.TryGetValue(id, out n) && n > 0) return n;
+        // Demir aletler eskisinin yerine de geçer
+        if (id == "axe" && counts.TryGetValue("iron_axe", out n) && n > 0) return 1;
+        if (id == "pickaxe" && counts.TryGetValue("iron_pickaxe", out n) && n > 0) return 1;
+        return 0;
     }
 
     public static void Add(string id, int amount)
@@ -81,6 +85,15 @@ public static class ItemDB
         { "gold", "Altın" },
         { "iron", "Demir" },
         { "potato", "Patates" },
+        { "iron_axe", "Demir Balta" },
+        { "iron_pickaxe", "Demir Kazma" },
+        { "whetstone", "Bileği Taşı" },
+        { "leather", "Deri Zırh" },
+        { "potion", "Şifa İksiri" },
+        { "tonic", "Güç Tonu" },
+        { "bomb", "Barut Bombası" },
+        { "trap", "Ayı Kapanı" },
+        { "repair", "Yapıları Onar" },
     };
     static readonly Dictionary<string, Sprite> icons = new Dictionary<string, Sprite>();
 
@@ -124,11 +137,13 @@ public static class UIBlock
     public static bool SkillTreeOpen;
     public static bool ConsoleOpen;
     public static bool SmithOpen;
+    public static bool WorkbenchOpen;
+    public static bool MapOpen;
     public static int EscFrame = -1;
-    public static bool Active { get { return InventoryOpen || BuildOpen || SkillTreeOpen || ConsoleOpen || SmithOpen; } }
+    public static bool Active { get { return InventoryOpen || BuildOpen || SkillTreeOpen || ConsoleOpen || SmithOpen || WorkbenchOpen || MapOpen; } }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics() { InventoryOpen = false; BuildOpen = false; SkillTreeOpen = false; ConsoleOpen = false; SmithOpen = false; EscFrame = -1; }
+    static void ResetStatics() { InventoryOpen = false; BuildOpen = false; SkillTreeOpen = false; ConsoleOpen = false; SmithOpen = false; WorkbenchOpen = false; MapOpen = false; EscFrame = -1; }
 }
 
 

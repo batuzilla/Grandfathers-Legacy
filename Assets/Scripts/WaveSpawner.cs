@@ -161,7 +161,7 @@ public class WaveSpawner : MonoBehaviour
 
         var controller = FindFirstObjectByType<PlayerController>();
         var shooter = FindFirstObjectByType<BowShooter>();
-        if (controller != null) controller.enabled = false;
+        /* diyalogda oyuncu yürüyebilir */
         if (shooter != null) shooter.enabled = false;
 
         for (int i = 0; i < bossLines.Length; i++)

@@ -66,8 +66,21 @@ public class DialogueUI : MonoBehaviour
 
     void OnDestroy() { Showing = false; }
 
+    // Oyuncunun repliklerinde konuşmacı adı "Ben" yazılır: burada seçilen sınıfın adı ve yüzü konur.
+    public const string PlayerSpeaker = "Ben";
+
+    public static void ResolvePlayer(ref string speaker, ref Sprite face)
+    {
+        if (speaker != PlayerSpeaker) return;
+        var c = PlayerClass.Current;
+        if (c == null) return;
+        if (!string.IsNullOrEmpty(c.heroName)) speaker = c.heroName;
+        if (c.face != null) face = c.face;
+    }
+
     public IEnumerator ShowLine(string speaker, Sprite face, string text)
     {
+        ResolvePlayer(ref speaker, ref face);
         panel.SetActive(true);
         Showing = true;
         nameText.text = speaker;

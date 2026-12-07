@@ -62,6 +62,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\Core\CastleState.cs" />
+    <Compile Include="Assets\Story\ElderBearLair.cs" />
     <Compile Include="Assets\Scripts\Progression\EnemyStatus.cs" />
     <Compile Include="Assets\Scripts\FX\DropShadow.cs" />
     <Compile Include="Assets\Scripts\Menu\MainMenu.cs" />
@@ -72,6 +73,7 @@
     <Compile Include="Assets\Story\BlacksmithArrival.cs" />
     <Compile Include="Assets\Scripts\GateController.cs" />
     <Compile Include="Assets\Scripts\PlayerBowPose.cs" />
+    <Compile Include="Assets\Scripts\Survival\ItemDrag.cs" />
     <Compile Include="Assets\Scripts\World\ButterflyFlutter.cs" />
     <Compile Include="Assets\Story\EndingSequence.cs" />
     <Compile Include="Assets\Scripts\Classes\ClassSkin.cs" />
@@ -80,6 +82,7 @@
     <Compile Include="Assets\Scripts\World\CastleExtras.cs" />
     <Compile Include="Assets\Scripts\WallBuilder.cs" />
     <Compile Include="Assets\Scripts\Progression\NecromancerSkills.cs" />
+    <Compile Include="Assets\Scripts\Atmosphere\WorldPolish.cs" />
     <Compile Include="Assets\Scripts\World\WorldBearSpawner.cs" />
     <Compile Include="Assets\Scripts\Core\DevConsole.cs" />
     <Compile Include="Assets\Scripts\Survival\ColdClimate.cs" />
@@ -105,8 +108,10 @@
     <Compile Include="Assets\Scripts\Progression\SkillTreeUI.cs" />
     <Compile Include="Assets\Scripts\CoinUI.cs" />
     <Compile Include="Assets\Scripts\Atmosphere\Mats.cs" />
+    <Compile Include="Assets\Story\SnowKing.cs" />
     <Compile Include="Assets\Scripts\Menu\NewGameFlow.cs" />
     <Compile Include="Assets\Scripts\Classes\ClassProjectile.cs" />
+    <Compile Include="Assets\Story\GuideTips.cs" />
     <Compile Include="Assets\Scripts\BowAim.cs" />
     <Compile Include="Assets\Scripts\Progression\SkillDefs.cs" />
     <Compile Include="Assets\Scripts\Menu\MenuCamera.cs" />
@@ -117,6 +122,8 @@
     <Compile Include="Assets\Scripts\Core\ObjectivePointer.cs" />
     <Compile Include="Assets\Scripts\Core\GameState.cs" />
     <Compile Include="Assets\Scripts\BossAnimator.cs" />
+    <Compile Include="Assets\Scripts\Core\SaveSystem.cs" />
+    <Compile Include="Assets\Story\BiomeWorlds.cs" />
     <Compile Include="Assets\Scripts\World\DirectionalSheetAnimator.cs" />
     <Compile Include="Assets\Scripts\Survival\HarvestFx.cs" />
     <Compile Include="Assets\Scripts\Survival\Bag.cs" />
@@ -131,6 +138,7 @@
     <Compile Include="Assets\Scripts\Survival\Buildings.cs" />
     <Compile Include="Assets\Scripts\FX\HitFeedback.cs" />
     <Compile Include="Assets\Scripts\World\BearDen.cs" />
+    <Compile Include="Assets\Scripts\World\SnowWorldLife.cs" />
     <Compile Include="Assets\Scripts\Core\Difficulty.cs" />
     <Compile Include="Assets\Scripts\Survival\BuildingParts.cs" />
     <Compile Include="Assets\Scripts\WallSegment.cs" />
@@ -143,6 +151,7 @@
     <Compile Include="Assets\Scripts\Progression\Progression.cs" />
     <Compile Include="Assets\Scripts\HealthBar.cs" />
     <Compile Include="Assets\Scripts\Menu\PauseMenu.cs" />
+    <Compile Include="Assets\Scripts\Core\Minimap.cs" />
     <Compile Include="Assets\Scripts\Progression\Classes\BerserkerSkills.cs" />
     <Compile Include="Assets\Scripts\Progression\Corpse.cs" />
     <Compile Include="Assets\Scripts\Health.cs" />
@@ -155,21 +164,26 @@
     <Compile Include="Assets\Scripts\Core\PixelTextSpacing.cs" />
     <Compile Include="Assets\Scripts\PlayerDeath.cs" />
     <Compile Include="Assets\Scripts\World\SheetUtil.cs" />
+    <Compile Include="Assets\Scripts\World\GameClock.cs" />
+    <Compile Include="Assets\Scripts\Core\GameSettings.cs" />
     <Compile Include="Assets\Scripts\Classes\WeaponTier.cs" />
     <Compile Include="Assets\Scripts\Classes\PlayerClass.cs" />
     <Compile Include="Assets\Scripts\FX\FloatingText.cs" />
+    <Compile Include="Assets\Story\VillageNpcs.cs" />
     <Compile Include="Assets\Scripts\Progression\Classes\ArcherSkills.cs" />
     <Compile Include="Assets\Scripts\Soldiers\Soldier.cs" />
     <Compile Include="Assets\Story\AfterBossSequence.cs" />
     <Compile Include="Assets\Scripts\WeaponAim.cs" />
     <Compile Include="Assets\Story\MerchantArrival.cs" />
     <Compile Include="Assets\Scripts\Progression\SkillAssets.cs" />
-    <Compile Include="Assets\Scripts\Progression\SkillRunner.cs" />
     <Compile Include="Assets\Scripts\Progression\SkillKit.cs" />
+    <Compile Include="Assets\Scripts\Progression\SkillRunner.cs" />
     <Compile Include="Assets\Scripts\Menu\GameAudio.cs" />
     <Compile Include="Assets\Scripts\Menu\MenuFx.cs" />
     <Compile Include="Assets\Scripts\Arrow.cs" />
     <Compile Include="Assets\Scripts\Menu\MenuUI.cs" />
+    <Compile Include="Assets\Scripts\Menu\Sfx.cs" />
+    <Compile Include="Assets\Scripts\Survival\Workbench.cs" />
     <Compile Include="Assets\Scripts\Progression\Classes\GunslingerSkills.cs" />
     <Compile Include="Assets\Scripts\Classes\ClassWeapon.cs" />
     <Compile Include="Assets\Scripts\Menu\MenuWalker.cs" />
@@ -181,6 +195,7 @@
     <None Include="Assets\Resources\Fonts\ReadableFont_LICENSE.txt" />
     <None Include="Assets\Sprites\Ninja Adventure - Asset Pack\LICENSE.txt" />
     <None Include="Assets\Sprites\Snow\KAYNAK.txt" />
+    <None Include="Assets\Resources\Lang\en.txt" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

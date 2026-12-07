@@ -97,11 +97,75 @@ public class GameFx : MonoBehaviour
         a.destroyAtEnd = true;
     }
 
+    // ---------- Piksel parçacıkları (vuruş kıvılcımı, ölüm parçalanması) ----------
+
+    public static void Burst(Vector2 pos, Color color, int count, float speed = 4f, float life = 0.45f)
+    {
+        if (Instance == null) return;
+        for (int i = 0; i < count; i++)
+        {
+            var go = new GameObject("Bit");
+            go.transform.position = pos + Random.insideUnitCircle * 0.15f;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = WorldPolish.Pixel;
+            sr.sortingOrder = Instance.fxSortingOrder + 1;
+            float size = Random.Range(1f, 2.2f);
+            go.transform.localScale = new Vector3(size, size, 1f);
+            Color c = Color.Lerp(color, Color.white, Random.Range(0f, 0.25f));
+            sr.color = c;
+            var b = go.AddComponent<PixelBit>();
+            b.velocity = Random.insideUnitCircle.normalized * speed * Random.Range(0.4f, 1f) + Vector2.up * speed * 0.3f;
+            b.life = life * Random.Range(0.7f, 1.2f);
+        }
+    }
+
+    // ---------- Vuruş duraklaması (hit-stop) ----------
+
+    static float stopUntil;
+    public static void HitStop(float seconds)
+    {
+        if (Instance == null || Time.timeScale != 1f) return;   // duraklatılmışken / zaten yavaşken dokunma
+        stopUntil = Time.unscaledTime + seconds;
+        Time.timeScale = 0.05f;
+        Instance.StartCoroutine(Instance.EndStop());
+    }
+
+    System.Collections.IEnumerator EndStop()
+    {
+        while (Time.unscaledTime < stopUntil) yield return null;
+        if (Mathf.Approximately(Time.timeScale, 0.05f)) Time.timeScale = 1f;
+    }
+
+    void OnDisable() { if (Mathf.Approximately(Time.timeScale, 0.05f)) Time.timeScale = 1f; }
+
     // ---------- Uçan hasar sayısı ----------
 
     public static void DamageNumber(Vector2 pos, float amount, Color color)
     {
         if (Instance == null || !Instance.damageNumbers || amount < 0.5f) return;
         FloatingText.Spawn(pos, Mathf.RoundToInt(amount).ToString(), color, Instance.fxSortingOrder + 5);
+    }
+}
+
+// Tek piksellik parçacık: savrulur, yavaşlar, solar
+public class PixelBit : MonoBehaviour
+{
+    public Vector2 velocity;
+    public float life = 0.45f;
+    float age;
+    SpriteRenderer sr;
+    Color start;
+
+    void Start() { sr = GetComponent<SpriteRenderer>(); start = sr.color; }
+
+    void Update()
+    {
+        age += Time.deltaTime;
+        if (age >= life) { Destroy(gameObject); return; }
+        transform.position += (Vector3)(velocity * Time.deltaTime);
+        velocity *= Mathf.Pow(0.02f, Time.deltaTime);   // hızla yavaşla
+        velocity += Vector2.down * 6f * Time.deltaTime;  // hafif düşüş (yere saçılma hissi)
+        float k = age / life;
+        sr.color = new Color(start.r, start.g, start.b, 1f - k * k);
     }
 }

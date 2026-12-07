@@ -32,6 +32,7 @@ public class SoldierManager : MonoBehaviour
     static void ResetStatics() { Unlocked = false; }
 
     public static void ResetForNewGame() { Unlocked = false; }
+    public static void SetUnlocked(bool v) { Unlocked = v; }   // kayıttan yükleme
 
     void Awake()
     {

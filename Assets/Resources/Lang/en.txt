@@ -1,0 +1,1028 @@
+// Grandfather Legacy — İngilizce sözlük. Biçim: Türkçe<TAB>English  ·  ~regex<TAB>değiştirme  ·  =kelime<TAB>word (kısa satırlarda)
+// Eksik metinler oyun İngilizce açıkken persistentDataPath/loc_missing.txt dosyasına düşer; buraya ekle.
+DEVAM ET	CONTINUE
+YENİ OYUN	NEW GAME
+YÜKLE	LOAD
+NASIL OYNANIR	HOW TO PLAY
+AYARLAR	SETTINGS
+BAŞARIMLAR	ACHIEVEMENTS
+ÇIKIŞ	QUIT
+GERİ	BACK
+Dedemizden kalan kaleyi koru!	Protect the keep our grandfather left us!
+KAYITLI OYUNLAR	SAVED GAMES
+YENİ OYUN · YUVA SEÇ	NEW GAME · PICK A SLOT
+BAŞLA	START
+ÜZERİNE YAZ	OVERWRITE
+EMİN MİSİN?	ARE YOU SURE?
+SİL	DELETE
+EMİN?	SURE?
+<color=#999999>Boş yuva</color>	<color=#999999>Empty slot</color>
+~^YUVA (\d)$	SLOT $1
+Görseller: Ninja Adventure & Kenney Tiny Town (CC0)	Art: Ninja Adventure & Kenney Tiny Town (CC0)
+ZORLUK SEÇ	CHOOSE DIFFICULTY
+Zorluk düşmanları, soğuğu ve ganimeti etkiler.	Difficulty affects enemies, cold and loot.
+KOLAY	EASY
+ORTA	NORMAL
+ZOR	HARD
+DEVAM	CONTINUE
+SINIFINI SEÇ	CHOOSE YOUR CLASS
+Can	Health
+Hasar	Damage
+Hız	Speed
+Kolaylık	Ease
+Hikâyenin ve keşfin tadını çıkar.	Enjoy the story and exploration.
+Düşmanlar daha az vurur, soğuk daha yavaş işler, ganimet bol.	Enemies hit softer, cold bites slower, loot is plentiful.
+Her hata pahalıya patlar.	Every mistake costs dearly.
+Düşmanlar daha sert ve dayanıklı, soğuk acımasız, ganimet kıt.	Enemies hit harder and last longer, cold is merciless, loot is scarce.
+Oyunun tasarlandığı denge.	The balance the game was designed for.
+Hazırlıklı olursan hayatta kalırsın.	Come prepared and you will survive.
+~^Aldığın hasar:\s+(.*)$	Damage taken:   $1
+~^Düşman canı:\s+(.*)$	Enemy health:    $1
+~^Donma hızı:\s+(.*)$	Freezing rate:   $1
+~^Ganimet:\s+(.*)$	Loot:            $1
+~^Zorluk: (.*)$	Difficulty: $1
+SAVAŞÇI	WARRIOR
+OKÇU	ARCHER
+BÜYÜCÜ	MAGE
+TETİKÇİ	GUNSLINGER
+Ağır zırhlı ön saf savaşçısı. Darbeleri kalkanıyla karşılar, yakın dövüşte sarsılmaz.	A heavily armored front-liner. Blocks blows with a shield and never falters up close.
+Ormanın sessiz avcısı. Uzaktan vurur, hızlı hareket eder, yakına gelen düşmana karşı kırılgandır.	The silent hunter of the woods. Strikes from afar and moves fast, but is fragile up close.
+Element büyülerinin ustası. Kalabalıkları dondurur ve yakar, ama canı azdır.	A master of elemental magic. Freezes and burns crowds, but has little health.
+Ölüleri ayağa kaldıran karanlık büyücü. İskelet ordusu onun yerine savaşır.	A dark sorcerer who raises the dead. An army of skeletons fights in their place.
+Hızlı el, keskin göz. Tek mermiyle kritik vuruş yapar, şarjör değiştirirken savunmasızdır.	Quick hands, sharp eyes. Lands critical shots, but is vulnerable while reloading.
+Öfkesiyle savaşan vahşi savaşçı. Hasar aldıkça güçlenir, zırh giymez.	A savage warrior fueled by rage. Grows stronger when hurt and wears no armor.
+Müzik	Music
+Efekt	Effects
+Dil	Language
+Çözünürlük	Resolution
+Tam ekran	Fullscreen
+Tuşlar	Controls
+AÇIK	ON
+KAPALI	OFF
+DÜZENLE	EDIT
+TUŞ ATAMA	CONTROLS
+Bir tuşa bas...	Press a key...
+VARSAYILAN	DEFAULTS
+Etkileşim / topla	Interact / gather
+Çanta	Bag
+İnşa	Build
+Yetenek ağacı	Skill tree
+Harita	Map
+Günlük	Journal
+İksir / yemek	Potion / food
+Güç tonu	Strength tonic
+Bomba	Bomb
+Kapan	Trap
+DURAKLATILDI	PAUSED
+ANA MENÜ	MAIN MENU
+ÖLDÜN!	YOU DIED!
+EV YIKILDI!	THE HOUSE FELL!
+TEBRİKLER!	CONGRATULATIONS!
+YENİDEN DENE  [R]	TRY AGAIN  [R]
+SON KAYITTAN  [R]	LAST SAVE  [R]
+YENİDEN OYNA  [R]	PLAY AGAIN  [R]
+ANA MENÜ  [M]	MAIN MENU  [M]
+Oyun kaydedildi	Game saved
+~^Kayıt yüklendi  ·  Gün (\d+)$	Save loaded  ·  Day $1
+~^EV (\d+) / (\d+)$	HOUSE $1 / $2
+~^SV (\d+)$	LV $1
+~^SICAKLIK (\d+)$	WARMTH $1
+~^Gün (\d+) · Gündüz$	Day $1 · Daytime
+~^Gün (\d+) · Akşam$	Day $1 · Evening
+~^Gün (\d+) · Gece$	Day $1 · Night
+~^Gün (\d+) · Şafak$	Day $1 · Dawn
+~^<size=18>Kanlı Ay'a (\d+) gün</size>$	<size=18>$1 days until the Blood Moon</size>
+<color=#ff8080>Bu gece Kanlı Ay!</color>	<color=#ff8080>Blood Moon tonight!</color>
+<color=#ff6060>KANLI AY! Sürüyü ve lideri yok et</color>	<color=#ff6060>BLOOD MOON! Destroy the horde and its leader</color>
+<color=#ffd25a>GÖREVLER</color>  <size=15>[J] günlük</size>	<color=#ffd25a>QUESTS</color>  <size=15>[J] journal</size>
+• Batıdaki taş ocağından 3 demir çıkar	• Mine 3 iron in the western quarry
+• Demirci Usta'da silahını geliştir	• Upgrade your weapon at the Blacksmith
+• Evini 2. seviyeye çıkar (kapıda [E])	• Upgrade your house to level 2 (door [E])
+• Güneydoğudaki tarlada ekin ek ve hasat et	• Plant and harvest in the southeastern field
+• Güneybatı ormanındaki Yaşlı Boz'u yen	• Defeat the Elder Bear in the southwestern forest
+• Dedenin günlüğünden 3 sayfa bul	• Find 3 pages of grandfather's journal
+• İlk Kanlı Ay'ı atlat	• Survive your first Blood Moon
+• Kuzeydeki yıkık köprüyü onar	• Repair the broken bridge to the north
+• Evini 3. seviyeye çıkar	• Upgrade your house to level 3
+• Dedenin günlüğünün tamamını bul	• Find the whole journal
+[M] harita	[M] map
+~^(.+)  ·  HARİTA   <size=18>\[M\] kapat</size>$	$1  ·  MAP   <size=18>[M] close</size>
+ÇALIŞMA TEZGÂHI	WORKBENCH
+ÜRET	CRAFT
+VAR	OWNED
+ONAR	REPAIR
+<color=#b8f0a0>Sende var</color>	<color=#b8f0a0>You have it</color>
+Demir Balta  <size=15><color=#c9b48a>ALET</color></size>	Iron Axe  <size=15><color=#c9b48a>TOOL</color></size>
+Demir Kazma  <size=15><color=#c9b48a>ALET</color></size>	Iron Pickaxe  <size=15><color=#c9b48a>TOOL</color></size>
+Bileği Taşı  <size=15><color=#c9b48a>EKİPMAN</color></size>	Whetstone  <size=15><color=#c9b48a>GEAR</color></size>
+Deri Zırh  <size=15><color=#c9b48a>EKİPMAN</color></size>	Leather Armor  <size=15><color=#c9b48a>GEAR</color></size>
+Şifa İksiri  <size=15><color=#c9b48a>İKSİR</color></size>	Healing Potion  <size=15><color=#c9b48a>POTION</color></size>
+Güç Tonu  <size=15><color=#c9b48a>İKSİR</color></size>	Strength Tonic  <size=15><color=#c9b48a>POTION</color></size>
+Barut Bombası  <size=15><color=#c9b48a>SAVAŞ</color></size>	Powder Bomb  <size=15><color=#c9b48a>COMBAT</color></size>
+Ayı Kapanı  <size=15><color=#c9b48a>SAVAŞ</color></size>	Bear Trap  <size=15><color=#c9b48a>COMBAT</color></size>
+Yapıları Onar  <size=15><color=#c9b48a>ONARIM</color></size>	Repair Buildings  <size=15><color=#c9b48a>REPAIR</color></size>
+Ağaçları 2 kat hızlı keser.	Chops trees twice as fast.
+Kaya ve demiri 2 kat hızlı kırar.	Breaks rock and iron twice as fast.
+Kalıcı: verdiğin hasar +%10.	Permanent: +10% damage dealt.
+Kalıcı: aldığın hasar -%12.	Permanent: -12% damage taken.
+[H] iç: +60 can.	[H] drink: +60 health.
+[Y] iç: 60 sn boyunca +%30 hasar.	[Y] drink: +30% damage for 60 s.
+[Z] fare yönüne fırlat: alan hasarı.	[Z] throw toward the cursor: area damage.
+[T] ayağının dibine kur: basan sersemler.	[T] set at your feet: stuns whatever steps on it.
+Hasarlı tüm yapıları %50 onarır.	Repairs all damaged buildings by 50%.
+~^<color=#ffd25a>\[H\]</color> şifa.*$	<color=#ffd25a>[H]</color> heal  ·  <color=#ffd25a>[Y]</color> tonic  ·  <color=#ffd25a>[Z]</color> bomb  ·  <color=#ffd25a>[T]</color> trap  ·  <color=#ffd25a>[E] / [ESC]</color> close
+ÇİFTÇİ NERMİN	FARMER NERMIN
+AVCI KEREM	HUNTER KEREM
+ŞİFACI AYLA	HEALER AYLA
+Çiftçi Nermin	Farmer Nermin
+Avcı Kerem	Hunter Kerem
+Şifacı Ayla	Healer Ayla
+5 Patates sat	Sell 5 potatoes
+3 Patates al	Buy 3 potatoes
+Bereket	Bounty
+Nermin köydeyken her hasat +1 patates verir.	While Nermin lives here, each harvest gives +1 potato.
+5 Geyik Derisi sat	Sell 5 deer hides
+2 Demir al	Buy 2 iron
+2 Ayı Kapanı al	Buy 2 bear traps
+Yaraları sar	Dress wounds
+Şifa İksiri al	Buy a healing potion
+Güç Tonu al	Buy a strength tonic
+AL	BUY
+SAT	SELL
+TEDAVİ	HEAL
+[E] / [ESC] kapat	[E] / [ESC] close
+[E] Çiftçi Nermin	[E] Farmer Nermin
+[E] Avcı Kerem	[E] Hunter Kerem
+[E] Şifacı Ayla	[E] Healer Ayla
+[E] Demirci Usta	[E] Blacksmith
+Demirci Usta	Blacksmith
+DEMİRCİ USTA	BLACKSMITH
+~^\+(\d+) altın$	+$1 gold
+[Enter] kapat	[Enter] close
+İPUCU · YETENEK PUANI	TIP · SKILL POINT
+İPUCU · DEMİR	TIP · IRON
+İPUCU · YIKIK KÖPRÜ	TIP · BROKEN BRIDGE
+İPUCU · EV GELİŞTİRME	TIP · HOUSE UPGRADE
+İPUCU · TARLA	TIP · FARM
+İPUCU · DEMİRCİ USTA	TIP · BLACKSMITH
+İPUCU · DEDENİN GÜNLÜĞÜ	TIP · GRANDFATHER'S JOURNAL
+İPUCU · KANLI AY	TIP · BLOOD MOON
+İPUCU · ÇALIŞMA TEZGÂHI	TIP · WORKBENCH
+İPUCU · KÖYLÜLER	TIP · VILLAGERS
+İPUCU · YAŞLI BOZ	TIP · THE ELDER BEAR
+İPUCU · İNŞA	TIP · BUILDING
+Yetenek puanın var! [K] ile yetenek ağacını aç. Q F C X R G tuşları yeteneklerini kullanır.	You have a skill point! Open the skill tree with [K]. Q F C X R G use your skills.
+Batıdaki taş ocağında demirli kayalar var. Kazmayla kır: demir; silah geliştirme, köprü ve tezgâh tarifleri için lazım.	The western quarry has iron-rich rocks. Break them with a pickaxe: iron is needed for weapon upgrades, the bridge and workbench recipes.
+Kuzeydeki köprü yıkık. Yanında [E]: 30 odun + 20 taş + 4 demir ile onar, ormana kısa yoldan geçersin.	The northern bridge is broken. Press [E] next to it: repair it with 30 wood + 20 stone + 4 iron for a shortcut to the forest.
+Evin kapısında [E] ile evi geliştir: yeni yapılar (taş kule, ateş kulesi, mancınık...) açılır, evin canı artar.	Press [E] at the house door to upgrade it: new buildings (stone tower, fire tower, catapult...) unlock and the house gets tougher.
+Boş parsele [E] ile patates ek, büyüyünce [E] ile hasat et. [H] patates yer (+30 can).	Press [E] on an empty plot to plant potatoes, [E] again to harvest when grown. [H] eats a potato (+30 health).
+Demirci Usta doğudaki köy meydanında. Demir getir, silahını 3 seviyeye kadar geliştir: her seviye daha güçlü ve farklı görünür.	The Blacksmith is in the eastern village square. Bring iron and upgrade your weapon up to 3 levels: each looks different and hits harder.
+Günlük sayfası buldun! [J] ile oku. Haritada 6 sayfa saklı; hepsini bulana yetenek puanı var.	You found a journal page! Read it with [J]. 6 pages are hidden on the map; find them all for skill points.
+Her 5 günde bir Kanlı Ay doğar: kızıl bir sürü ve güçlü bir lider gelir. Sağ üstteki saat kaç gün kaldığını gösterir. Savunmanı hazırla!	Every 5 days a Blood Moon rises: a crimson horde and a mighty leader attack. The clock at the top right shows how many days are left. Prepare your defenses!
+Tezgâhın yanında [E]: demir aletler, iksirler, bomba [Z], ayı kapanı [T], güç tonu [Y] ve yapı onarımı.	Press [E] at the workbench: iron tools, potions, bombs [Z], bear traps [T], strength tonic [Y] and building repair.
+Köye yeni biri yerleşti! Doğudaki meydanda yanına gidip [E] ile alışveriş yapabilirsin.	Someone new settled in the village! Visit them in the eastern square and trade with [E].
+Güneybatı ormanındaki inde Yaşlı Boz yaşıyor. Çok güçlü: yere vurur, yavrularını çağırır. Yenersen ininde ödül var.	The Elder Bear lives in a den in the southwestern forest. Very strong: it slams the ground and calls its cubs. Beat it for a reward in its den.
+[B] ile inşa menüsü: çit, duvar, kule, kamp ateşi... Ayılardan düşen altınla daha güçlü yapılar açılır.	[B] opens the build menu: fences, walls, towers, campfires... Gold dropped by bears unlocks stronger buildings.
+~^BAŞARIM  ·  (.*)$	ACHIEVEMENT  ·  $1
+=Taş Balta	Stone Axe
+=Taş Kazma	Stone Pickaxe
+=Demir Balta	Iron Axe
+=Demir Kazma	Iron Pickaxe
+=Bileği Taşı	Whetstone
+=Deri Zırh	Leather Armor
+=Şifa İksiri	Healing Potion
+=Güç Tonu	Strength Tonic
+=Barut Bombası	Powder Bomb
+=Ayı Kapanı	Bear Trap
+=Geyik Derisi	Deer Hide
+=Kürk Mont	Fur Coat
+=Çalı Çırpı	Twigs
+=Çakıl	Pebble
+=Patates	Potato
+=Odun	Wood
+=Taş	Stone
+=Demir	Iron
+=Altın	Gold
+=altın	gold
+=deri	hides
+=iksir	potions
+=bomba	bombs
+
+// ---- silahlar / genel
+MERMİ	AMMO
+saldır	attack
+Başlangıç kılıcı.	Starter sword.
+Çelik Kılıç	Steel Sword
+Büyük Kılıç	Greatsword
++%60 hasar, daha uzun ve geniş savuruş.	+60% damage, longer and wider swings.
+Av Yayı	Hunting Bow
+Başlangıç yayı.	Starter bow.
+Alev Yayı	Flame Bow
++%60 hasar, oklar düşmanı yakar.	+60% damage, arrows set enemies on fire.
+Buz Asası	Ice Staff
+Başlangıç asası.	Starter staff.
+Parlayan Buz Asası	Glowing Ice Staff
++%25 hasar, daha güçlü yavaşlatma.	+25% damage, stronger slow.
+Buz Mızrağı	Ice Spear
++%60 hasar, iri buz topları, en güçlü yavaşlatma.	+60% damage, huge ice orbs, the strongest slow.
+Başlangıç kitabı.	Starter tome.
+Altıpatlar	Revolver
+Başlangıç tabancası.	Starter pistol.
+Kara Çelik Altıpatlar	Black Steel Revolver
+Savaş Baltası	War Axe
+Başlangıç baltası.	Starter axe.
+Savaş Çekici	War Hammer
+Ezici Gürz	Crushing Mace
++%60 hasar, en sert itme ve biraz daha geniş savuruş.	+60% damage, the hardest knockback and slightly wider swings.
+Kar Diyarı	Snowlands
+Çöl	Desert
+Kale	Keep
+Orman	Forest
+Volkan	Volcano
+Dede: "Önce kaleyi savunmalısın evlat!"	Grandpa: "Defend the keep first, kid!"
+Dede kırılan kapıyı onardı.	Grandpa repaired the broken gate.
+Dede	Grandpa
+Ayı	Bear
+Evlat, sonunda geldin. Bu kale dedemden bana kaldı, şimdi sıra sende.	You finally came, kid. My grandfather left this keep to me; now it's your turn.
+Karanlık yaratıklar bu tarafa geliyor. Al bu yayı ve okları, kalemizi koru!	Dark creatures are heading this way. Take this bow and these arrows, protect our keep!
+Ben içeride olacağım. Duvarlara göz kulak ol, hasar gören yeri tamir etmeyi unutma.	I'll be inside. Keep an eye on the walls, and don't forget to repair the damage.
+Hazırım dede. Gelsinler!	I'm ready, Grandpa. Let them come!
+Grr... Bu kale artık bizim olacak, ufaklık!	Grr... This keep will be ours now, little one!
+Bakalım! Dedemin kalesine kimse el süremez.	We'll see! Nobody lays a hand on my grandfather's keep.
+Sürümüz geliyor. Seni ve o ihtiyar dedeyi ezeceğiz!	Our pack is coming. We'll crush you and that old man!
+Hazırım. Gelin bakalım!	I'm ready. Come on then!
+// ---- nasıl oynanır / menü
+<color=#ffd25a>WASD / Ok tuşları</color>  —  Yürü	<color=#ffd25a>WASD / Arrow keys</color>  —  Walk
+<color=#ffd25a>1-4 / Fare tekerleği</color>  —  Eşya seç (yay seçiliyse elinde)	<color=#ffd25a>1-4 / Mouse wheel</color>  —  Select item (selected weapon is in hand)
+<color=#ffd25a>Sol tık</color>  —  Saldır (sınıfına göre kılıç, ok, büyü, tabanca...)	<color=#ffd25a>Left click</color>  —  Attack (sword, arrow, spell, pistol... by class)
+<color=#ffd25a>E basılı tut</color>  —  Ağaç, kaya, çalı topla      <color=#ffd25a>B</color>  —  İnşa et	<color=#ffd25a>Hold E</color>  —  Gather trees, rocks, bushes      <color=#ffd25a>B</color>  —  Build
+<color=#ffd25a>K</color>  —  Yetenek ağacı      <color=#ffd25a>Q F C X R G</color>  —  Yetenekler	<color=#ffd25a>K</color>  —  Skill tree      <color=#ffd25a>Q F C X R G</color>  —  Skills
+<color=#ffd25a>Y</color>  —  Güç tonu      <color=#ffd25a>Z</color>  —  Bomba fırlat      <color=#ffd25a>T</color>  —  Ayı kapanı kur	<color=#ffd25a>Y</color>  —  Strength tonic      <color=#ffd25a>Z</color>  —  Throw bomb      <color=#ffd25a>T</color>  —  Set bear trap
+*Ayılar dalgalar halinde gelir. Dedenin evini koru: etraftan malzeme topla, çit, duvar, kule ve mancınık kur.	Bears come in waves. Protect grandfather's house: gather materials and build fences, walls, towers and catapults.
+*Ayılardan düşen altınla daha güçlü yapılar açılır.	Gold dropped by bears unlocks stronger buildings.
+İpucu: Yayı aldığın an eline geçer — sol tıkı basılı tutup bırak, ok fırlasın.	Tip: The bow goes straight to your hand — hold and release left click to shoot.
+İpucu: Dalgalar arasında kapıdan çıkıp ormanda altın toplayabilirsin.	Tip: Between waves you can leave through the gate and collect gold in the forest.
+İpucu: Dalgalar arasında ağaç ve kaya topla, [B] ile üssünü büyüt.	Tip: Gather wood and stone between waves and expand your base with [B].
+İpucu: Gece çöktüğünde ayılar gelir. Meşaleler yanınca hazır ol!	Tip: Bears come when night falls. Be ready when the torches light up!
+İpucu: Pazar tezgâhı kurarsan tüccardan duvar tamiri ve asker alabilirsin.	Tip: Build a market stall to buy wall repairs and soldiers from the merchant.
+İpucu: Ormanda ölürsen altınlarının bir kısmını kaybedersin.	Tip: If you die in the forest you lose part of your gold.
+TÜRKÇE	TÜRKÇE
+*Açılan:	Unlocked:
+*   Hız %	   Speed %
+*   Alınan hasar %	   Damage taken %
+// ---- yetenek bildirimleri
+ÖLÜMSÜZ ÖFKE!	UNDYING RAGE!
+ÇILGINLIK!	FRENZY!
+ÖLÜ GÖZ	DEAD EYE
+SAVAŞ NARASI!	WAR CRY!
+ÖLÜMSÜZ!	UNDYING!
+KRİTİK!	CRITICAL!
+Ölüm Hükmü: imlecin yakınında düşman yok.	Death Sentence: no enemy near the cursor.
+Ceset Patlatma: imlecin yakınında ceset yok.	Corpse Explosion: no corpse near the cursor.
+*SEVİYE	LEVEL
+*!  +1 yetenek puanı, +	!  +1 skill point, +
+* azami can  [K] ağacı aç	 max health  [K] open tree
+*BOSS YENİLDİ!  +	BOSS DEFEATED!  +
+* yetenek puanı	 skill point(s)
+// ---- yetenek ağacı: nekromant
+ÖLÜ ORDUSU	ARMY OF THE DEAD
+İskelet Çağır	Summon Skeleton
+Yanında savaşan bir iskelet çağırır (25 sn). Her seviye bir iskelet daha ekler.	Summons a skeleton that fights beside you (25 s). Each level adds another skeleton.
+Kemik Zırh	Bone Armor
+İskeletlerin canı ve hasarı %30 artar.	Your skeletons gain +30% health and damage.
+İskelet Okçu	Skeleton Archer
+Çağırdığın ilk iskelet uzaktan ok atan bir okçu olur.	Your first summoned skeleton becomes a ranged archer.
+Cesetten Doğuş	Corpse Rising
+Ölen düşmanlardan %15 ihtimalle kendiliğinden bir iskelet kalkar.	Slain enemies have a 15% chance to rise as a skeleton.
+15 saniyeliğine etrafına alan hasarı veren dev bir iskelet çağırır.	Summons a giant skeleton for 15 s that deals area damage around it.
+Çürüme	Decay
+Ruhların çarptığı düşman 3 saniye boyunca zehir hasarı alır.	Enemies hit by your spirits take poison damage for 3 s.
+Zayıflık Laneti	Curse of Weakness
+Fare imlecindeki alana lanet atar: düşmanlar 6 sn boyunca %25 fazla hasar alır ve yavaşlar.	Curses the area at the cursor: enemies take 25% more damage and are slowed for 6 s.
+Bulaşıcı Lanet	Contagious Curse
+Lanetli bir düşman ölünce lanet yakınındaki düşmanlara geçer.	When a cursed enemy dies, the curse spreads to nearby enemies.
+Lanetli düşmanlar zaman zaman dehşete kapılıp 1.5 sn senden kaçar.	Cursed enemies sometimes panic and flee from you for 1.5 s.
+Ölüm Hükmü	Death Sentence
+İmlece en yakın düşmanı işaretler. 6 sn içinde canı %30'un altına düşerse anında ölür. Boss'larda süre sonunda büyük hasar verir.	Marks the enemy nearest the cursor. If its health drops below 30% within 6 s it dies instantly. On bosses it deals heavy damage when it expires.
+Can çalma %25'ten %35'e çıkar.	Life steal rises from 25% to 35%.
+Ruh Kalkanı	Spirit Shield
+8 saniyeliğine 40 hasar emen bir kalkan açar.	Raises a shield that absorbs 40 damage for 8 s.
+İmlece en yakın cesedi patlatır, etrafına büyük hasar verir.	Detonates the corpse nearest the cursor, dealing heavy area damage.
+Ruh Fırtınası	Spirit Storm
+Her 5. ruh atışı üçe bölünür.	Every 5th spirit bolt splits into three.
+Ölümsüz	Undying
+Ölümcül bir darbe aldığında 1 canla kalır ve 3 sn hasar almazsın. 3 dakikada bir çalışır.	A lethal blow leaves you at 1 health and invulnerable for 3 s. Once every 3 minutes.
+// savaşçı
+KILIÇ USTASI	SWORDMASTER
+Sağlam Duruş	Firm Stance
+Kalkan hasarın %80'ini engeller ve kalkanla daha az yavaşlarsın.	Your shield blocks 80% of damage and slows you less.
+Önündeki düşmanları kalkanla iter ve 1.5 sn sersemletir.	Shoves enemies in front of you with your shield and stuns them for 1.5 s.
+Diken Zırh	Thorn Armor
+Kalkanla engellediğin hasarın %30'u saldırana geri döner.	30% of the damage you block is reflected to the attacker.
+Canın %25'in altına inince 5 sn boyunca %50 az hasar alırsın. 60 sn'de bir.	When your health drops below 25% you take 50% less damage for 5 s. Once every 60 s.
+Yıkılmaz	Unbreakable
+6 sn hiç hasar almazsın ve yakındaki tüm düşmanlar sana saldırmaya gelir.	You take no damage for 6 s and all nearby enemies come after you.
+Keskin Kılıç	Keen Blade
+Kılıç hasarın %15 artar.	Sword damage +15%.
+İmlece doğru atılırsın, yolundaki ve vardığın yerdeki düşmanlara vurursun.	You lunge toward the cursor, hitting enemies along the way and where you land.
+Her 3. kılıç vuruşun çift hasar verir.	Every 3rd sword hit deals double damage.
+Kılıç vuruşların düşmanı 3 sn kanatır.	Your sword hits make enemies bleed for 3 s.
+Kılıç Fırtınası	Blade Storm
+4 sn boyunca kılıçlar etrafında döner, yakındaki herkese sürekli vurur.	Swords spin around you for 4 s, constantly hitting everyone nearby.
+Savaş Narası	War Cry
+8 sn boyunca sen ve çağırdığın muhafız %25 daha fazla hasar verir.	You and your summoned guard deal 25% more damage for 8 s.
+Dayanıklılık	Endurance
+Azami canın 30 artar.	Max health +30.
+İkinci Nefes	Second Wind
+5 sn hasar almazsan canın saniyede 3 dolar.	If you take no damage for 5 s you regenerate 3 health per second.
+Muhafız Çağır	Summon Guard
+20 sn yanında savaşan bir şövalye çağırır.	Summons a knight that fights beside you for 20 s.
+Kahramanlık	Heroism
+Her düşman öldürdüğünde 3 sn %20 hızlanır ve %20 fazla hasar verirsin.	Each kill gives you +20% speed and +20% damage for 3 s.
+// okçu
+YAĞMUR	RAIN
+İZCİ	SCOUT
+Keskin Göz	Sharp Eye
+Atışların %10 ihtimalle kritik vurur (2 kat hasar).	Your shots have a 10% chance to crit (double damage).
+Okların bir düşmanın içinden geçip arkasındakine de vurur.	Your arrows pierce one enemy and hit the one behind.
+Nişancı Atışı	Marksman Shot
+Çok hızlı, 3 kat hasarlı ve iki düşmanı delen bir ok atar.	Fires a very fast arrow that deals triple damage and pierces two enemies.
+Zayıf Nokta	Weak Spot
+Canı yarının altındaki düşmanlara %30 fazla hasar verirsin.	You deal 30% more damage to enemies below half health.
+Ölüm Oku	Death Arrow
+Düz bir çizgideki herkesi delip geçen dev bir ok (6 kat hasar).	A giant arrow that pierces everyone in a straight line (6x damage).
+Çoklu Atış	Multishot
+Her 4. atışın 3 ok olur.	Every 4th shot fires 3 arrows.
+Ok Yağmuru	Arrow Rain
+İmleçteki alana 3 sn boyunca ok yağar.	Arrows rain on the area at the cursor for 3 s.
+Ateşli Oklar	Fire Arrows
+Okların düşmanı 3 sn yakar.	Your arrows burn enemies for 3 s.
+Çarptığı yerde patlayan ve etrafa hasar veren bir ok atar.	Fires an arrow that explodes on impact, damaging everything around it.
+Gökten Ölüm	Death From Above
+İmleçteki büyük bir alana 5 sn boyunca yoğun ok yağmuru.	A heavy arrow storm on a large area at the cursor for 5 s.
+Hafif Adım	Light Step
+%10 daha hızlı yürürsün.	You walk 10% faster.
+İmlece doğru takla atarsın, takla sırasında hasar almazsın.	You roll toward the cursor and take no damage while rolling.
+Takladan sonra 2 sn düşmanlar seni göremez.	Enemies can't see you for 2 s after a roll.
+Avcının Ödülü	Hunter's Reward
+Geyiklerden 2 kat deri, düşmanlardan %25 fazla XP alırsın.	Double hides from deer and 25% more XP from enemies.
+Rüzgâr Gibi	Like the Wind
+Taklanın bekleme süresi yarıya iner ve takladan sonra 2 sn %30 hızlanırsın.	Roll cooldown is halved and you gain 30% speed for 2 s after rolling.
+// büyücü
+ATEŞ	FIRE
+ŞİMŞEK	LIGHTNING
+Derin Soğuk	Deep Cold
+Buz topunun yavaşlatması %45'ten %60'a çıkar.	Ice orb slow rises from 45% to 60%.
+Buz Halkası	Frost Ring
+Etrafındaki düşmanları 2 sn dondurur.	Freezes enemies around you for 2 s.
+Kırılgan	Brittle
+Donmuş düşmanlar 2 kat hasar alır.	Frozen enemies take double damage.
+Buz Zırhı	Ice Armor
+%15 az hasar alırsın ve sana vuran düşman yavaşlar.	You take 15% less damage and enemies that hit you are slowed.
+Kar Fırtınası	Blizzard
+İmleçte 6 sn süren, hasar veren ve yavaşlatan bir fırtına.	A 6 s storm at the cursor that damages and slows.
+Tutuşturma	Ignite
+Büyülerin düşmanı 3 sn yakar.	Your spells burn enemies for 3 s.
+Ateş Topu	Fireball
+Çarptığı yerde patlayan büyük bir ateş topu.	A large fireball that explodes on impact.
+Alev Yayılımı	Flame Spread
+Yanan bir düşman ölünce ateş yanındakilere sıçrar.	When a burning enemy dies, the fire jumps to those nearby.
+Yanma hasarı 2 katına çıkar.	Burn damage is doubled.
+İmleçteki alana 1.5 sn sonra dev bir meteor düşer.	A giant meteor strikes the cursor area after 1.5 s.
+Her 4. büyün çarptığı yerden 2 düşmana şimşek sıçratır.	Every 4th spell chains lightning to 2 enemies from where it hits.
+Işınlanma	Blink
+İmlece ışınlanırsın (en fazla 6 birim).	Teleport to the cursor (up to 6 units).
+Şimşek Kalkanı	Lightning Shield
+6 sn boyunca yanına gelen düşmanlara elektrik çarpar.	Shocks enemies that come near you for 6 s.
+Aşırı Yük	Overload
+%15 daha hızlı büyü yaparsın.	You cast 15% faster.
+Arkan Ustası	Arcane Master
+Tüm yeteneklerin bekleme süresi %20 kısalır.	All skill cooldowns are 20% shorter.
+// tetikçi
+KESKİN NİŞANCI	SHARPSHOOTER
+SİLAHŞOR	GUNSLINGER
+KANUN KAÇAĞI	OUTLAW
+%10 kritik vuruş ve %20 daha hızlı mermi.	10% crit chance and 20% faster bullets.
+Ölü Göz	Dead Eye
+3 sn boyunca zaman yavaşlar ve her vuruşun kritik olur.	Time slows for 3 s and every hit is a crit.
+Kafa Vuruşu	Headshot
+Kritik vuruşların 2.5 kat hasar verir.	Your crits deal 2.5x damage.
+Mermilerin bir düşmanı delip arkasındakine de vurur.	Your bullets pierce one enemy and hit the one behind.
+Herkesi delen dev bir atış (5 kat hasar). Canı %35'in altındaki düşmanı anında öldürür.	A huge shot that pierces everyone (5x damage). Instantly kills enemies below 35% health.
+Hızlı Doldurma	Quick Reload
+Şarjörü %40 daha hızlı doldurursun.	You reload 40% faster.
+Yelpaze Ateşi	Fan the Hammer
+Şarjördeki tüm mermileri bir anda yelpaze şeklinde boşaltır.	Empties the whole cylinder at once in a fan.
+Büyük Şarjör	Big Cylinder
+Şarjörün 6'dan 8 mermiye çıkar.	Your cylinder grows from 6 to 8 bullets.
+Sıcak Namlu	Hot Barrel
+Art arda isabet ettikçe ateş hızın artar (en fazla %40).	Consecutive hits raise your fire rate (up to 40%).
+Kurşun Yağmuru	Bullet Storm
+4 sn boyunca mermi harcamadan etrafına durmadan ateş edersin.	For 4 s you fire nonstop around you without using ammo.
+İmlece dinamit atarsın, kısa süre sonra patlar.	Throws dynamite at the cursor; it explodes shortly after.
+İmlece doğru yuvarlanırsın, bu sırada hasar almazsın.	You roll toward the cursor and take no damage meanwhile.
+Ödül Avcısı	Bounty Hunter
+Dinamit patladığı yerdekileri 2 sn sersemletir.	Dynamite stuns everything in the blast for 2 s.
+Her düşman öldürdüğünde şarjörüne anında 1 mermi gelir.	Each kill instantly adds 1 bullet to your cylinder.
+// barbar
+ÖFKE	RAGE
+VAHŞİ	SAVAGE
+Kızgınlık	Fury
+Öfke bonusun %60'tan %90'a çıkar.	Your rage bonus rises from 60% to 90%.
+Savaş Çığlığı	Battle Shout
+Etrafındaki düşmanlar 2 sn korkup senden kaçar.	Nearby enemies are terrified and flee from you for 2 s.
+Kana Susamış	Bloodthirsty
+Her düşman öldürdüğünde canının %8'i dolar.	Each kill restores 8% of your health.
+Ölüme Meydan	Defy Death
+Çılgınlık	Frenzy
+8 sn boyunca iki kat hızlı saldırır ve %50 fazla hasar verirsin.	For 8 s you attack twice as fast and deal 50% more damage.
+Ağır Balta	Heavy Axe
+Balta hasarın %15 artar.	Axe damage +15%.
+Balta Fırlat	Axe Throw
+Gidip geri dönen bir balta fırlatırsın, yolundaki herkese vurur.	Throws a returning axe that hits everyone in its path.
+Baltayı yere vurursun: etrafa hasar ve 1.2 sn sersemletme.	You slam your axe into the ground: area damage and a 1.2 s stun.
+İnfaz	Execute
+Canı %20'nin altındaki düşmanlara 2 kat hasar verirsin.	You deal double damage to enemies below 20% health.
+Kasırga	Whirlwind
+5 sn boyunca dönerek ilerler, etrafındaki herkese vurursun.	Spin forward for 5 s, hitting everyone around you.
+Kalın Deri	Thick Skin
+Azami canın 40 artar.	Max health +40.
+Atılma	Leap
+İmlece zıplarsın, indiğin yerdeki düşmanlara hasar verirsin.	Leap to the cursor, damaging enemies where you land.
+%10 daha hızlısın ve soğukta %30 daha yavaş donarsın.	You are 10% faster and freeze 30% slower in the cold.
+4 sn hasar almazsan canın saniyede 4 dolar.	If you take no damage for 4 s you regenerate 4 health per second.
+Ölümsüz Öfke	Undying Rage
+Ölümcül bir darbe aldığında 4 sn ölmezsin. 3 dakikada bir çalışır.	A lethal blow can't kill you for 4 s. Once every 3 minutes.
+// yetenek ağacı arayüzü
+Bu sınıfın yetenek ağacı henüz hazır değil.	This class's skill tree isn't ready yet.
+Sıfırlanacak yetenek yok.	No skills to reset.
+Tüm yetenekler sıfırlandı, puanların geri verildi.	All skills reset; your points were refunded.
+*  (en yüksek)	  (max)
+*   ·   Yetenek puanı: <color=#7dff7a>	   ·   Skill points: <color=#7dff7a>
+Bir yeteneğin üstüne gel, açıklamasını gör. Tıklayarak öğren.	Hover a skill to see its description. Click to learn it.
+Yetenek puanı seviye atlayınca ve boss yenince kazanılır.	Skill points are earned by leveling up and defeating bosses.
+*  <color=#ffd25a>(zaten en yüksek seviyede)</color>	  <color=#ffd25a>(already at max level)</color>
+*  <color=#ff7a6a>(önce bu daldaki bir önceki yeteneği al)</color>	  <color=#ff7a6a>(learn the previous skill in this branch first)</color>
+*  <color=#ff7a6a>(yetenek puanın yok)</color>	  <color=#ff7a6a>(no skill points)</color>
+*  ·  Tuş: <color=#ffd25a>	  ·  Key: <color=#ffd25a>
+
+// ---- market / dalga / inşa
+Eşya	Item
+Duvarları Tamir Et	Repair Walls
+Yıkılan ve hasar gören tüm duvarları onarır.	Repairs all destroyed and damaged walls.
+Evin canını 100 doldurur.	Restores 100 house health.
+Canını tamamen doldurur.	Fully restores your health.
+TÜKENDİ	SOLD OUT
+Ev bulunamadı.	House not found.
+Evin canı zaten dolu.	The house is already at full health.
+Evin canı yenilendi.	House health restored.
+Canını dolduramazsın.	You can't restore your health.
+Canın zaten dolu.	Your health is already full.
+Canın yenilendi.	Health restored.
+Kışla henüz açık değil.	The barracks aren't open yet.
+Boş nöbet yeri yok.	No free guard posts.
+Okçu	Archer
+Muhafız	Guard
+* yola çıktı! (	 set out! (
+* satın alındı.	 purchased.
+*   -   Kalan düşman:	   -   Enemies left:
+* sn   -   Markete uğra!	 s   -   Visit the market!
+* ayıyı durdurdu	 stopped the bear
+* hasar aldı, marketten onarabilirsin.	 was damaged; you can repair it at the market.
+Dedeni koruyamadın...	You couldn't protect your grandfather...
+* içinde yenildin.	 — you were defeated.
+Ağaç keser.	Chops trees.
+Kaya kırar.	Breaks rocks.
+Soğuğa 10 dk dayanır.	Withstands the cold for 10 min.
+Kamp ateşi: burası artık kayıt noktan. Ölürsen burada uyanırsın.	Campfire: this is now your checkpoint. If you die, you wake up here.
+Ahşap Çit	Wooden Fence
+Ayıları yavaşlatır. Basılı tutup sürükleyerek dizebilirsin.	Slows bears. Hold and drag to place a row.
+Taş Duvar	Stone Wall
+Sağlam duvar. Ayılar kırmak için uğraşır.	A sturdy wall. Bears struggle to break it.
+Kapı	Gate
+Sen geçebilirsin, ayılar kırmak zorunda.	You can pass; bears have to break it.
+Diken Tuzağı	Spike Trap
+Üstünden geçen ayılara hasar verir ve yavaşlatır.	Damages and slows bears that walk over it.
+Okçu Kulesi	Archer Tower
+Menzildeki ayılara ok atar.	Shoots arrows at bears in range.
+Taş Kule	Stone Tower
+Daha uzağa, daha hızlı ve sert vurur. Çok dayanıklı.	Hits farther, faster and harder. Very durable.
+Ateş Kulesi	Fire Tower
+Ateş topu atar: alan hasarı ve yanma.	Throws fireballs: area damage and burning.
+Kristal Kule	Crystal Tower
+Şimşek çaktırır: 3 ayıya sıçrar ve yavaşlatır.	Calls lightning: chains to 3 bears and slows them.
+Mancınık	Catapult
+Çok uzağa kaya fırlatır, düştüğü yerdeki herkesi ezer.	Hurls rocks very far, crushing everything where they land.
+YAŞAM	LIFE
+Asker Çadırı	Soldier Tent
+Bir muhafız çadırın çevresini korur. Ölürse 40 sn sonra yenisi gelir.	A guard protects the area around the tent. If it dies, a new one arrives after 40 s.
+Kamp Ateşi	Campfire
+Isıtır, can doldurur, kayıt noktası olur.	Warms you, restores health and acts as a checkpoint.
+Meşale	Torch
+Etrafını aydınlatır, biraz ısıtır.	Lights the area and warms a little.
+Çalışma Tezgâhı	Workbench
+[E] ile aç: demir aletler, iksir, bomba, kapan, ekipman ve onarım.	Open with [E]: iron tools, potions, bombs, traps, gear and repairs.
+Pazar Tezgâhı	Market Stall
+İNŞA ET	BUILD
+Tıkla ya da 1-9 tuşuyla seç   ·   [B] kapat   ·   Altın: ayılardan düşer	Click or press 1-9 to select   ·   [B] close   ·   Gold: dropped by bears
+~^(.+) için evin (\d)\. seviye olmalı\. Evin kapısında \[E\] ile geliştir\.$	$1 needs house level $2. Upgrade it at the house door with [E].
+*</color>   ·   Sol tık (basılı tutup sürükle): kur   ·   ESC / B / sağ tık: bitir	</color>   ·   Left click (hold & drag): place   ·   ESC / B / right click: finish
+*</color>   ·   Sol tık: kur (malzeme yettikçe devam)   ·   ESC / B / sağ tık: bitir	</color>   ·   Left click: place (repeats while you have materials)   ·   ESC / B / right click: finish
+Çok uzak. Biraz yaklaş.	Too far. Get a little closer.
+// ---- soğuk / çanta
+İlk ateşin yandı! Yanında ısınırsın ve can dolar.	Your first fire is lit! Stay near it to warm up and heal.
+Çok soğuk! Yerdeki çalı çırpı ve çakılları [E] ile topla, çantadan [I] balta ve kazma üret. Odun ve taşla [B] kamp ateşi kur.	It's freezing! Gather twigs and pebbles with [E], craft an axe and pickaxe from the bag [I]. Build a campfire [B] with wood and stone.
+Donuyorsun! Bir ateş yak ya da ateşin yanına koş.	You're freezing! Light a fire or run to one.
+*SICAKLIK (KÜRK)	WARMTH (FUR)
+* gerekli! Yerden çalı çırpı ve çakıl topla, çantadan [I] üret.	 required! Gather twigs and pebbles and craft from the bag [I].
+[E] basılı tut: topla	Hold [E]: gather
+[E] basılı tut: kes	Hold [E]: chop
+[E] basılı tut: kır	Hold [E]: break
+[I] kapat   ·   Yerdeki çalı çırpı ve çakılı [E] ile topla   ·   Balta ile ağaç, kazma ile kaya   ·   [B] inşa et	[I] close   ·   Gather twigs and pebbles with [E]   ·   Axe for trees, pickaxe for rocks   ·   [B] build
+ÇANTA	BAG
+ÜRET	CRAFT
+* üretildi!	 crafted!
+*  <color=#b8f0a0>Çantanda var</color>	  <color=#b8f0a0>In your bag</color>
+*[E] basılı tut:	Hold [E]:
+* ile 2x hızlı)</size>	: 2x faster)</size>
+EKİPMAN	GEAR
+İKSİR	POTION
+SAVAŞ	COMBAT
+ALET	TOOL
+ONARIM	REPAIR
+* yapı onarıldı.	 buildings repaired.
+İksir ya da yiyecek yok. Tarlada patates yetiştir, tezgâhta iksir yap.	No potions or food. Grow potatoes in the field or brew potions at the workbench.
+Güç tonu yok. Tezgâhta üretebilirsin.	No strength tonic. You can craft one at the workbench.
+GÜÇ! +%30 hasar	POWER! +30% damage
+Bomba yok. Tezgâhta üretebilirsin.	No bombs. You can craft them at the workbench.
+Kapan yok. Tezgâhta üretebilirsin.	No traps. You can craft them at the workbench.
+// ---- dead eye / yuvalar
+Küçük kale sahibi... Gözüm hep bu duvarlarda.	Little keep owner... My eye has always been on these walls.
+Ayılarım seni yordu, şimdi sıra bende. Evi yerle bir edeceğim!	My bears wore you out; now it's my turn. I'll raze the house!
+Bakalım! Dedemin kalesi sana kalmayacak.	We'll see! My grandfather's keep won't be yours.
+Batı yuvası	West den
+Kuzey yuvası	North den
+Doğu yuvası	East den
+=Batı	West
+=Kuzey	North
+=Doğu	East
+* büyülü bir kalkanla korunuyor. Mağaranın ağzından içeri girebilirsin.	 is protected by a magic shield. You can enter through the cave mouth.
+*! Yuvaya ok atarak onu çökert.	! Shoot arrows at the den to collapse it.
+Oklar büyü kalkanından sekiyor! Yuvanın içine gir, kalkanın kaynağını yok et.	Arrows bounce off the magic shield! Go inside the den and destroy the shield's source.
+Son yuva da çöktü! Ormanda ayı kalmadı. Kaleye dön, dede seni bekliyor.	The last den has fallen! No bears left in the forest. Return to the keep, grandpa is waiting.
+* kapandı!  (	 sealed!  (
+Tüm yuvalar kapandı!	All dens sealed!
+*Ayı yuvaları:	Bear dens:
+// ---- köprü / ev / günlük / görev
+Yıkık Köprü	Broken Bridge
+*[E] basılı tut: tamir et	Hold [E]: repair
+*Tamir için:	To repair:
+Köprü tamir edildi! Kuzeydeki ormana giden yol açıldı.	The bridge is repaired! The road to the northern forest is open.
+*[E] basılı tut: geliştir	Hold [E]: upgrade
+~^Ev (\d)\. seviyeye çıktı! Yeni yapılar açıldı: (.*)$	House reached level $1! New buildings unlocked: $2
+*. seviyeye çıktı! Yeni yapılar açıldı:	 reached a new level! New buildings unlocked:
+Taş Kule, Ateş Kulesi, Asker Çadırı, +%50 ev canı	Stone Tower, Fire Tower, Soldier Tent, +50% house health
+Kristal Kule, Mancınık, +%100 ev canı	Crystal Tower, Catapult, +100% house health
+Bu taş ocağını ilk kazdığımda ellerim kan içindeydi. Demir damarı batıya doğru uzanır; sabırlı ol, kazma sesi seni yormasın.	When I first dug this quarry my hands were bleeding. The iron vein runs west; be patient, don't let the sound of the pickaxe wear you down.
+Köy bir zamanlar kalabalıktı. Ayılar gelince herkes göçtü. Bir gün meydan yine dolar, ben buna hep inandım.	The village was once crowded. When the bears came, everyone left. I always believed the square would fill up again one day.
+Tarlaları ninen ekerdi. Patatesi en çok sen severdin; küçükken çiğ çiğ yemeye çalışırdın, hatırlar mısın?	Your grandmother used to plant the fields. You loved potatoes most; as a kid you'd try to eat them raw, remember?
+Ayıların yuvası güneybatıdaki ormanda. Kızıl ay doğduğunda gözleri kor gibi yanar. Oraya asla hazırlıksız gitme.	The bears' den is in the southwestern forest. When the red moon rises their eyes burn like embers. Never go there unprepared.
+Nehrin öte yanındaki orman eskiden bizimdi. Köprüyü ben yıktım evlat; onları durdurmanın tek yolu buydu.	The forest across the river used to be ours. I broke the bridge, kid; it was the only way to stop them.
+Kanlı Ay her döndüğünde daha da azgın gelir. Evini güçlendir, duvarlarını sağlam tut. Bu toprak artık senin. Seni seviyorum.	Every time the Blood Moon returns it comes fiercer. Strengthen your house, keep your walls sturdy. This land is yours now. I love you.
+[E] Dedenin günlük sayfası	[E] Grandfather's journal page
+*Dedenin Günlüğü (	Grandfather's Journal (
+*Günlük sayfası bulundu (	Journal page found (
+DEDENİN GÜNLÜĞÜ	GRANDFATHER'S JOURNAL
+<color=#888888>??? (henüz bulunmadı)</color>	<color=#888888>??? (not found yet)</color>
+Batıdaki taş ocağından 3 demir çıkar	Mine 3 iron in the western quarry
+Evini 2. seviyeye çıkar (kapıda [E])	Upgrade your house to level 2 (door [E])
+Güneydoğudaki tarlada ekin ek ve hasat et	Plant and harvest in the southeastern field
+Güneybatı ormanındaki Yaşlı Boz'u yen	Defeat the Elder Bear in the southwestern forest
+Dedenin günlüğünden 3 sayfa bul	Find 3 pages of grandfather's journal
+İlk Kanlı Ay'ı atlat	Survive your first Blood Moon
+Kuzeydeki yıkık köprüyü onar	Repair the broken bridge to the north
+Evini 3. seviyeye çıkar	Upgrade your house to level 3
+Dedenin günlüğünün tamamını bul	Find the whole journal
+Demirci Usta'da silahını geliştir	Upgrade your weapon at the Blacksmith
+*Görev tamam:	Quest complete:
+*Büyüyor... %	Growing... %
+// ---- gün / kanlı ay
+~^Gün (\d+) — bu gece Kanlı Ay doğacak!$	Day $1 — the Blood Moon rises tonight!
+*<color=#cccccc>Gün	<color=#cccccc>Day
+Gece çöktü. Ayılar karanlıkta daha cesur olur.	Night has fallen. Bears are bolder in the dark.
+Gündüz	Daytime
+Akşam	Evening
+Gece	Night
+Şafak	Dawn
+Kızıl Pençe	Crimson Claw
+Kan Ana	Blood Mother
+Kara Diş	Black Fang
+Kanlı Ay Kralı	Blood Moon King
+*KANLI AY DOĞDU! (	BLOOD MOON RISES! (
+* sürüsüyle geliyor!	 is coming with its horde!
+*Kanlı Ay'ı atlattın! +	You survived the Blood Moon! +
+* demir, +1 yetenek puanı. Bir sonraki daha zor olacak...	 iron, +1 skill point. The next one will be harder...
+HÜCUM!	CHARGE!
+KAN İYİLEŞMESİ	BLOOD HEALING
+KÜKREME!	ROAR!
+
+// ---- kar dünyası / biyomlar
+Terk Edilmiş Kamp	Abandoned Camp
+Kurumuş Orman	Withered Forest
+Ayna Göl	Mirror Lake
+Sessiz Göl	Silent Lake
+Donmuş Köy	Frozen Village
+Buz Mağarası	Ice Cave
+Gözetleme Tepesi	Lookout Hill
+Erzak sandığı	Supply chest
+Donmuş sandık	Frozen chest
+Gözcünün sandığı	Lookout's chest
+Buz mağarası hazinesi	Ice cave treasure
+*[E] Ateşi yak	[E] Light the fire
+Ateşi yakmak için 3 odun lazım.	You need 3 wood to light the fire.
+Kamp ateşi yandı! Burada ısınırsın; ölürsen burada uyanırsın.	Campfire lit! You warm up here; if you die you wake up here.
+Bölge	Zone
+Son yaktığın kamp ateşinin başında uyandın.	You woke up by the last campfire you lit.
+Ormanda bayıldın... Dede seni kaleye taşıdı.	You passed out in the forest... Grandpa carried you back to the keep.
+Kurt	Wolf
+Alfa Kurt	Alpha Wolf
+Kum Yılanı	Sand Snake
+Çöl Örümceği	Desert Spider
+KUMA GÖMÜLDÜ!	BURROWED!
+ÖRÜMCEKLER!	SPIDERS!
+KUM ÇUKURLARI!	SAND PITS!
+Kum Devi	Sand Giant
+Kumlarımda iz bırakan kim? Ayak seslerin çukurumu titretiyor.	Who leaves tracks in my sands? Your footsteps shake my pit.
+Bu yuvadan çıkan ayılar dedemin evine saldırıyor. Kapını kapatacağım!	The bears from this den attack my grandfather's house. I'm going to seal your gate!
+Kum her şeyi yutar, ufaklık. Kaleleri de, dedeleri de.	The sand swallows everything, little one. Keeps and grandfathers alike.
+Beni yutmaya çalış o zaman!	Try to swallow me, then!
+Ateş Ruhu	Fire Spirit
+Alev Lordu	Flame Lord
+ATEŞ TOPLARI!	FIREBALLS!
+ALEV NEFESİ!	FLAME BREATH!
+LAV YAĞMURU!	LAVA RAIN!
+ATEŞ ÇEMBERİ!	RING OF FIRE!
+ATEŞ RUHLARI!	FIRE SPIRITS!
+Sonunda... Soğuk dünyandan bir kıvılcım daha geldi.	At last... another spark from your cold world.
+Son yuva bu. Kapatırsam ayılar bir daha gelmeyecek!	This is the last den. If I seal it, the bears will never come again!
+Ayıları yollayan benim! Toprağın altındaki ateş hepsini besliyor.	I'm the one sending the bears! The fire beneath the earth feeds them all.
+O zaman ateşini söndüreceğim!	Then I'll put out your fire!
+Yan o halde, ateşimde kül ol!	Burn then, turn to ash in my fire!
+Gizli sandık	Hidden chest
+*<color=#ff6a4a>GÜNEŞ ÇARPTI!</color>	<color=#ff6a4a>HEATSTROKE!</color>
+*Sıcak:	Heat:
+* YENİLDİ!	 DEFEATED!
+* yuvasının kalkanı düştü. Ormana dön ve yuvayı kapat!	 den's shield is down. Return to the forest and seal the den!
+// ---- demirci
+Hey evlat! Tüccar Dayı "bu taraflarda iyi demir var" dedi, ben de örsümü sırtladım geldim.	Hey kid! Uncle Merchant said "there's good iron around here," so I hauled my anvil over.
+Hoş geldin usta. Sen kimsin?	Welcome, master. Who are you?
+Bana Demirci Usta derler. Dedeni de tanırdım; kılıcını ben dövmüştüm.	They call me the Blacksmith. I knew your grandfather too; I forged his sword.
+Doğudaki köy meydanına demirhanemi kuruyorum. Batıdaki taş ocağından demir getir, silahını adam edelim!	I'm setting up my forge in the eastern village square. Bring iron from the western quarry and we'll make that weapon proper!
+Anlaştık usta, demiri bulurum.	Deal, master, I'll find the iron.
+Demirci Usta doğudaki köy meydanına demirhanesini kurdu. Demir getir, silahını geliştir!	The Blacksmith set up a forge in the eastern village square. Bring iron and upgrade your weapon!
+DEMİRHANE	FORGE
+GELİŞTİR	UPGRADE
+Demirci Usta: "Bundan iyisini ben de dövemem evlat!"	Blacksmith: "Even I can't forge better than this, kid!"
+EN İYİSİ	THE BEST
+[Boşluk] devam	[Space] continue
+// ---- yaşlı boz
+Yaşlı Boz	Elder Bear
+[E] Sandığı aç	[E] Open the chest
+* uyandı! İninin önünde dikkatli ol.	 has awoken! Be careful near its den.
+* yenildi! İninin önünde bir sandık var.	 is defeated! There's a chest at its den.
+* kükredi: yavrular geliyor!	 roared: the cubs are coming!
+// ---- son
+Üç yuvayı da kapattım dede. Ayılar bir daha gelmeyecek.	I sealed all three dens, Grandpa. The bears won't come again.
+Dedem bu kaleyi bana emanet ettiğinde, bir gün bu günü göreceğimi hiç düşünmezdim.	When my grandfather entrusted this keep to me, I never thought I'd live to see this day.
+Artık kale senin evlat. Onu benden de iyi korudun.	The keep is yours now, kid. You protected it even better than I did.
+Bu gece meşaleleri korkudan değil, bayram için yakacağız!	Tonight we light the torches not out of fear, but to celebrate!
+Dedenin kalesi... artık hepimizin kalesi.	Grandfather's keep... now everyone's keep.
+Üç ayı yuvasını kapattın, kale artık güvende.	You sealed the three bear dens; the keep is safe now.
+Dedenin mirası sende yaşıyor.	Your grandfather's legacy lives on in you.
+// ---- ipuçları başlıkları
+DEMİR	IRON
+YIKIK KÖPRÜ	BROKEN BRIDGE
+EV GELİŞTİRME	HOUSE UPGRADE
+DEMİRCİ USTA	BLACKSMITH
+KÖYLÜLER	VILLAGERS
+YAŞLI BOZ	THE ELDER BEAR
+İNŞA	BUILDING
+*İPUCU ·	TIP ·
+// ---- tüccar
+Tüccar Dayı	Uncle Merchant
+Selamün aleyküm evlat! Ayılarla nasıl kapıştığını tepeden izledim, maşallah sana.	Peace be with you, kid! I watched you fight those bears from the hill. Well done!
+Aleyküm selam dayı. Sen kimsin, nereden çıktın?	And with you, uncle. Who are you, where did you come from?
+Ben gezgin tüccarım. Yollar tekin değil, bu ev de sağlam duruyor. Dükkânımı tam buraya açıyorum!	I'm a traveling merchant. The roads aren't safe, and this house looks sturdy. I'm opening my shop right here!
+Evini, duvarlarını benden tamir ettirirsin. Asker de bulurum, iksir de. Kesende altın olsun yeter.	I'll repair your house and walls. I can find soldiers and potions too. Just have gold in your purse.
+Anlaştık dayı, hoş geldin!	Deal, uncle, welcome!
+Dükkân açıldı! Yanıma gel, [E] ile alışveriş yapalım.	The shop is open! Come over and trade with [E].
+MARKET	SHOP
+// ---- kar kralı
+Kar Kralı	Snow King
+Sıcak kanlı bir yaratık... Tahtıma kadar gelmeye nasıl cüret edersin?	A warm-blooded creature... How dare you come all the way to my throne?
+Ayıları senin diyarın besliyor. Dedemin topraklarına saldırıyorlar!	Your realm feeds the bears. They're attacking my grandfather's land!
+Bu yuva benim kapım. Kış bir gün senin dünyanı da saracak.	This den is my gate. One day winter will swallow your world too.
+O gün gelmeyecek. Kapını kapatmaya geldim!	That day won't come. I came to seal your gate!
+O halde buzun içinde sonsuza dek uyu!	Then sleep forever in the ice!
+Kar Kralının Tahtı	Snow King's Throne
+KAR KRALI YENİLDİ! Batı yuvasının kalkanı düştü. Kaleye dön ve yuvayı kapat!	SNOW KING DEFEATED! The west den's shield is down. Return to the keep and seal the den!
+Kar Kralı'nın hazinesi	Snow King's treasure
+BUZ SÜTUNLARI!	ICE PILLARS!
+KURTLARIM, GELİN!	COME, MY WOLVES!
+// ---- öğretici
+Yerdeki yayı al: yanına git ve [E] tuşuna bas.	Pick up the bow: walk to it and press [E].
+Yayı eline al: 1-4 tuşları veya fare tekerleği ile yayın olduğu slotu seç.	Equip the bow: pick its slot with 1-4 or the mouse wheel.
+Sol tıkı basılı tut ve bırak: ok fareye doğru fırlar.	Hold and release left click: the arrow flies toward the mouse.
+Evin sol altındaki tezgâha git ve [E] tuşuna bas. Yıkılan duvarları buradan tamir edersin.	Go to the stall at the bottom left of the house and press [E]. You repair broken walls here.
+Hazırsın! Yaratıklar yaklaşıyor, evi koru.	You're ready! The creatures are coming, protect the house.
+*] öğreticiyi geç	] skip tutorial
+*Yerdeki silahını (	Pick up your weapon (
+*) al: yanına git ve [E] tuşuna bas.	): walk to it and press [E].
+Silahını eline al: 1-4 tuşları veya fare tekerleği ile silahın olduğu slotu seç.	Equip your weapon: pick its slot with 1-4 or the mouse wheel.
+Sol tık ile saldır.	Attack with left click.
+*GÖREV	QUEST
+// ---- köylüler
+Çiftçi Nermin köy meydanına tezgâhını kurdu. O varken her hasatta +1 patates!	Farmer Nermin set up a stall in the village square. While she's here, every harvest gives +1 potato!
+Selam komşu! Tarlandaki patatesleri gördüm, toprağın bereketli.	Hi neighbor! I saw the potatoes in your field; your soil is fertile.
+Hoş geldin. Sen de mi bu taraflara yerleşiyorsun?	Welcome. Are you settling around here too?
+Köy meydanına küçük bir tezgâh açacağım. Fazla patatesini alırım, lazım olursa satarım.	I'll open a small stall in the village square. I'll buy your extra potatoes and sell some if you need them.
+Bir de tarlana göz kulak olurum; hasatların daha bol çıkar.	I'll also keep an eye on your field; your harvests will be bigger.
+Anlaştık Nermin abla.	Deal, Nermin.
+Avcı Kerem köy meydanında çadırını kurdu. Deri alır, demir satar.	Hunter Kerem pitched his tent in the village square. He buys hides and sells iron.
+Dead Eye'ı sen mi devirdin? Ormanda adın dilden dile dolaşıyor!	Did you take down Dead Eye? Your name is on everyone's lips in the forest!
+Kolay olmadı. Sen kimsin?	It wasn't easy. Who are you?
+Kerem, avcıyım. Geyik derisine iyi para veririm; taş ocağından fazla demirim de var.	I'm Kerem, a hunter. I pay well for deer hides, and I have extra iron from the quarry.
+Meydanın doğusuna çadırımı kuruyorum. İşin düşerse uğra.	I'm pitching my tent east of the square. Drop by if you need anything.
+Şifacı Ayla köy meydanına yerleşti. Yaralarını sarar, iksir satar.	Healer Ayla settled in the village square. She dresses wounds and sells potions.
+Kanlı Ay gecesini atlatmışsın... Çok az kişi bunu başarır.	You survived a Blood Moon night... Very few manage that.
+Zor bir geceydi. Yaralarım hâlâ sızlıyor.	It was a hard night. My wounds still ache.
+Ben Ayla, şifacıyım. Meydanda bir çadır kuracağım; yaraların için bana gel.	I'm Ayla, a healer. I'll set up a tent in the square; come to me for your wounds.
+Kanlı Ay her seferinde daha güçlü doğar. Hazırlıklı ol.	The Blood Moon rises stronger every time. Be prepared.
+Canı tamamen doldurur	Fully restores health
+Yaraların sarıldı	Your wounds are dressed
+Evlat! Dead Eye'ı yere serdin. Dedem görse seninle gurur duyardı.	Kid! You brought down Dead Eye. My grandfather would be proud of you.
+Ayılar durmayacak. Topladığın altınla asker tutabilirsin; kaleyi onlar savunsun.	The bears won't stop. You can hire soldiers with your gold; let them defend the keep.
+İlk ikisi benden. Okçu duvarları korur, muhafız da içeri sızanı karşılar.	The first two are on me. The archer guards the walls, the guard meets anyone who slips in.
+Daha fazlası için markete uğra. Ama asıl iş seni bekliyor: ormandaki ayı yuvalarını bul ve soylarını kurut!	Visit the shop for more. But the real job awaits: find the bear dens in the forest and wipe them out!
+Söz dede. Kale askerlere emanet.	I promise, Grandpa. The keep is in the soldiers' hands.
+Ormana giden yol kalenin kuzeyinde. Kapıdan çık, kaleyi dolanıp yeşil oku takip et.	The road to the forest is north of the keep. Go out the gate, circle the keep and follow the green arrow.
+Yapıları Onar	Repair Buildings
+*Büyük	Large
+GRANDFATHER LEGACY	GRANDFATHER LEGACY
+
+// ---- ikinci tarama (Türkçe harfsiz metinler)
+KOMBO!	COMBO!
++%25 hasar.	+25% damage.
++%60 hasar.	+60% damage.
+Uzun Yay	Longbow
+Lanetli Kitap	Cursed Tome
+Mor Grimuar	Violet Grimoire
++%25 hasar, daha fazla can emme.	+25% damage, more life drain.
+Kemik Asa	Bone Staff
++%60 hasar, iri ruhlar, en fazla can emme.	+60% damage, large spirits, maximum life drain.
++%25 hasar, +1 mermi.	+25% damage, +1 bullet.
++%60 hasar, +2 mermi.	+60% damage, +2 bullets.
++%25 hasar, daha sert itme.	+25% damage, stronger knockback.
+Silah	Weapon
+Silah +1	Weapon +1
+Silah +2	Weapon +2
+*Sen yokken	While you were away
+* dalga geldi. Askerler	 waves came. The soldiers
+~^Ev Seviye (\d+) → (\d+)  <size=17>\((.*)\)</size>$	House Level $1 → $2  <size=17>($3)</size>
+*Gereken:	Required:
+*  ·  Seviye	  ·  Level
+Dede, merak etme. Bu eve kimse zarar veremez!	Don't worry, Grandpa. No one can harm this house!
+Ben	Me
+Eldeki Silah	Weapon in Hand
+<color=#ffd25a>E</color>  —  Yerdekini al, markete gir	<color=#ffd25a>E</color>  —  Pick up items, open the shop
+<color=#ffd25a>ESC</color>  —  Duraklat	<color=#ffd25a>ESC</color>  —  Pause
+*  ·  Silah:	  ·  Weapon:
+*<color=#bbbbbb>Can	<color=#bbbbbb>Health
+*   Hasar %	   Damage %
+SON KALE!	LAST STAND!
+// yetenek adları
+LANET	CURSE
+RUH HASADI	SOUL HARVEST
+Kemik Dev	Bone Giant
+Korku	Terror
+Ruh Emme	Soul Drain
+Ceset Patlatma	Corpse Explosion
+KALKAN	SHIELD
+KOMUTAN	COMMANDER
+Kalkan Darbesi	Shield Bash
+Son Kale	Last Stand
+Hamle	Lunge
+Kombo	Combo
+Kanama	Bleed
+AVCI	HUNTER
+Delici Ok	Piercing Arrow
+Patlayan Ok	Exploding Arrow
+Takla	Roll
+Kamuflaj	Camouflage
+BUZ	ICE
+Cehennem	Inferno
+Meteor	Meteor
+Statik	Static
+Sabit El	Steady Hand
+Delici Mermi	Piercing Bullet
+Son Mermi	Final Bullet
+Dinamit	Dynamite
+Yuvarlanma	Dodge Roll
+Kirli Numara	Dirty Trick
+Efsane	Legend
+KASAP	BUTCHER
+Yere Vur	Ground Slam
+Kurt Ruhu	Wolf Spirit
+Yenilenme	Regeneration
+* puan  [K]	 points  [K]
+*  ·  YETENEKLER	  ·  SKILLS
+SIFIRLA	RESET
+KAPAT  [K]	CLOSE  [K]
+* var.	 have.
+*Seviye <color=#ffd25a>	Level <color=#ffd25a>
+*SIFIRLA (	RESET (
+* ALTIN)	 GOLD)
+Pasif	Passive
+Ulti	Ultimate
+Aktif	Active
+*<color=#ff7a6a>Yeterli altının yok!</color>  Gerekli:	<color=#ff7a6a>Not enough gold!</color>  Required:
+*altın, sende	gold, you have
+// market
+Evi Onar	Repair House
+*]  MARKET	]  SHOP
+*KAPAT  [	CLOSE  [
+*COIN:	COINS:
+DOLU	FULL
+Yeterli coin yok.	Not enough coins.
+Tamir edilecek duvar yok.	No walls to repair.
+* duvar tamir edildi.	 walls repaired.
+// dalga / oyun sonu
+*DALGA	WAVE
+*Sonraki dalga (	Next wave (
+Yeniden dene ve kaleyi koru.	Try again and protect the keep.
+Dedeyi korudun, kale ayakta!	You protected Grandpa; the keep still stands!
+*Dalga	Wave
+Zaten var	Already owned
+Malzeme yok	No materials
+// inşa
+SAVUNMA	DEFENSE
+KULELER	TOWERS
+Fener	Lantern
+*<color=#ff8a7a>Ev seviyesi	<color=#ff8a7a>House level
+* gerekli</color>	 required</color>
+* zaten kurulu.	 is already built.
+*Yetersiz malzeme:	Not enough materials:
+* gerekli.	 required.
+Buraya kurulmaz, yer dolu.	Can't build here, the spot is taken.
+*Malzeme bitti:	Out of materials:
+*SICAKLIK	WARMTH
+*[E] topla:	[E] gather:
+// tezgâh
+Var	Owned
+Hasar yok	No damage
+[E] Tezgâh	[E] Workbench
+* can	 health
+*En fazla	You can set at most
+* kapan kurabilirsin.	 traps.
+KAPAN!	TRAP!
+// ev / günlük
+*Evin	House
+*). [J] ile tekrar oku.	). Read it again with [J].
+[J] / ESC kapat	[J] / ESC close
+*<color=#ffd890>Sayfa	<color=#ffd890>Page
+[E] Hasat et	[E] Harvest
+*. kez)	. time)
+YAVRULAR!	CUBS!
+// dünyalar
+Kristal Vadisi	Crystal Valley
+AUUUU!	AWOOOO!
+Kar Kurdu	Snow Wolf
+Alfa	Alpha
+Zor oldu dede ama kale hâlâ ayakta.	It was hard, Grandpa, but the keep still stands.
+KUM MIZRAKLARI!	SAND SPEARS!
+KUM FIRTINASI!	SANDSTORM!
+Kor Ruhu	Ember Spirit
+Semender	Salamander
+* demir	 iron
+*  <size=16>(vahada serinle)</size>	  <size=16>(cool off at an oasis)</size>
+*'nin hazinesi	's treasure
+KUM ZIRHI!	SAND ARMOR!
+ALEV ZIRHI!	FLAME ARMOR!
+// demirci
+KAPAT	CLOSE
+*<color=#ffd890>Elindeki:</color>	<color=#ffd890>Current:</color>
+*  (Seviye	  (Level
+*<color=#ffd890>Sonraki:</color>	<color=#ffd890>Next:</color>
+*Yeni silah:	New weapon:
+// son / ipucu / kar kralı / öğretici
+Evlat... Ormandan gelen bu sessizlik... Yoksa sen?	Kid... this silence from the forest... Could it be you?
+ZAFER!	VICTORY!
+YETENEK PUANI	SKILL POINT
+TARLA	FARM
+KANLI AY	BLOOD MOON
+BUZ ZIRHI!	ICE ARMOR!
+BUZ MIZRAKLARI!	ICE SPEARS!
+DONDURAN NEFES!	FREEZING BREATH!
+KAR FIRTINASI!	BLIZZARD!
+W A S D ile hareket et.	Move with W A S D.
+TAMAM!	DONE!
+
+~^Sen yokken (\d+) dalga geldi\. Askerler (\d+)/(\d+) ayıyı durdurdu ve (\d+) altın topladı, avluda seni bekliyor!$	While you were away, $1 waves came. The soldiers stopped $2/$3 bears and collected $4 gold; it's waiting in the courtyard!
+~^Sen yokken (\d+) dalga geldi\. Askerler (\d+)/(\d+) ayıyı durdurdu\.$	While you were away, $1 waves came. The soldiers stopped $2/$3 bears.
+~^Ev (\d+) hasar aldı, marketten onarabilirsin\.$	The house took $1 damage; you can repair it at the shop.
+*+%50 ev canı	+50% house health
+*+%100 ev canı	+100% house health
++%50 ev canı	+50% house health
++%100 ev canı	+100% house health
+
+// ---- sahne / asset metinleri
+Evlat, sonunda geldin! Bu ev dedemden bana kaldı... ama etrafında ne duvar kaldı ne kale.	You finally came, kid! My grandfather left me this house... but there's no wall or keep left around it.
+Geceleri ayılar ormandan iniyor, eve saldırmaya çalışıyorlar. Al şu silahı, evimizi koru!	At night the bears come down from the forest and try to attack the house. Take this weapon and protect our home!
+Etraftaki ağaçlardan, kayalardan malzeme topla. Evin çevresine çit, duvar, kule kur. Ne kadar sağlam kurarsan o kadar rahat uyuruz.	Gather materials from the trees and rocks around. Build fences, walls and towers around the house. The sturdier you build, the better we sleep.
+Grr... Bu ev artık bizim olacak, ufaklık!	Grr... This house will be ours now, little one!
+Bakalım! Dedemin evine kimse el süremez.	We'll see! Nobody lays a hand on my grandfather's house.
+Sürümüz geliyor. Seni de o ihtiyar dedeni de ezeceğiz!	Our pack is coming. We'll crush you and your old grandfather!
+Evin çevresindeki ağaç, kaya ve çalılardan malzeme topla: yanına git, [E] tuşunu basılı tut.	Gather materials from the trees, rocks and bushes around the house: walk up and hold [E].
+[B] ile inşa menüsünü aç ve evinin etrafına çit, duvar ya da okçu kulesi kur.	Open the build menu with [B] and build fences, walls or archer towers around your house.
+Hazırsın! Ayılar dalga dalga gelecek. Dalgalar arasında malzeme topla ve üssünü büyüt.	You're ready! The bears will come in waves. Gather materials between waves and grow your base.
+Okçu Tut	Hire Archer
+Duvar köşesine yerleşir, menzildeki ayılara ok atar. (en fazla 4)	Takes a wall corner and shoots bears in range. (max 4)
+Muhafız Tut	Hire Guard
+Kale içini korur, yaklaşan ayıya kılıçla saldırır. (en fazla 3)	Guards the keep and attacks approaching bears with a sword. (max 3)
+Ormana hoş geldin! Ayı yuvalarını ara. Kaleye dönmek için güneydeki patikayı kullan.	Welcome to the forest! Look for the bear dens. Take the southern path to return to the keep.
+Kaleye döndün.	You're back at the keep.
+Terk edilmiş köy	Abandoned village
+Yuvanın içi... Her yer buz tutmuş. Soğukta uzun dayanamazsın!	Inside the den... everything is frozen. You won't last long in the cold!
+Kuzey yuvasının içi... Kavurucu bir çöl! Gölgede kalmaya bak.	Inside the north den... a scorching desert! Try to stay in the shade.
+Doğu yuvasının içi... Toprak yanıyor! Lavlara basma.	Inside the east den... the ground is burning! Don't step in the lava.
+Yuvadan çıktın. Batı yuvası hâlâ kalkanla korunuyor.	You left the den. The west den is still shielded.
+Yuvadan çıktın. Kuzey yuvası hâlâ kalkanla korunuyor.	You left the den. The north den is still shielded.
+Yuvadan çıktın. Doğu yuvası hâlâ kalkanla korunuyor.	You left the den. The east den is still shielded.
+Buz Kapısı	Ice Gate
+Kum Kapısı	Sand Gate
+Kervan Yıkıntısı	Caravan Ruins
+Serap Gölü	Mirage Lake
+Kum Gömülü Köy	Sand-Buried Village
+Akrep İni	Scorpion Nest
+Rüzgâr Kulesi	Wind Tower
+Kum Devinin Çukuru	Sand Giant's Pit
+Kül Kapısı	Ash Gate
+Yanık Karakol	Burnt Outpost
+Ateş Kristalleri	Fire Crystals
+Lav Gölü	Lava Lake
+Kömür Ormanı	Charcoal Forest
+Kızıl Göl	Crimson Lake
+Gömülü Tapınak	Buried Temple
+Magma Mağarası	Magma Cave
+Alev Lordunun Kraterı	Flame Lord's Crater
+Kılıç ve kalkan	Sword and shield
+Sol tık: kılıçla savur. Sağ tık basılı: kalkanla korun (hasarın %70'ini engeller ama yavaşlarsın).	Left click: swing your sword. Hold right click: block with your shield (blocks 70% of damage but slows you).
+Buz asası	Ice staff
+Sol tık: buz topu fırlat. Vurduğun düşman bir süre yavaşlar.	Left click: throw an ice orb. Enemies you hit are slowed for a while.
+Sol tık: lanetli ruh gönder. Verdiğin hasarın bir kısmı sana can olarak döner.	Left click: send a cursed spirit. Part of the damage you deal returns to you as health.
+Sol tık: ateş et. 6 mermin var; bitince kendiliğinden ya da [R] ile doldurursun.	Left click: shoot. You have 6 bullets; reload automatically when empty or with [R].
+Çift balta	Twin axes
+Sol tık: baltayla geniş savur. Canın azaldıkça daha sert vurursun.	Left click: wide axe swing. You hit harder as your health drops.
+Yay ve ok	Bow and arrows
+Lanetli kitap	Cursed tome
+Tabanca	Pistol
+Sol tık basılı tut, bırak: ok fırlat. Ne kadar uzun gerersen o kadar uzağa gider.	Hold and release left click: shoot an arrow. The longer you draw, the farther it flies.
+Yay	Bow
+NEKROMANT	NECROMANCER
+BARBAR	BARBARIAN
+~^EV  (\d+) / (\d+)$	HOUSE  $1 / $2
+
+// ---- gün döngüsü / envanter (Stardew güncellemesi)
+*Pzt.	Mon.
+*Sal.	Tue.
+*Çar.	Wed.
+*Per.	Thu.
+*Cum.	Fri.
+*Cmt.	Sat.
+*Paz.	Sun.
+~^Kanlı Ay'a (\d+) gün$	$1 days until the Blood Moon
+Bu gece Kanlı Ay doğacak! Kaleye dön ve hazırlan.	The Blood Moon rises tonight! Return to the keep and prepare.
+Gece yarısı oldu. Saat 02:00'ye kadar uyumazsan yorgunluktan bayılırsın!	It's midnight. If you don't sleep by 2:00 you'll pass out from exhaustion!
+Gözlerin kapanıyor...	Your eyes are closing...
+Bu gece Kanlı Ay doğacak!	The Blood Moon rises tonight!
+~^Yorgunluktan bayıldın\.\.\. Dede seni bulup eve taşıdı\.(.*)$	You passed out from exhaustion... Grandpa found you and carried you home.$1
+*altın)	 gold)
+Günaydın! Dinlenmiş olarak uyandın.	Good morning! You woke up well rested.
+[E] bas: uyu (sabaha geç)	Press [E]: sleep (skip to morning)
+<color=#ffd25a>Uyumak için tekrar [E]</color>	<color=#ffd25a>Press [E] again to sleep</color>
+Kanlı Ay sürerken uyuyamazsın!	You can't sleep during the Blood Moon!
+Ayılar saldırırken uyuyamazsın!	You can't sleep while the bears attack!
+KARAKTER	CHARACTER
+GİYSİ	OUTFIT
+<size=16><color=#d8cfc0>Kürk montu	<size=16><color=#d8cfc0>Drag the fur coat
+buraya sürükle</color></size>	here</color></size>
+[I] kapat   ·   Balta ve kazmayı alttaki slotlara sürükle, seçip elinde tut   ·   Kürkü karakterine sürükle, giy	[I] close   ·   Drag the axe and pickaxe to the bottom slots, select one to hold it   ·   Drag the fur coat onto your character to wear it
+* Kullanmak için alttaki bir slota sürükle.	 Drag it to a bottom slot to use it.
+* Giymek için karakterine sürükle.	 Drag it onto your character to wear it.
+Alttaki slotlara sadece silah ve aletler konur.	Only weapons and tools go in the bottom slots.
+Silahın çantaya girmez; başka bir slota taşıyabilirsin.	Your weapon can't go in the bag; move it to another slot.
+Buraya sadece giysi (kürk mont) takılır.	Only clothing (the fur coat) goes here.
+* giyildi! Soğuğa karşı korur.	 is on! It protects you from the cold.
+Bu slotta silahın var. Aleti boş bir slota bırak.	Your weapon is in this slot. Drop the tool in an empty slot.
+* elinde değil! Çantayı [I] aç, aleti alttaki bir slota sürükle ve o slotu seç.	 isn't in your hand! Open the bag [I], drag the tool to a bottom slot and select it.
+* eline al</color>	 — hold it</color>

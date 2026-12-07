@@ -12,26 +12,75 @@ using UnityEngine.Tilemaps;
 public static class SnowWorldBuilder
 {
     const string CastleScenePath = "Assets/Scenes/SampleScene.unity";
-    const string ScenePath = "Assets/Scenes/SnowWorld.unity";
-    const string FloorTex = "Assets/Sprites/Snow/SnowFloor.png";
-    const string NatureTex = "Assets/Sprites/Snow/SnowNature.png";
-    const string TileDir = "Assets/Map/SnowTiles/";
+    // Tema parametreleri (varsayılan: kar). BiomeWorldBuilder çöl / volkan için bunları değiştirip Build() çağırır.
+    public static string ScenePath = "Assets/Scenes/SnowWorld.unity";
+    public static string FloorTex = "Assets/Sprites/Snow/SnowFloor.png";
+    public static string PaddedTex = "Assets/Sprites/Snow/SnowFloorPadded.png";
+    public static string NatureTex = "Assets/Sprites/Snow/SnowNature.png";
+    public static string TileDir = "Assets/Map/SnowTiles/";
+    public static int Seed = 2077;
+    public static bool SnowTheme = true;    // false: kar atmosferi/iklimi kurulmaz (tema kendi atmosferini ekler)
+    public static string ExitSpawn = "FromDenWest";
+    public static string ExitMessage = "Yuvadan çıktın. Batı yuvası hâlâ kalkanla korunuyor.";
+    public static string[] ZoneNames = { "Buz Kapısı", "Terk Edilmiş Kamp", "Kristal Vadisi", "Ayna Göl", "Kurumuş Orman", "Sessiz Göl", "Donmuş Köy", "Buz Mağarası", "Gözetleme Tepesi", "Kar Kralının Tahtı" };
+
+    // Yerleşim: 0 kar (orijinal), 1 çöl (açık kum düzlükleri, vahalar), 2 volkan (dar kanyonlar, lav gölleri)
+    public static int Layout = 0;
+    public static float ForestDensity = 0.47f;   // büyüdükçe orman/kaya duvarı azalır
+    public static Color DenTint = new Color(0.85f, 0.92f, 1f);
+
+    public static void ApplyLayout(int v)
+    {
+        Layout = v;
+        Entrance = new Vector2Int(0, 10);
+        if (v == 1)
+        {
+            ForestDensity = 0.56f; DenTint = new Color(1f, 0.86f, 0.62f);
+            Camp = new Vector2Int(70, 30); CrystalValley = new Vector2Int(-72, 44); WestLake = new Vector2Int(30, 78);
+            DeadWood = new Vector2Int(-40, 92); EastLake = new Vector2Int(-82, 128); FrozenVillage = new Vector2Int(62, 122);
+            IceCave = new Vector2Int(92, 156); Lookout = new Vector2Int(-58, 156); BossArena = new Vector2Int(10, 152);
+        }
+        else if (v == 2)
+        {
+            ForestDensity = 0.43f; DenTint = new Color(0.62f, 0.46f, 0.42f);
+            Camp = new Vector2Int(-40, 28); CrystalValley = new Vector2Int(50, 22); WestLake = new Vector2Int(-70, 76);
+            DeadWood = new Vector2Int(70, 70); EastLake = new Vector2Int(20, 104); FrozenVillage = new Vector2Int(-30, 130);
+            IceCave = new Vector2Int(-88, 150); Lookout = new Vector2Int(80, 150); BossArena = new Vector2Int(30, 153);
+        }
+        else
+        {
+            ForestDensity = 0.47f; DenTint = new Color(0.85f, 0.92f, 1f);
+            Camp = new Vector2Int(-68, 24); CrystalValley = new Vector2Int(68, 38); WestLake = new Vector2Int(-55, 64);
+            DeadWood = new Vector2Int(40, 64); EastLake = new Vector2Int(60, 96); FrozenVillage = new Vector2Int(-52, 118);
+            IceCave = new Vector2Int(-84, 148); Lookout = new Vector2Int(86, 142); BossArena = new Vector2Int(0, 154);
+        }
+    }
+
+    public static void ResetTheme()
+    {
+        ApplyLayout(0);
+        ScenePath = "Assets/Scenes/SnowWorld.unity"; FloorTex = "Assets/Sprites/Snow/SnowFloor.png"; PaddedTex = "Assets/Sprites/Snow/SnowFloorPadded.png";
+        NatureTex = "Assets/Sprites/Snow/SnowNature.png"; TileDir = "Assets/Map/SnowTiles/"; Seed = 2077; SnowTheme = true;
+        ExitSpawn = "FromDenWest"; ExitMessage = "Yuvadan çıktın. Batı yuvası hâlâ kalkanla korunuyor.";
+        ZoneNames = new[] { "Buz Kapısı", "Terk Edilmiş Kamp", "Kristal Vadisi", "Ayna Göl", "Kurumuş Orman", "Sessiz Göl", "Donmuş Köy", "Buz Mağarası", "Gözetleme Tepesi", "Kar Kralının Tahtı" };
+        cache.Clear();
+    }
 
     public const int MinX = -110, MaxX = 109, MinY = 0, MaxY = 169;
     const int W = MaxX - MinX + 1, H = MaxY - MinY + 1;
     const int Border = 6;
 
     // Bölgeler (hücre)
-    public static readonly Vector2Int Entrance = new Vector2Int(0, 10);
-    public static readonly Vector2Int BossArena = new Vector2Int(0, 154);
-    public static readonly Vector2Int Camp = new Vector2Int(-68, 24);          // terk edilmiş kamp
-    public static readonly Vector2Int CrystalValley = new Vector2Int(68, 38);  // kristal vadisi
-    public static readonly Vector2Int WestLake = new Vector2Int(-55, 64);      // büyük donmuş göl
-    public static readonly Vector2Int EastLake = new Vector2Int(60, 96);
-    public static readonly Vector2Int FrozenVillage = new Vector2Int(-52, 118);// donmuş köy
-    public static readonly Vector2Int IceCave = new Vector2Int(-84, 148);      // buz mağarası
-    public static readonly Vector2Int Lookout = new Vector2Int(86, 142);       // gözetleme tepesi
-    public static readonly Vector2Int DeadWood = new Vector2Int(40, 64);       // kurumuş orman
+    public static Vector2Int Entrance = new Vector2Int(0, 10);
+    public static Vector2Int BossArena = new Vector2Int(0, 154);
+    public static Vector2Int Camp = new Vector2Int(-68, 24);          // terk edilmiş kamp
+    public static Vector2Int CrystalValley = new Vector2Int(68, 38);  // kristal vadisi
+    public static Vector2Int WestLake = new Vector2Int(-55, 64);      // büyük donmuş göl
+    public static Vector2Int EastLake = new Vector2Int(60, 96);
+    public static Vector2Int FrozenVillage = new Vector2Int(-52, 118);// donmuş köy
+    public static Vector2Int IceCave = new Vector2Int(-84, 148);      // buz mağarası
+    public static Vector2Int Lookout = new Vector2Int(86, 142);       // gözetleme tepesi
+    public static Vector2Int DeadWood = new Vector2Int(40, 64);       // kurumuş orman
 
     static System.Random rng;
     static bool[,] clear, ice, forest, taken, path;
@@ -41,8 +90,9 @@ public static class SnowWorldBuilder
     [MenuItem("Tools/Grandfather/Karlı Dünyayı Oluştur")]
     public static void Build()
     {
+        cache.Clear();
         PrepareSprites();
-        rng = new System.Random(2077);
+        rng = new System.Random(Seed);
         nox = (float)rng.NextDouble() * 1000f; noy = (float)rng.NextDouble() * 1000f;
 
         var castle = EditorSceneManager.OpenScene(CastleScenePath, OpenSceneMode.Single);
@@ -54,7 +104,7 @@ public static class SnowWorldBuilder
 
         SceneManager.SetActiveScene(world);
         AtmosphereSetup.SetupWorld(world);
-        SnowAtmosphere(world);
+        if (SnowTheme) SnowAtmosphere(world);
         EditorSceneManager.SaveScene(world, ScenePath);
         EditorSceneManager.CloseScene(world, true);
         OpenWorldBuilder.AddToBuildSettings(ScenePath);
@@ -111,7 +161,8 @@ public static class SnowWorldBuilder
             metas.Add(new SpriteMetaData { name = kv.Key, rect = new Rect(rc.x, rc.y, rc.width, rc.height), alignment = (int)SpriteAlignment.Custom, pivot = pivot });
         }
         Configure(ni, metas);
-        if (!AssetDatabase.IsValidFolder("Assets/Map/SnowTiles")) AssetDatabase.CreateFolder("Assets/Map", "SnowTiles");
+        string dir = TileDir.TrimEnd('/');
+        if (!AssetDatabase.IsValidFolder(dir)) AssetDatabase.CreateFolder("Assets/Map", System.IO.Path.GetFileName(dir));
     }
 
     static void Configure(TextureImporter imp, List<SpriteMetaData> metas)
@@ -146,7 +197,7 @@ public static class SnowWorldBuilder
         if (t == null)
         {
             var tile = ScriptableObject.CreateInstance<Tile>();
-            tile.sprite = FindSprite(key.StartsWith("F_") ? "Assets/Sprites/Snow/SnowFloorPadded.png" : NatureTex, key);
+            tile.sprite = FindSprite(key.StartsWith("F_") ? PaddedTex : NatureTex, key);
             tile.colliderType = solid ? Tile.ColliderType.Grid : Tile.ColliderType.None;
             AssetDatabase.CreateAsset(tile, TileDir + name + ".asset");
             t = tile;
@@ -216,6 +267,10 @@ public static class SnowWorldBuilder
         decor.GetComponent<TilemapRenderer>().mode = TilemapRenderer.Mode.Individual;
 
         // 1) Ana patika: yuvadan boss arenasına kıvrılarak çıkar
+        if (Layout == 1) DesertRoads();
+        else if (Layout == 2) VolcanoRoads();
+        else
+        {
         Vector2[] trail = { V(Entrance), new Vector2(6, 22), new Vector2(-8, 42), new Vector2(4, 62), new Vector2(-12, 84),
                             new Vector2(6, 104), new Vector2(-6, 124), new Vector2(2, 140), V(BossArena) };
         for (int i = 0; i < trail.Length - 1; i++) Road(trail[i], trail[i + 1], 2.6f, 10 + i);
@@ -231,6 +286,7 @@ public static class SnowWorldBuilder
         Road(new Vector2(2, 140), V(Lookout), 1.8f, 37);
         Road(V(CrystalValley), V(EastLake) + new Vector2(4, -12), 1.8f, 38);
         Road(V(Camp), V(WestLake) + new Vector2(-4, -14), 1.8f, 39);
+        }
 
         // 3) Açıklıklar
         Blob(V(Entrance) + new Vector2(0, 3), 6f, 0.2f, 1, clear);
@@ -252,6 +308,29 @@ public static class SnowWorldBuilder
         }
 
         // 4) Donmuş göller (buz da yürünebilir zemin)
+        if (Layout == 1)
+        {
+            // vahalar: az ve küçük, büyük vaha ortada
+            Blob(V(WestLake), 13f, 0.3f, 60, ice);
+            Blob(V(EastLake), 9f, 0.35f, 61, ice);
+            Blob(new Vector2(70, 60), 5f, 0.3f, 62, ice);
+            Blob(new Vector2(-30, 122), 5f, 0.3f, 63, ice);
+            Blob(new Vector2(92, 100), 4f, 0.3f, 64, ice);
+        }
+        else if (Layout == 2)
+        {
+            // lav gölleri: çok ve dağınık
+            Blob(V(WestLake), 15f, 0.35f, 60, ice);
+            Blob(V(EastLake), 10f, 0.35f, 61, ice);
+            Blob(new Vector2(62, 110), 6f, 0.35f, 62, ice);
+            Blob(new Vector2(-62, 40), 5f, 0.35f, 63, ice);
+            Blob(new Vector2(-52, 104), 6f, 0.35f, 64, ice);
+            Blob(new Vector2(92, 40), 5f, 0.35f, 65, ice);
+            Blob(new Vector2(50, 132), 5f, 0.35f, 66, ice);
+            Blob(new Vector2(-8, 66), 4f, 0.35f, 67, ice);
+        }
+        else
+        {
         Blob(V(WestLake), 16f, 0.25f, 60, ice);
         Blob(V(EastLake), 13f, 0.25f, 61, ice);
         Blob(new Vector2(28, 128), 7f, 0.3f, 62, ice);
@@ -259,6 +338,7 @@ public static class SnowWorldBuilder
         Blob(new Vector2(80, 12), 6f, 0.3f, 64, ice);
         Blob(new Vector2(-88, 100), 8f, 0.3f, 65, ice);
         Blob(new Vector2(-30, 150), 6f, 0.3f, 66, ice);
+        }
         for (int k = 0; k < 4; k++) CleanIce();
 
         // 5) Orman: gürültüye göre sık ve seyrek bölgeler + kalın sınır
@@ -272,7 +352,7 @@ public static class SnowWorldBuilder
                 if (Get(clear, x, y) || Get(ice, x, y)) continue;
                 float n = Mathf.PerlinNoise(x * 0.045f + nox, y * 0.045f + noy) * 0.75f
                         + Mathf.PerlinNoise(x * 0.13f + noy, y * 0.13f + nox) * 0.25f;
-                if (n > 0.47f) Set(forest, x, y, true);
+                if (n > ForestDensity) Set(forest, x, y, true);
             }
         // Göl kıyıları ve patikalar açık kalsın
         for (int x = MinX; x <= MaxX; x++)
@@ -313,6 +393,41 @@ public static class SnowWorldBuilder
     }
 
     static Vector2 V(Vector2Int c) { return new Vector2(c.x, c.y); }
+
+    // Çöl: geniş kıvrımlı ana yol, bölgeler arası uzun kervan yolları
+    static void DesertRoads()
+    {
+        Vector2[] trail = { V(Entrance), new Vector2(-14, 26), new Vector2(-24, 50), new Vector2(-6, 70), new Vector2(12, 96),
+                            new Vector2(26, 118), new Vector2(14, 138), V(BossArena) };
+        for (int i = 0; i < trail.Length - 1; i++) Road(trail[i], trail[i + 1], 3.2f, 110 + i);
+        Road(new Vector2(-14, 26), V(CrystalValley), 2.2f, 130);
+        Road(new Vector2(0, 16), V(Camp), 2.2f, 131);
+        Road(new Vector2(-6, 70), V(WestLake) + new Vector2(-14, 0), 2.2f, 132);
+        Road(new Vector2(-24, 50), V(DeadWood), 2.2f, 133);
+        Road(V(DeadWood), V(EastLake) + new Vector2(10, -8), 2f, 134);
+        Road(new Vector2(26, 118), V(FrozenVillage), 2.2f, 135);
+        Road(V(FrozenVillage), V(IceCave), 2f, 136);
+        Road(new Vector2(14, 138), V(Lookout), 2f, 137);
+        Road(V(Camp), V(WestLake) + new Vector2(8, -12), 2f, 138);
+        Road(V(CrystalValley), V(DeadWood), 2f, 139);
+    }
+
+    // Volkan: dar, zikzak kanyon yolu; yan yollar da dar
+    static void VolcanoRoads()
+    {
+        Vector2[] trail = { V(Entrance), new Vector2(20, 24), new Vector2(-14, 44), new Vector2(24, 60), new Vector2(-18, 80),
+                            new Vector2(-2, 98), new Vector2(-6, 116), new Vector2(14, 134), V(BossArena) };
+        for (int i = 0; i < trail.Length - 1; i++) Road(trail[i], trail[i + 1], 2.1f, 210 + i);
+        Road(new Vector2(20, 24), V(CrystalValley), 1.7f, 230);
+        Road(new Vector2(-14, 44), V(Camp), 1.7f, 231);
+        Road(new Vector2(-18, 80), V(WestLake) + new Vector2(17, 0), 1.7f, 232);
+        Road(new Vector2(24, 60), V(DeadWood), 1.7f, 233);
+        Road(new Vector2(-6, 116), V(FrozenVillage), 1.7f, 234);
+        Road(V(FrozenVillage), V(IceCave), 1.6f, 235);
+        Road(new Vector2(14, 134), V(Lookout), 1.6f, 236);
+        Road(V(Camp), V(WestLake) + new Vector2(0, -17), 1.6f, 237);
+        Road(V(DeadWood), V(EastLake) + new Vector2(13, -6), 1.6f, 238);
+    }
 
     static void Road(Vector2 a, Vector2 b, float radius, int seed)
     {
@@ -620,7 +735,7 @@ public static class SnowWorldBuilder
         var sr = cave.AddComponent<SpriteRenderer>();
         sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Generated/BearDen.png");
         sr.sortingOrder = 4;
-        sr.color = new Color(0.85f, 0.92f, 1f);
+        sr.color = DenTint;
         var col = cave.AddComponent<BoxCollider2D>();
         col.size = new Vector2(3.2f, 1.5f); col.offset = new Vector2(0f, 0.65f);
         cave.layer = LayerMask.NameToLayer("Trees");
@@ -632,9 +747,9 @@ public static class SnowWorldBuilder
         box.isTrigger = true; box.size = new Vector2(1.4f, 0.6f);
         var se = exit.AddComponent<SceneExit>();
         se.targetScene = "OpenWorld";
-        se.targetSpawn = "FromDenWest";
+        se.targetSpawn = ExitSpawn;
         se.requiresBoss = false;
-        se.arriveMessage = "Yuvadan çıktın. Batı yuvası hâlâ kalkanla korunuyor.";
+        se.arriveMessage = ExitMessage;
 
         var spawn = new GameObject("Spawn_FromForest");
         SceneManager.MoveGameObjectToScene(spawn, world);
@@ -668,16 +783,16 @@ public static class SnowWorldBuilder
         // Bölge isimleri: oyuncu yaklaşınca ekranda yazar
         var zones = new GameObject("Zones");
         SceneManager.MoveGameObjectToScene(zones, world);
-        Zone(zones, "Buz Kapısı", Entrance + new Vector2Int(0, 6), 8f);
-        Zone(zones, "Terk Edilmiş Kamp", Camp, 11f);
-        Zone(zones, "Kristal Vadisi", CrystalValley, 12f);
-        Zone(zones, "Ayna Göl", WestLake, 18f);
-        Zone(zones, "Kurumuş Orman", DeadWood, 12f);
-        Zone(zones, "Sessiz Göl", EastLake, 15f);
-        Zone(zones, "Donmuş Köy", FrozenVillage, 12f);
-        Zone(zones, "Buz Mağarası", IceCave, 9f);
-        Zone(zones, "Gözetleme Tepesi", Lookout, 9f);
-        Zone(zones, "Kar Kralının Tahtı", BossArena, 15f);
+        Zone(zones, ZoneNames[0], Entrance + new Vector2Int(0, 6), 8f);
+        Zone(zones, ZoneNames[1], Camp, 11f);
+        Zone(zones, ZoneNames[2], CrystalValley, 12f);
+        Zone(zones, ZoneNames[3], WestLake, 18f);
+        Zone(zones, ZoneNames[4], DeadWood, 12f);
+        Zone(zones, ZoneNames[5], EastLake, 15f);
+        Zone(zones, ZoneNames[6], FrozenVillage, 12f);
+        Zone(zones, ZoneNames[7], IceCave, 9f);
+        Zone(zones, ZoneNames[8], Lookout, 9f);
+        Zone(zones, ZoneNames[9], BossArena, 15f);
     }
 
     static DeerHerds.Herd Herd(Vector2Int c, float r, int size)

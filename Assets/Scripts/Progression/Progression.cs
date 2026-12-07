@@ -79,6 +79,22 @@ public static class Progression
         Changed?.Invoke();
     }
 
+    // ---------- Kayıt ----------
+    public static void Export(List<string> ids, List<int> rk, List<string> bosses)
+    {
+        foreach (var kv in ranks) { ids.Add(kv.Key); rk.Add(kv.Value); }
+        bosses.AddRange(bossesCounted);
+    }
+
+    public static void Import(int level, int xp, int points, List<string> ids, List<int> rk, List<string> bosses)
+    {
+        ranks.Clear(); bossesCounted.Clear();
+        Level = Mathf.Clamp(level, 1, MaxLevel); Xp = Mathf.Max(0, xp); SkillPoints = Mathf.Max(0, points); God = false;
+        for (int i = 0; i < ids.Count && i < rk.Count; i++) if (rk[i] > 0) ranks[ids[i]] = rk[i];
+        foreach (var b in bosses) bossesCounted.Add(b);
+        Changed?.Invoke();
+    }
+
     public static void AddPoints(int n) { SkillPoints = Mathf.Max(0, SkillPoints + n); Changed?.Invoke(); }
 
     // ---------- Yetenekler ----------

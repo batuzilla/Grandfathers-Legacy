@@ -56,12 +56,13 @@ public class CastleExtras : MonoBehaviour
     readonly List<GameObject> pageObjs = new List<GameObject>();
     readonly List<FarmPlot> plots = new List<FarmPlot>();
     float houseHold;
+    float interactDownAt = -10f, sleepConfirmUntil;
     float baseHouseMax = -1f;
     Health houseHealth;
     readonly List<GameObject> houseDeco = new List<GameObject>();
 
     Vector2 Cell(Vector2Int c) { return grid != null ? (Vector2)grid.GetCellCenterWorld(new Vector3Int(c.x, c.y, 0)) : (Vector2)c; }
-    Vector2 Door => house != null ? (Vector2)house.position + new Vector2(-0.9f, -1.3f) : Vector2.zero;
+    public Vector2 Door => house != null ? (Vector2)house.position + new Vector2(-0.9f, -1.3f) : Vector2.zero;
 
     void Start()
     {
@@ -84,6 +85,7 @@ public class CastleExtras : MonoBehaviour
 
         tracker = UIBuild.BodyText("QuestTracker", canvas.transform, 19, new Color(1f, 0.95f, 0.85f), TextAnchor.UpperRight);
         tracker.supportRichText = true;
+        tracker.horizontalOverflow = HorizontalWrapMode.Overflow;
         tracker.gameObject.AddComponent<Outline>().effectColor = Color.black;
         var trt = tracker.rectTransform;
         trt.anchorMin = trt.anchorMax = trt.pivot = new Vector2(1f, 1f);
@@ -143,15 +145,20 @@ public class CastleExtras : MonoBehaviour
 
     bool HousePrompt()
     {
-        if (house == null || GameState.HouseLevel >= 3) return false;
+        if (house == null) return false;
         if (Vector2.Distance(player.position, Door) > 1.8f) return false;
+        // Kısa bas: uyu (Stardew gibi yeni güne geç). Basılı tut: evi geliştir.
+        string sleepLine = sleepConfirmUntil > Time.time ? "<color=#ffd25a>Uyumak için tekrar [E]</color>" : "[E] bas: uyu (sabaha geç)";
+        if (Input.GetKeyDown(Keybinds.Interact)) interactDownAt = Time.time;
+        if (Input.GetKeyUp(Keybinds.Interact) && Time.time - interactDownAt < 0.3f) TrySleep();
+        if (GameState.HouseLevel >= 3) { ShowPrompt(Door + Vector2.up * 1.4f, sleepLine); return true; }
         int next = GameState.HouseLevel + 1;
         var cost = HouseCost(next);
         bool has = Bag.Has(cost);
         string unlock = next == 2 ? "Taş Kule, Ateş Kulesi, Asker Çadırı, +%50 ev canı" : "Kristal Kule, Mancınık, +%100 ev canı";
         ShowPrompt(Door + Vector2.up * 1.4f, "Ev Seviye " + GameState.HouseLevel + " → " + next + "  <size=17>(" + unlock + ")</size>\n" +
-            (has ? "[E] basılı tut: geliştir   " : "Gereken: ") + ItemDB.CostText(cost, true));
-        if (has && Input.GetKey(KeyCode.E))
+            (has ? "[E] basılı tut: geliştir   " : "Gereken: ") + ItemDB.CostText(cost, true) + "\n" + sleepLine);
+        if (has && Input.GetKey(Keybinds.Interact))
         {
             houseHold += Time.deltaTime;
             if (houseHold >= 1.2f && Bag.Spend(cost))
@@ -162,11 +169,22 @@ public class CastleExtras : MonoBehaviour
                 if (houseHealth != null) houseHealth.Heal(houseHealth.maxHealth);
                 GameFx.Smoke(house.position, 2.2f);
                 GameFx.Shake(0.12f);
+                Sfx.Play("upgrade");
                 Notice.Show("Evin " + next + ". seviyeye çıktı! Yeni yapılar açıldı: " + unlock, 4f);
             }
         }
         else houseHold = 0f;
         return true;
+    }
+
+    void TrySleep()
+    {
+        if (GameClock.Sleeping) return;
+        if (DayNight.BloodMoonActive) { Notice.Show("Kanlı Ay sürerken uyuyamazsın!"); return; }
+        var sp = FindFirstObjectByType<WaveSpawner>();
+        if (sp != null && sp.WaveActive) { Notice.Show("Ayılar saldırırken uyuyamazsın!"); return; }
+        if (sleepConfirmUntil > Time.time) { sleepConfirmUntil = 0f; GameClock.Sleep(); }
+        else sleepConfirmUntil = Time.time + 3f;
     }
 
     // ================= Günlük =================
@@ -193,7 +211,7 @@ public class CastleExtras : MonoBehaviour
             if (go == null) continue;
             if (Vector2.Distance(player.position, go.transform.position) > 1.3f) continue;
             ShowPrompt((Vector2)go.transform.position + Vector2.up * 0.8f, "[E] Dedenin günlük sayfası");
-            if (Input.GetKeyDown(KeyCode.E)) StartCoroutine(ReadPage(i));
+            if (Input.GetKeyDown(Keybinds.Interact)) StartCoroutine(ReadPage(i));
             return true;
         }
         return false;
@@ -254,6 +272,7 @@ public class CastleExtras : MonoBehaviour
         quests.Add(new Quest { id = "weapon", text = "Demirci Usta'da silahını geliştir", done = () => GameState.WeaponTier >= 1, gold = 80 });
         quests.Add(new Quest { id = "house2", text = "Evini 2. seviyeye çıkar (kapıda [E])", done = () => GameState.HouseLevel >= 2, gold = 100 });
         quests.Add(new Quest { id = "farm", text = "Güneydoğudaki tarlada ekin ek ve hasat et", done = () => GameState.Harvests >= 1, gold = 60 });
+        quests.Add(new Quest { id = "elder", text = "Güneybatı ormanındaki Yaşlı Boz'u yen", done = () => GameState.QuestsDone.Contains("elder_bear_dead"), gold = 80 });
         quests.Add(new Quest { id = "pages3", text = "Dedenin günlüğünden 3 sayfa bul", done = () => GameState.JournalPages.Count >= 3, points = 1 });
         quests.Add(new Quest { id = "blood1", text = "İlk Kanlı Ay'ı atlat", done = () => GameState.BloodMoons >= 1, gold = 150 });
         quests.Add(new Quest { id = "bridge", text = "Kuzeydeki yıkık köprüyü onar", done = () => GameState.BridgeRepaired, gold = 100 });
@@ -317,7 +336,7 @@ public class CastleExtras : MonoBehaviour
         if (best == null) return false;
         string txt = best.Empty ? "[E] Patates ek" : best.Ripe ? "[E] Hasat et" : "Büyüyor... %" + Mathf.RoundToInt(best.Progress * 100f);
         ShowPrompt((Vector2)best.transform.position + Vector2.up * 0.9f, txt);
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(Keybinds.Interact))
         {
             if (best.Empty) best.Plant();
             else if (best.Ripe) best.Harvest();
@@ -342,14 +361,14 @@ public class CastleExtras : MonoBehaviour
 
         if (journalWindow.activeSelf)
         {
-            if (Input.GetKeyDown(KeyCode.J)) ToggleJournal(false);
+            if (Input.GetKeyDown(Keybinds.Journal)) ToggleJournal(false);
             else if (Input.GetKeyDown(KeyCode.Escape)) { UIBlock.EscFrame = Time.frameCount; ToggleJournal(false); }
             return;
         }
 
         prompt.enabled = false;
         if (Time.timeScale == 0f || UIBlock.Active || DialogueUI.Showing) return;
-        if (Input.GetKeyDown(KeyCode.J)) { ToggleJournal(true); return; }
+        if (Input.GetKeyDown(Keybinds.Journal)) { ToggleJournal(true); return; }
 
         if (HousePrompt()) return;
         if (PagePrompt()) return;
@@ -391,14 +410,17 @@ public class FarmPlot : MonoBehaviour
     {
         GameState.FarmPlantedAt[index] = Time.time;
         GameFx.Smoke(transform.position, 0.4f);
+        Sfx.Play("plant", 0.8f);
     }
 
     public void Harvest()
     {
         GameState.FarmPlantedAt.Remove(index);
         GameState.Harvests++;
-        Bag.Add("potato", 2);
-        FloatingText.Spawn((Vector2)transform.position + Vector2.up * 0.6f, "+2 " + ItemDB.Name("potato"), new Color(1f, 0.9f, 0.6f), 60);
+        int crop = 2 + (GameState.Villagers.Contains("farmer") ? 1 : 0);   // Çiftçi Nermin: bereket
+        Sfx.Play("harvest", 0.8f);
+        Bag.Add("potato", crop);
+        FloatingText.Spawn((Vector2)transform.position + Vector2.up * 0.6f, "+" + crop + " " + ItemDB.Name("potato"), new Color(1f, 0.9f, 0.6f), 60);
         GameFx.Smoke(transform.position, 0.4f);
     }
 
@@ -461,27 +483,3 @@ public class EnemyVariant : MonoBehaviour
     }
 }
 
-// [H]: patates ye (can doldurur). Her sahnede çalışır.
-public class FoodEater : MonoBehaviour
-{
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    static void Boot()
-    {
-        var go = new GameObject("FoodEater");
-        DontDestroyOnLoad(go);
-        go.AddComponent<FoodEater>();
-    }
-
-    void Update()
-    {
-        if (!Input.GetKeyDown(KeyCode.H) || Time.timeScale == 0f || UIBlock.Active) return;
-        var p = GameObject.FindGameObjectWithTag("Player");
-        var h = p != null ? p.GetComponent<Health>() : null;
-        if (h == null || h.IsDead) return;
-        if (Bag.Count("potato") <= 0) { Notice.Show("Yiyecek yok. Tarlada patates yetiştir.", 2f); return; }
-        if (h.Current >= h.maxHealth) { Notice.Show("Karnın tok, canın dolu.", 1.5f); return; }
-        Bag.Spend(new[] { new Cost("potato", 1) });
-        h.Heal(30f);
-        FloatingText.Spawn((Vector2)p.transform.position + Vector2.up, "+30 can", new Color(0.6f, 1f, 0.6f), 50);
-    }
-}

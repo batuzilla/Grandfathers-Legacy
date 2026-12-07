@@ -50,7 +50,8 @@ public class SkillHud : MonoBehaviour
         lrt.sizeDelta = new Vector2(140f, 30f);
         lrt.anchoredPosition = new Vector2(-196f, 104f);
 
-        pointsHint = UIBuild.BodyText("PointsHint", canvasGo.transform, 22, new Color(0.5f, 1f, 0.5f), TextAnchor.MiddleLeft);
+        pointsHint = UIBuild.BodyText("PointsHint", canvasGo.transform, 22, new Color(0.6f, 1f, 0.55f), TextAnchor.MiddleLeft);
+        pointsHint.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.95f);
         pointsHint.gameObject.AddComponent<Outline>().effectColor = Color.black;
         var prt = pointsHint.rectTransform;
         prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 0f);
@@ -60,9 +61,9 @@ public class SkillHud : MonoBehaviour
 
         // Yetenek çubuğu (sağ alt)
         bar = UIBuild.Rect("SkillBar", canvasGo.transform);
-        bar.anchorMin = bar.anchorMax = new Vector2(1f, 0f);
+        bar.anchorMin = bar.anchorMax = new Vector2(0.5f, 0f);   // hızlı slotların solunda (minimap'in altına girmesin)
         bar.pivot = new Vector2(1f, 0f);
-        bar.anchoredPosition = new Vector2(-24f, 20f);
+        bar.anchoredPosition = new Vector2(-272f, 18f);
         bar.sizeDelta = new Vector2(600f, 80f);
 
         Progression.Changed += MarkDirty;

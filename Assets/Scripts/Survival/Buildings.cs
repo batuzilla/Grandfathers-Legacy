@@ -66,30 +66,6 @@ public class Campfire : MonoBehaviour
     }
 }
 
-// Çalışma tezgâhı: yakınında [E] ile craft (sonraki adımda tarifler eklenecek).
-public class Workbench : MonoBehaviour
-{
-    Transform player;
-    float nextNotice;
-
-    void Start()
-    {
-        var p = GameObject.FindGameObjectWithTag("Player");
-        if (p != null) player = p.transform;
-    }
-
-    void Update()
-    {
-        if (player == null || UIBlock.Active) return;
-        if (Vector2.Distance(player.position, transform.position) > 1.6f) return;
-        if (Input.GetKeyDown(KeyCode.E) && Time.time > nextNotice)
-        {
-            nextNotice = Time.time + 2f;
-            Notice.Show("Çalışma tezgâhı hazır. Tarifler bir sonraki güncellemede geliyor!", 3f);
-        }
-    }
-}
-
 // İnşa edilebilen yapıların listesi ve sahneye yerleştirilmesi
 public static class Buildables
 {
@@ -132,7 +108,7 @@ public static class Buildables
         new Def { id = "tent",      category = "YAŞAM", name = "Asker Çadırı",    houseLevel = 2, sprite = "Tent",      desc = "Bir muhafız çadırın çevresini korur. Ölürse 40 sn sonra yenisi gelir.", cost = C("wood", 12, "gold", 40), footprint = new Vector2(2.2f, 1.6f), hp = 250f },
         new Def { id = "campfire",  category = "YAŞAM", name = "Kamp Ateşi",      sprite = "Campfire",  desc = "Isıtır, can doldurur, kayıt noktası olur.", cost = C("wood", 4, "stone", 2), footprint = new Vector2(1.4f, 0.9f) },
         new Def { id = "lantern",   category = "YAŞAM", name = "Fener",           sprite = "Lantern",   desc = "Etrafını aydınlatır, biraz ısıtır.", cost = C("wood", 2, "stone", 1), footprint = new Vector2(0.6f, 0.6f) },
-        new Def { id = "workbench", category = "YAŞAM", name = "Çalışma Tezgâhı", sprite = "Workbench", desc = "Alet ve silah üretimi (yakında).", cost = C("wood", 8, "stone", 4), footprint = new Vector2(0.9f, 0.8f) },
+        new Def { id = "workbench", category = "YAŞAM", name = "Çalışma Tezgâhı", sprite = "Workbench", desc = "[E] ile aç: demir aletler, iksir, bomba, kapan, ekipman ve onarım.", cost = C("wood", 8, "stone", 4), footprint = new Vector2(0.9f, 0.8f) },
     };
 
     public static Def Get(string id)

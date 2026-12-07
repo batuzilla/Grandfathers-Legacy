@@ -1,0 +1,737 @@
+fileFormatVersion: 2
+guid: 07f5fe0447a9af54c9b7ae7625b952b3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4484041996564446729
+    second: SnowNature_0
+  - first:
+      213: -7744605304104740043
+    second: SnowNature_1
+  - first:
+      213: -2634071866463393226
+    second: SnowNature_2
+  - first:
+      213: 5682796232382580614
+    second: SnowNature_3
+  - first:
+      213: 2587640403592101946
+    second: SnowNature_4
+  - first:
+      213: 1702024081179947610
+    second: SnowNature_5
+  - first:
+      213: -5708328820873816420
+    second: SnowNature_6
+  - first:
+      213: -451077968799543818
+    second: SnowNature_7
+  - first:
+      213: -8224947349070313119
+    second: SnowNature_8
+  - first:
+      213: 5027245724005716876
+    second: SnowNature_9
+  - first:
+      213: 4204203435468195093
+    second: SnowNature_10
+  - first:
+      213: 7411487512375992415
+    second: SnowNature_11
+  - first:
+      213: -9126279195955823602
+    second: SnowNature_12
+  - first:
+      213: -9049193282354721626
+    second: SnowNature_13
+  - first:
+      213: -2157152468604975002
+    second: SnowNature_14
+  - first:
+      213: 4535092686212373517
+    second: SnowNature_15
+  - first:
+      213: 5570187262461190317
+    second: SnowNature_16
+  - first:
+      213: 6246661225824335419
+    second: SnowNature_17
+  - first:
+      213: -5647803194674714146
+    second: SnowNature_18
+  - first:
+      213: -4621451238840144310
+    second: SnowNature_19
+  - first:
+      213: 6577942086327187149
+    second: SnowNature_20
+  - first:
+      213: 1975240512153814132
+    second: SnowNature_21
+  - first:
+      213: 6327889080277698977
+    second: SnowNature_22
+  - first:
+      213: -4893009252611871477
+    second: SnowNature_23
+  - first:
+      213: -564800573594238298
+    second: SnowNature_24
+  - first:
+      213: 5883931531645551483
+    second: SnowNature_25
+  - first:
+      213: -1160558901829324713
+    second: SnowNature_26
+  - first:
+      213: -400706651715311578
+    second: SnowNature_27
+  - first:
+      213: -5552873453155863096
+    second: SnowNature_28
+  - first:
+      213: -7210626199836699374
+    second: SnowNature_29
+  - first:
+      213: -1888155068188973999
+    second: SnowNature_30
+  - first:
+      213: -7501151305617467790
+    second: SnowNature_31
+  - first:
+      213: -4082798986754813165
+    second: SnowNature_32
+  - first:
+      213: -2771764085171795241
+    second: SnowNature_33
+  - first:
+      213: -8310974520672032540
+    second: SnowNature_34
+  - first:
+      213: -3923358039855030045
+    second: SnowNature_35
+  - first:
+      213: -1436462335800845565
+    second: SnowNature_36
+  - first:
+      213: 6940199885324344688
+    second: SnowNature_37
+  - first:
+      213: -6338037694949168150
+    second: PineGreenSnow
+  - first:
+      213: 7814645965795798571
+    second: PineSnow
+  - first:
+      213: 8472194490196025523
+    second: SnowBush
+  - first:
+      213: -4522846436543179806
+    second: DeadTree
+  - first:
+      213: -594101562755456619
+    second: PineGroupSnow
+  - first:
+      213: -4527905434142938633
+    second: PineGroupGreen
+  - first:
+      213: 162401624921184484
+    second: WhiteTree
+  - first:
+      213: -4424063551314094432
+    second: SnowBushCluster
+  - first:
+      213: -5161291313641912433
+    second: SnowRock
+  - first:
+      213: -6512412460714604282
+    second: TealRock
+  - first:
+      213: -9106714394499233814
+    second: SmallSnowRock
+  - first:
+      213: 427774261233983374
+    second: Snowball
+  - first:
+      213: -8902465547802931769
+    second: IceShard
+  - first:
+      213: -4373249346442349560
+    second: TealPebble
+  - first:
+      213: 2181372971791588977
+    second: IceCrystals
+  - first:
+      213: 3492795213397662974
+    second: FrostGrass
+  - first:
+      213: -6193675401259203774
+    second: FrostSprig
+  - first:
+      213: 5434903235138734717
+    second: Stump
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PineGreenSnow
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 304
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aebe48bfb44ca08a0800000000000000
+      internalID: -6338037694949168150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineSnow
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 304
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ea2b42a13337c60800000000000000
+      internalID: 7814645965795798571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowBush
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 304
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b0e7205008439570800000000000000
+      internalID: 8472194490196025523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeadTree
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 304
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e3d338012f9b31c0800000000000000
+      internalID: -4522846436543179806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineGroupSnow
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 208
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 591e47fb6c351c7f0800000000000000
+      internalID: -594101562755456619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineGroupGreen
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 208
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9695d5ff5a921c0800000000000000
+      internalID: -4527905434142938633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteTree
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e89f5cda67f04200800000000000000
+      internalID: 162401624921184484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowBushCluster
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a69b28c3a19a92c0800000000000000
+      internalID: -4424063551314094432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowRock
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 112
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f87801c55e86f58b0800000000000000
+      internalID: -5161291313641912433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TealRock
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60947480f534f95a0800000000000000
+      internalID: -6512412460714604282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmallSnowRock
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae7cfe4f1837e9180800000000000000
+      internalID: -9106714394499233814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snowball
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 128
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8f18e49c62cfe500800000000000000
+      internalID: 427774261233983374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceShard
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 128
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cd8d0660c6147480800000000000000
+      internalID: -8902465547802931769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TealPebble
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 804381fc3e81f43c0800000000000000
+      internalID: -4373249346442349560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceCrystals
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 128
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17e9642192bc54e10800000000000000
+      internalID: 2181372971791588977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrostGrass
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 112
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efc90cfadb6e87030800000000000000
+      internalID: 3492795213397662974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrostSprig
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 112
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 243ceddb905ab0aa0800000000000000
+      internalID: -6193675401259203774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stump
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 112
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ac01f62b7ac6b40800000000000000
+      internalID: 5434903235138734717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DeadTree: -4522846436543179806
+      FrostGrass: 3492795213397662974
+      FrostSprig: -6193675401259203774
+      IceCrystals: 2181372971791588977
+      IceShard: -8902465547802931769
+      PineGreenSnow: -6338037694949168150
+      PineGroupGreen: -4527905434142938633
+      PineGroupSnow: -594101562755456619
+      PineSnow: 7814645965795798571
+      SmallSnowRock: -9106714394499233814
+      SnowBush: 8472194490196025523
+      SnowBushCluster: -4424063551314094432
+      SnowNature_0: -4484041996564446729
+      SnowNature_1: -7744605304104740043
+      SnowNature_10: 4204203435468195093
+      SnowNature_11: 7411487512375992415
+      SnowNature_12: -9126279195955823602
+      SnowNature_13: -9049193282354721626
+      SnowNature_14: -2157152468604975002
+      SnowNature_15: 4535092686212373517
+      SnowNature_16: 5570187262461190317
+      SnowNature_17: 6246661225824335419
+      SnowNature_18: -5647803194674714146
+      SnowNature_19: -4621451238840144310
+      SnowNature_2: -2634071866463393226
+      SnowNature_20: 6577942086327187149
+      SnowNature_21: 1975240512153814132
+      SnowNature_22: 6327889080277698977
+      SnowNature_23: -4893009252611871477
+      SnowNature_24: -564800573594238298
+      SnowNature_25: 5883931531645551483
+      SnowNature_26: -1160558901829324713
+      SnowNature_27: -400706651715311578
+      SnowNature_28: -5552873453155863096
+      SnowNature_29: -7210626199836699374
+      SnowNature_3: 5682796232382580614
+      SnowNature_30: -1888155068188973999
+      SnowNature_31: -7501151305617467790
+      SnowNature_32: -4082798986754813165
+      SnowNature_33: -2771764085171795241
+      SnowNature_34: -8310974520672032540
+      SnowNature_35: -3923358039855030045
+      SnowNature_36: -1436462335800845565
+      SnowNature_37: 6940199885324344688
+      SnowNature_4: 2587640403592101946
+      SnowNature_5: 1702024081179947610
+      SnowNature_6: -5708328820873816420
+      SnowNature_7: -451077968799543818
+      SnowNature_8: -8224947349070313119
+      SnowNature_9: 5027245724005716876
+      SnowRock: -5161291313641912433
+      Snowball: 427774261233983374
+      Stump: 5434903235138734717
+      TealPebble: -4373249346442349560
+      TealRock: -6512412460714604282
+      WhiteTree: 162401624921184484
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

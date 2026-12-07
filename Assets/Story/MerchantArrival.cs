@@ -96,7 +96,7 @@ public class MerchantArrival : MonoBehaviour
         var shooter = playerGo != null ? playerGo.GetComponent<BowShooter>() : null;
         var body = playerGo != null ? playerGo.GetComponent<Rigidbody2D>() : null;
         var animator = playerGo != null ? playerGo.GetComponent<Animator>() : null;
-        if (controller != null) controller.enabled = false;
+        /* diyalogda oyuncu yürüyebilir */
         if (shooter != null) shooter.enabled = false;
         if (body != null) body.linearVelocity = Vector2.zero;
         if (animator != null) animator.SetFloat("Speed", 0f);

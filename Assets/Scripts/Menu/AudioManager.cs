@@ -106,6 +106,17 @@ public class AudioManager : MonoBehaviour
         sfx.PlayOneShot(clip, volume * sfxVol);
     }
 
+    // Perdesi ayarlı tek seferlik efekt (kükreme gibi kalın sesler); ana efekt kaynağının perdesini bozmasın diye ayrı kaynak
+    AudioSource pitched;
+    public void PlaySfxPitched(AudioClip clip, float volume, float pitch)
+    {
+        if (clip == null) return;
+        if (Mathf.Approximately(pitch, 1f)) { PlaySfx(clip, volume); return; }
+        if (pitched == null) { pitched = gameObject.AddComponent<AudioSource>(); pitched.playOnAwake = false; }
+        pitched.pitch = pitch;
+        pitched.PlayOneShot(clip, volume * sfxVol);
+    }
+
     public void PlayJingle(AudioClip clip)
     {
         StopMusic();

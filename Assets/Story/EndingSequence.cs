@@ -55,7 +55,7 @@ public class EndingSequence : MonoBehaviour
         var shooter = playerGo.GetComponent<BowShooter>();
         var body = playerGo.GetComponent<Rigidbody2D>();
         var animator = playerGo.GetComponent<Animator>();
-        if (controller != null) controller.enabled = false;
+        /* diyalogda oyuncu yürüyebilir */
         if (shooter != null) shooter.enabled = false;
         if (body != null) body.linearVelocity = Vector2.zero;
         if (animator != null) animator.SetFloat("Speed", 0f);

@@ -45,7 +45,7 @@ public class ResourceNode : MonoBehaviour
 
     public float TimeFor()
     {
-        return !string.IsNullOrEmpty(tool) && Bag.Count(tool) > 0 ? time * 0.5f : time;
+        return !string.IsNullOrEmpty(tool) && InventoryController.Holding(tool) ? time * 0.5f * Consumables.ToolTimeMul(tool) : time;
     }
 
     public void Shake() { shake = 0.15f; }
@@ -149,7 +149,7 @@ public class ResourceGatherer : MonoBehaviour
         if (target == null) { Show(false, false); return; }
 
         float need = target.TimeFor();
-        if (Input.GetKey(KeyCode.E))
+        if (Input.GetKey(Keybinds.Interact))
         {
             progress += Time.deltaTime;
             if (Mathf.Repeat(progress, 0.3f) < Time.deltaTime) target.Shake();

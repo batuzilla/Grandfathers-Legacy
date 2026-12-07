@@ -1,12 +1,18 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// [I] veya [Tab] ile açılan çanta: solda toplanan kaynaklar (5x4), sağda ÜRETİM listesi.
+// [I] veya [Tab] ile açılan çanta: solda karakter + giysi yuvası, ortada toplanan kaynaklar (5x4), sağda ÜRETİM listesi.
+// Açıkken oyun durur. Aletler alttaki hızlı slotlara, kürk karakterin giysi yuvasına sürüklenir (ItemDrag).
 public class InventoryUI : MonoBehaviour
 {
     const int Cols = 5, Rows = 4;
     const float Cell = 92f, Gap = 10f;
     const float CraftW = 520f;
+    const float CharW = 250f;
+
+    readonly System.Collections.Generic.List<string> shown = new System.Collections.Generic.List<string>();
+    Image portrait, armorIcon, coatBadge;
+    SpriteRenderer playerSr;
 
     GameObject window;
     Image[] icons;
@@ -23,15 +29,18 @@ public class InventoryUI : MonoBehaviour
         var rt = win.rectTransform;
         rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
         float gridW = Cols * Cell + (Cols - 1) * Gap;
-        float w = gridW + CraftW + 130f, h = Rows * Cell + (Rows - 1) * Gap + 190f;
+        float w = gridW + CraftW + CharW + 130f, h = Rows * Cell + (Rows - 1) * Gap + 190f;
         rt.sizeDelta = new Vector2(w, h);
         rt.anchoredPosition = new Vector2(0f, 30f);
 
-        float leftX = -w / 2f + 45f + gridW / 2f;       // ızgaranın merkezi
+        float charX = -w / 2f + 45f + (CharW - 30f) / 2f;  // karakter sütunu
+        float leftX = -w / 2f + 45f + CharW + gridW / 2f;  // ızgaranın merkezi
         float rightX = w / 2f - 45f - CraftW / 2f;      // üretim sütununun merkezi
 
         Header(win.transform, "ÇANTA", leftX, gridW);
         Header(win.transform, "ÜRETİM", rightX, CraftW);
+        Header(win.transform, "KARAKTER", charX, CharW + 40f);
+        BuildCharacter(win.transform, charX, (Rows * Cell + (Rows - 1) * Gap) / 2f - 10f);
 
         icons = new Image[Cols * Rows];
         counts = new Text[Cols * Rows];
@@ -41,6 +50,13 @@ public class InventoryUI : MonoBehaviour
         {
             int c = i % Cols, r = i / Cols;
             var cell = UIBuild.Panel("Slot" + i, win.transform, "inventory_cell");
+            cell.raycastTarget = true;
+            int ci = i;
+            var drag = cell.gameObject.AddComponent<ItemDrag>();
+            drag.place = ItemPlace.Bag;
+            drag.index = ci;
+            drag.getId = () => ci < shown.Count ? shown[ci] : "";
+            drag.getIcon = () => ci < shown.Count ? ItemDB.Icon(shown[ci]) : null;
             var crt = cell.rectTransform;
             crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 0.5f);
             crt.sizeDelta = new Vector2(Cell, Cell);
@@ -104,7 +120,7 @@ public class InventoryUI : MonoBehaviour
             var captured = rec;
             btn.onClick.AddListener(() => DoCraft(captured));
             recipeButtons[i] = btn;
-            var bl = UIBuild.Text("Label", btnImg.transform, null, 16, FontStyle.Normal, Color.white, TextAnchor.MiddleCenter);
+            var bl = UIBuild.Text("Label", btnImg.transform, null, 19, FontStyle.Normal, Color.white, TextAnchor.MiddleCenter);
             bl.gameObject.AddComponent<Shadow>().effectColor = new Color(0.25f, 0.1f, 0.05f, 1f);
             UIBuild.Stretch(bl.rectTransform, new Vector2(0f, 4f), Vector2.zero);
             recipeButtonLabels[i] = bl;
@@ -116,10 +132,11 @@ public class InventoryUI : MonoBehaviour
         hrt.pivot = new Vector2(0.5f, 0f);
         hrt.sizeDelta = new Vector2(w - 40f, 40f);
         hrt.anchoredPosition = new Vector2(0f, 28f);
-        hint.text = "[I] kapat   ·   Yerdeki çalı çırpı ve çakılı [E] ile topla   ·   Balta ile ağaç, kazma ile kaya   ·   [B] inşa et";
+        hint.text = "[I] kapat   ·   Balta ve kazmayı alttaki slotlara sürükle, seçip elinde tut   ·   Kürkü karakterine sürükle, giy";
 
         MenuUI.EnsureEventSystem();
         Bag.Changed += Refresh;
+        Inventory.Changed += Refresh;
         Refresh();
         window.SetActive(false);
     }
@@ -139,13 +156,75 @@ public class InventoryUI : MonoBehaviour
     void OnDestroy()
     {
         Bag.Changed -= Refresh;
+        Inventory.Changed -= Refresh;
         UIBlock.InventoryOpen = false;
+    }
+
+    // Sol üst: karakter önizlemesi ve giysi yuvası
+    void BuildCharacter(Transform win, float x, float top)
+    {
+        float pw = CharW - 30f, ph = 230f;
+        var frame = UIBuild.Panel("CharFrame", win, "inventory_cell");
+        var frt = frame.rectTransform;
+        frt.anchorMin = frt.anchorMax = new Vector2(0.5f, 0.5f);
+        frt.sizeDelta = new Vector2(pw, ph);
+        frt.anchoredPosition = new Vector2(x, top - ph / 2f);
+        portrait = UIBuild.Image("Portrait", frame.transform, Color.white);
+        portrait.preserveAspect = true;
+        UIBuild.Stretch(portrait.rectTransform, new Vector2(30f, 24f), new Vector2(-30f, -24f));
+        coatBadge = UIBuild.Image("CoatBadge", frame.transform, Color.white);
+        coatBadge.preserveAspect = true;
+        var brt = coatBadge.rectTransform;
+        brt.anchorMin = brt.anchorMax = brt.pivot = new Vector2(1f, 0f);
+        brt.sizeDelta = new Vector2(56f, 56f);
+        brt.anchoredPosition = new Vector2(-10f, 10f);
+
+        float sy = top - ph - 20f - Cell / 2f;
+        var slot = UIBuild.Panel("ArmorSlot", win, "inventory_cell");
+        slot.raycastTarget = true;
+        var srt = slot.rectTransform;
+        srt.anchorMin = srt.anchorMax = new Vector2(0.5f, 0.5f);
+        srt.sizeDelta = new Vector2(Cell, Cell);
+        srt.anchoredPosition = new Vector2(x - pw / 2f + Cell / 2f, sy);
+        armorIcon = UIBuild.Image("Icon", slot.transform, Color.white);
+        armorIcon.preserveAspect = true;
+        UIBuild.Stretch(armorIcon.rectTransform, new Vector2(16f, 16f), new Vector2(-16f, -16f));
+        var drag = slot.gameObject.AddComponent<ItemDrag>();
+        drag.place = ItemPlace.Armor;
+        drag.getId = () => GameState.Armor ?? "";
+        drag.getIcon = () => string.IsNullOrEmpty(GameState.Armor) ? null : ItemDB.Icon(GameState.Armor);
+
+        var label = UIBuild.BodyText("ArmorLabel", win, 22, new Color(1f, 0.85f, 0.4f), TextAnchor.MiddleLeft);
+        label.supportRichText = true;
+        label.text = "GİYSİ\n<size=16><color=#d8cfc0>Kürk montu\nburaya sürükle</color></size>";
+        var lrt = label.rectTransform;
+        lrt.anchorMin = lrt.anchorMax = new Vector2(0.5f, 0.5f);
+        lrt.sizeDelta = new Vector2(pw - Cell - 12f, Cell);
+        lrt.anchoredPosition = new Vector2(x + Cell / 2f + 6f, sy);
+    }
+
+    void UpdateCharacter()
+    {
+        if (portrait == null) return;
+        if (playerSr == null)
+        {
+            var pl = GameObject.FindGameObjectWithTag("Player");
+            if (pl != null) playerSr = pl.GetComponent<SpriteRenderer>();
+        }
+        portrait.enabled = playerSr != null && playerSr.sprite != null;
+        if (portrait.enabled) portrait.sprite = playerSr.sprite;
+        bool coat = !string.IsNullOrEmpty(GameState.Armor);
+        portrait.color = coat ? new Color(1f, 0.92f, 0.82f) : Color.white;
+        coatBadge.enabled = coat;
+        armorIcon.enabled = coat;
+        if (coat) { coatBadge.sprite = ItemDB.Icon(GameState.Armor); armorIcon.sprite = coatBadge.sprite; }
     }
 
     void Update()
     {
+        if (window != null && window.activeSelf) UpdateCharacter();
         if (Time.timeScale == 0f && !UIBlock.InventoryOpen) return;
-        if (Input.GetKeyDown(KeyCode.I) || Input.GetKeyDown(KeyCode.Tab)) Toggle(!window.activeSelf);
+        if (Input.GetKeyDown(Keybinds.Inventory) || Input.GetKeyDown(KeyCode.Tab)) Toggle(!window.activeSelf);
         else if (window.activeSelf && Input.GetKeyDown(KeyCode.Escape)) { UIBlock.EscFrame = Time.frameCount; Toggle(false); }
     }
 
@@ -154,6 +233,7 @@ public class InventoryUI : MonoBehaviour
         if (on && UIBlock.BuildOpen) return;
         window.SetActive(on);
         UIBlock.InventoryOpen = on;
+        Time.timeScale = on ? 0f : 1f;   // çanta açıkken oyun durur
         if (on) Refresh();
     }
 
@@ -162,14 +242,17 @@ public class InventoryUI : MonoBehaviour
         if (Recipes.Craft(r))
         {
             GameAudio.Shoot();
-            Notice.Show(ItemDB.Name(r.result) + " üretildi! " + r.desc, 2.5f);
+            string how = Inventory.IsTool(r.result) ? " Kullanmak için alttaki bir slota sürükle." : Inventory.IsWearable(r.result) ? " Giymek için karakterine sürükle." : "";
+            Notice.Show(ItemDB.Name(r.result) + " üretildi! " + r.desc + how, 3.5f);
         }
     }
 
     void Refresh()
     {
         if (icons == null) return;
-        var items = Bag.Items;
+        shown.Clear();
+        foreach (var id in Bag.Items) if (!Inventory.Placed(id)) shown.Add(id);
+        var items = shown;
         for (int i = 0; i < icons.Length; i++)
         {
             bool has = i < items.Count;

@@ -48,7 +48,8 @@ public class Atmosphere : MonoBehaviour
 
     float Target()
     {
-        if (mode == Mode.ForestDusk) return forestNight;
+        // Orman/dünyalar: gündüz hafif loş, gece saate göre kararır
+        if (mode == Mode.ForestDusk) return GameState.IntroDone ? Mathf.Lerp(forestNight * 0.55f, 1f, GameClock.Darkness) : forestNight;
         if (mode == Mode.Cycle)
         {
             // akşamüstü -> gece -> akşamüstü; uçlarda biraz bekler

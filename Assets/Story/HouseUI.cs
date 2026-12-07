@@ -53,7 +53,8 @@ public class HouseUI : MonoBehaviour
         fill.offsetMin = new Vector2(12f, 12f);
         fill.offsetMax = new Vector2(-12f, -12f);
 
-        valueText = UIBuild.Text("Value", bg.transform, font, 20, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
+        valueText = UIBuild.BodyText("Value", bg.transform, 22, Color.white, TextAnchor.MiddleCenter);
+        valueText.gameObject.AddComponent<Outline>().effectColor = Color.black;
         UIBuild.Stretch(valueText.rectTransform, Vector2.zero, Vector2.zero);
         valueText.gameObject.AddComponent<Shadow>();
     }

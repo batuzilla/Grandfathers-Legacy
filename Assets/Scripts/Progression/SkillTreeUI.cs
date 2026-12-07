@@ -46,7 +46,7 @@ public class SkillTreeUI : MonoBehaviour
         if (UIBlock.ConsoleOpen) return;
         if (Time.timeScale == 0f && !IsOpen) return;   // duraklatma menüsü açıkken
         bool otherUi = UIBlock.InventoryOpen || UIBlock.BuildOpen;
-        if (Input.GetKeyDown(KeyCode.K) && !otherUi) Toggle();
+        if (Input.GetKeyDown(Keybinds.Skills) && !otherUi) Toggle();
         else if (IsOpen && Input.GetKeyDown(KeyCode.Escape)) { UIBlock.EscFrame = Time.frameCount; Toggle(); }
     }
 
@@ -56,6 +56,7 @@ public class SkillTreeUI : MonoBehaviour
         bool open = !root.activeSelf;
         root.SetActive(open);
         UIBlock.SkillTreeOpen = open;
+        Time.timeScale = open ? 0f : 1f;   // yetenek ağacı açıkken oyun durur
         if (open) { hovered = null; Refresh(); }
     }
 

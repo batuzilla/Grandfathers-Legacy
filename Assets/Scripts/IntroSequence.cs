@@ -97,7 +97,7 @@ public class IntroSequence : MonoBehaviour
         foreach (var item in throwItems)
             if (item != null) item.SetActive(false);
 
-        if (controller != null) controller.enabled = false;
+        /* diyalogda oyuncu yürüyebilir */
         if (body != null) body.linearVelocity = Vector2.zero;
         if (animator != null) animator.SetFloat("Speed", 0f);
 
@@ -137,13 +137,14 @@ public class IntroSequence : MonoBehaviour
 
         GameState.IntroDone = true;
         if (spawner != null) spawner.BeginWave();
+        SaveSystem.Save();   // giriş bitti: ilk kayıt
     }
 
     IEnumerator BearScene(GameObject playerGo, PlayerController controller, Rigidbody2D body, Animator animator)
     {
         if (bearSheet == null && bearFace == null) yield break;
 
-        if (controller != null) controller.enabled = false;
+        /* diyalogda oyuncu yürüyebilir */
         if (body != null) body.linearVelocity = Vector2.zero;
         if (animator != null) animator.SetFloat("Speed", 0f);
         var shooter = playerGo.GetComponent<BowShooter>();

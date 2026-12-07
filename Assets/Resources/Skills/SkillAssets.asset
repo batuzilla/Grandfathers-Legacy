@@ -257,3 +257,151 @@ MonoBehaviour:
     asset: {fileID: 8300000, guid: 50f3566f964e6db41b1c5733bb1a6a0f, type: 3}
   - key: sfx/Gun
     asset: {fileID: 8300000, guid: a423d5359677d8f45839f0136ae00994, type: 3}
+  - key: npc/Woman/sheet
+    asset: {fileID: 2800000, guid: b2b4fa45bf502b0408ce0d944d8a49c2, type: 3}
+  - key: npc/Woman/face
+    asset: {fileID: -7527145504033472756, guid: bc00a1877061bca4c91c2983c9b82691, type: 3}
+  - key: npc/Caveman/sheet
+    asset: {fileID: 2800000, guid: f1cedf235597f4743ad0b3a8dd88dc6c, type: 3}
+  - key: npc/Caveman/face
+    asset: {fileID: -7527145504033472756, guid: 3350e2ed2139cf14b9a08b8d825ba2ed, type: 3}
+  - key: npc/Monk2/sheet
+    asset: {fileID: 2800000, guid: 400aba2ef8763094cbc9eb6618664cfc, type: 3}
+  - key: npc/Monk2/face
+    asset: {fileID: -7527145504033472756, guid: 1d79a252824580c429a7e8bf621eb15e, type: 3}
+  - key: npc/Villager/sheet
+    asset: {fileID: 2800000, guid: 41c3dce7b9b9e1b40a53674b9bfc287e, type: 3}
+  - key: npc/Villager/face
+    asset: {fileID: -7527145504033472756, guid: 0c87ccc7e5101f74c9b43ea09fbf7498, type: 3}
+  - key: npc/Villager3/sheet
+    asset: {fileID: 2800000, guid: c74aae53b936a31459084d38c10e2139, type: 3}
+  - key: npc/Villager3/face
+    asset: {fileID: -7527145504033472756, guid: 13cca69f2e4615a47bb7be38f524f52b, type: 3}
+  - key: npc/OldMan2/sheet
+    asset: {fileID: 2800000, guid: 9d578dee189432c438d7a7bf9321893e, type: 3}
+  - key: npc/OldMan2/face
+    asset: {fileID: -7527145504033472756, guid: 9ae1de6efb710c84bbac2f1bcdf54e6c, type: 3}
+  - key: npc/Child/sheet
+    asset: {fileID: 2800000, guid: b3b7072b2c950ca449acaead9f0fe199, type: 3}
+  - key: npc/Child/face
+    asset: {fileID: -7527145504033472756, guid: ed9adac8ee1ca074f887f332720563a6, type: 3}
+  - key: npc/Villager4/sheet
+    asset: {fileID: 2800000, guid: 0bdc1f0d119ccce41b9113d617cd31b1, type: 3}
+  - key: npc/Villager4/face
+    asset: {fileID: -7527145504033472756, guid: d4244fb700a00ea4d903af79df1a794d, type: 3}
+  - key: den/open
+    asset: {fileID: 21300000, guid: cd170b1dd7e310e4ea2f35eaa7772145, type: 3}
+  - key: den/closed
+    asset: {fileID: 21300000, guid: c0bda4ca543292149ab039e096dcf3c8, type: 3}
+  - key: den/eyes
+    asset: {fileID: 21300000, guid: 22501cee30b91084f8cebfc6f4f86e56, type: 3}
+  - key: bloodboss/1/walk
+    asset: {fileID: 2800000, guid: 431c02a5f13d62d41bb55882ca8df789, type: 3}
+  - key: bloodboss/1/idle
+    asset: {fileID: 2800000, guid: aa383953e84d4894c9a8c6f524a008b3, type: 3}
+  - key: bloodboss/1/hit
+    asset: {fileID: 2800000, guid: a5f4d1e7253ec344b9591b2a4e5f9118, type: 3}
+  - key: bloodboss/1/face
+    asset: {fileID: -7527145504033472756, guid: 5cf9c8addf68a46449a79c2a8a27acf4, type: 3}
+  - key: bloodboss/2/walk
+    asset: {fileID: 2800000, guid: 63288b8875a60a448894e92e68ad26b2, type: 3}
+  - key: bloodboss/2/idle
+    asset: {fileID: 2800000, guid: a266f9d42ee4fef4aa29418165bd58de, type: 3}
+  - key: bloodboss/2/hit
+    asset: {fileID: 2800000, guid: b09f4ebf8bdf9114cb761f1e51c3e8a2, type: 3}
+  - key: bloodboss/2/face
+    asset: {fileID: -7527145504033472756, guid: 59115cb4cd415674387c076ae163f23d, type: 3}
+  - key: bloodboss/3/walk
+    asset: {fileID: 2800000, guid: d397e1a66c58c2846801f287ee5d795d, type: 3}
+  - key: bloodboss/3/idle
+    asset: {fileID: 2800000, guid: 4beb4a1ecdb037940aa421afe3a80a9a, type: 3}
+  - key: bloodboss/3/hit
+    asset: {fileID: 2800000, guid: 6ff8c8bd19286df48b8757e79eda9e96, type: 3}
+  - key: bloodboss/3/face
+    asset: {fileID: -7527145504033472756, guid: 0bca65d89be04b845899739e358a0bb9, type: 3}
+  - key: bloodboss/4/walk
+    asset: {fileID: 2800000, guid: 992386bbe7365ca4fb8e8b1e5bde511d, type: 3}
+  - key: bloodboss/4/idle
+    asset: {fileID: 2800000, guid: a00200d3e02efc04da12b0caab110fd1, type: 3}
+  - key: bloodboss/4/hit
+    asset: {fileID: 2800000, guid: 06c057c7d89c94a499f522ac1d44e444, type: 3}
+  - key: bloodboss/4/face
+    asset: {fileID: -7527145504033472756, guid: c7a1beb8f98161e4a8e848144e239fdb, type: 3}
+  - key: sfx/anvil
+    asset: {fileID: 8300000, guid: a423d5359677d8f45839f0136ae00994, type: 3}
+  - key: sfx/roar
+    asset: {fileID: 8300000, guid: a1f012ec9974b4f418a7717cec78d2a7, type: 3}
+  - key: sfx/alert
+    asset: {fileID: 8300000, guid: effd6d51ebb86434fa17b212586a057a, type: 3}
+  - key: sfx/music_bloodmoon
+    asset: {fileID: 8300000, guid: 9c46c7f6c30ec834db9df857099f4b76, type: 3}
+  - key: sfx/plant
+    asset: {fileID: 8300000, guid: d35094e83dfa7a6429883a071b738ff3, type: 3}
+  - key: sfx/harvest
+    asset: {fileID: 8300000, guid: 55361b2111f37054fa2c31ec6398ef3e, type: 3}
+  - key: sfx/bridge
+    asset: {fileID: 8300000, guid: 38bab957eab784c4ab5fcf7c31972d49, type: 3}
+  - key: sfx/success
+    asset: {fileID: 8300000, guid: 786864cc575063742b318eb601df700a, type: 3}
+  - key: sfx/explosion
+    asset: {fileID: 8300000, guid: 6121fefe34406fd4b99f0d82771e4d39, type: 3}
+  - key: sfx/trap
+    asset: {fileID: 8300000, guid: fcc8c48341e784c4b8f792ae909ac9bc, type: 3}
+  - key: sfx/heal
+    asset: {fileID: 8300000, guid: 8b312434c7b7f8a4781eee53ef270880, type: 3}
+  - key: sfx/powerup
+    asset: {fileID: 8300000, guid: 8c195d47158c834428fb1cfc19646ec4, type: 3}
+  - key: sfx/coin
+    asset: {fileID: 8300000, guid: 5d97411e9941bcb4ab2322d1e364c582, type: 3}
+  - key: sfx/craft
+    asset: {fileID: 8300000, guid: c1ac22e572287774da4ff3a46223723f, type: 3}
+  - key: sfx/chest
+    asset: {fileID: 8300000, guid: 07764c3264089f644bda08dcd3cdffdf, type: 3}
+  - key: sfx/arrive
+    asset: {fileID: 8300000, guid: 8eef44cdd6e5b454882acf0818bda9f0, type: 3}
+  - key: sfx/upgrade
+    asset: {fileID: 8300000, guid: 361eec6748cec4543bf9d039947db59e, type: 3}
+  - key: sfx/tip
+    asset: {fileID: 8300000, guid: 9456d159410f69441b17a20dc81ee2ca, type: 3}
+  - key: sfx/slam
+    asset: {fileID: 8300000, guid: 874e54dfba589084f8d042b0a02772ea, type: 3}
+  - key: wolf/sheet
+    asset: {fileID: 2800000, guid: 1fc68bc6c9db7b447af2fecff7938e09, type: 3}
+  - key: wolf/alpha
+    asset: {fileID: 2800000, guid: d66aeb6e4f1b6ee4aa5e124650ca7620, type: 3}
+  - key: prefab/enemy
+    asset: {fileID: 413162758880753689, guid: 8777e6d8acd6355419d230edffee247f, type: 3}
+  - key: sfx/howl
+    asset: {fileID: 8300000, guid: 10de8600ec3703a4aaf1b24cb259f5ed, type: 3}
+  - key: prefab/boss
+    asset: {fileID: 413162758880753689, guid: a561ce2e5fb2d3246b4156f00122b5f5, type: 3}
+  - key: snowking/idle
+    asset: {fileID: 2800000, guid: 818915d9f94d8fd47a8f3e4e533bb028, type: 3}
+  - key: snowking/hit
+    asset: {fileID: 2800000, guid: cd0e5971d0c6e024d9867065f5917132, type: 3}
+  - key: snowking/face
+    asset: {fileID: -7527145504033472756, guid: 136ac17dbb5150148b9bc4647a312220, type: 3}
+  - key: mob/snake
+    asset: {fileID: 2800000, guid: 07b7a8675014862429e1dac8f92c90c8, type: 3}
+  - key: mob/spider
+    asset: {fileID: 2800000, guid: 82ff167515eefb745ad45b3409d9fb42, type: 3}
+  - key: mob/flam
+    asset: {fileID: 2800000, guid: 39006f27467ea1549a933b14fef40bd1, type: 3}
+  - key: mob/flam2
+    asset: {fileID: 2800000, guid: 43e89bf7fa0e96549b3f8bc6a80584f1, type: 3}
+  - key: mob/lizard
+    asset: {fileID: 2800000, guid: 28f6da8908ff119488d9e409591c379f, type: 3}
+  - key: desertboss/walk
+    asset: {fileID: 2800000, guid: 1587367d6de44d44bba5cfe240baf92d, type: 3}
+  - key: desertboss/idle
+    asset: {fileID: 2800000, guid: b32da5096bb2d91469aad36f038fb27e, type: 3}
+  - key: desertboss/hit
+    asset: {fileID: 2800000, guid: 4827a6f26ead69f40816cd16707854e7, type: 3}
+  - key: fireboss/idle
+    asset: {fileID: 2800000, guid: ab95585c175182048ad866d85ff0182a, type: 3}
+  - key: fireboss/hit
+    asset: {fileID: 2800000, guid: 8a5ce9609685406468b016c687903f2d, type: 3}
+  - key: desertboss/face
+    asset: {fileID: -7527145504033472756, guid: 7cc7df99cfca8e743a3eb8c826b6e050, type: 3}
+  - key: fireboss/face
+    asset: {fileID: -7527145504033472756, guid: 618f3e724fb7db64fb8c33891ba29ab1, type: 3}

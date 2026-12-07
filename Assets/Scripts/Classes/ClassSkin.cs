@@ -39,9 +39,12 @@ public class ClassSkin : MonoBehaviour
         var r = s.rect;
         long key = ((long)(int)r.x << 48) | ((long)(int)r.y << 32) | ((long)(int)r.width << 16) | (long)(int)r.height;
         if (cache.TryGetValue(key, out var mapped)) return mapped;
-        if (r.xMax > to.width || r.yMax > to.height) { cache[key] = s; return s; }
+        // Sınıf sheet'i daha yüksek çözünürlüklü olabilir (ör. 64x64 kareler): kareler oranla eşlenir, dünyadaki boyut aynı kalır
+        float k = from.width > 0 ? (float)to.width / from.width : 1f;
+        var tr = new Rect(r.x * k, r.y * k, r.width * k, r.height * k);
+        if (tr.xMax > to.width + 0.01f || tr.yMax > to.height + 0.01f) { cache[key] = s; return s; }
         var pivot = new Vector2(s.pivot.x / r.width, s.pivot.y / r.height);
-        mapped = Sprite.Create(to, r, pivot, s.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+        mapped = Sprite.Create(to, tr, pivot, s.pixelsPerUnit * k, 0, SpriteMeshType.FullRect);
         mapped.name = s.name + "_skin";
         cache[key] = mapped;
         return mapped;

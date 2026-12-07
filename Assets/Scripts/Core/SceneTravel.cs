@@ -69,6 +69,7 @@ public class SceneTravel : MonoBehaviour
 
         yield return Fade(1f, 0f, 0.45f);
         Busy = false;
+        SaveSystem.Save();   // sahne geçişinde otomatik kayıt
     }
 
     IEnumerator Fade(float from, float to, float time)

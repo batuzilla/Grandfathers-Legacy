@@ -139,6 +139,9 @@ public class BuildSystem : MonoBehaviour
 
                 var desc = UIBuild.BodyText("Desc", card.transform, 16, new Color(0.9f, 0.88f, 0.82f), TextAnchor.LowerLeft);
                 desc.supportRichText = true;
+                // uzun açıklama başlığın üstüne taşmasın: sığmazsa küçülsün
+                desc.verticalOverflow = VerticalWrapMode.Truncate;
+                desc.resizeTextForBestFit = true; desc.resizeTextMinSize = 12; desc.resizeTextMaxSize = 16;
                 UIBuild.Stretch(desc.rectTransform, new Vector2(104f, 8f), new Vector2(-8f, -34f));
                 costTexts.Add(desc);
 
@@ -184,7 +187,7 @@ public class BuildSystem : MonoBehaviour
 
         if (placing != null) { UpdatePlacing(); return; }
 
-        if (Input.GetKeyDown(KeyCode.B) && !UIBlock.InventoryOpen && !UIBlock.SkillTreeOpen && !UIBlock.ConsoleOpen) SetMenu(!menu.activeSelf);
+        if (Input.GetKeyDown(Keybinds.Build) && !UIBlock.InventoryOpen && !UIBlock.SkillTreeOpen && !UIBlock.ConsoleOpen) SetMenu(!menu.activeSelf);
         if (!menu.activeSelf) return;
         RefreshCosts();
         if (Input.GetKeyDown(KeyCode.Escape)) { UIBlock.EscFrame = Time.frameCount; SetMenu(false); return; }
@@ -254,7 +257,7 @@ public class BuildSystem : MonoBehaviour
         bool afford = Bag.Has(placing.cost);
         ghost.color = ok && afford ? new Color(0.6f, 1f, 0.6f, 0.65f) : new Color(1f, 0.4f, 0.4f, 0.55f);
 
-        if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.B))
+        if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(Keybinds.Build))
         {
             if (Input.GetKeyDown(KeyCode.Escape)) UIBlock.EscFrame = Time.frameCount;
             EndPlacing();

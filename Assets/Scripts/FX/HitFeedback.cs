@@ -27,12 +27,13 @@ public class HitFeedback : MonoBehaviour
     float squashUntil;
     float dyingSince = -1f;
     Vector3 baseScale;
+    static float lastStop;
+    static readonly Color BitColor = new Color(0.55f, 0.32f, 0.2f);   // ayı tüyü / toz
 
     void Awake()
     {
         health = GetComponent<Health>();
         sr = GetComponent<SpriteRenderer>();
-        baseScale = transform.localScale;
     }
 
     void OnEnable()
@@ -50,6 +51,8 @@ public class HitFeedback : MonoBehaviour
     void Start()
     {
         last = health.Current;
+        // Ölçek Start'ta alınır: doğduğu karede büyütülen düşmanlar (zırhlı ayı, Yaşlı Boz) ilk vuruşta küçülmesin
+        baseScale = transform.localScale;
     }
 
     void OnChanged(float current, float max)
@@ -61,6 +64,7 @@ public class HitFeedback : MonoBehaviour
         flashUntil = Time.time + flashTime;
         squashUntil = Time.time + 0.12f;
         if (showDamage) GameFx.DamageNumber(transform.position, dmg, damageColor);
+        if (GetComponent<Enemy>() != null) GameFx.Burst((Vector2)transform.position + Vector2.up * 0.2f, BitColor, Mathf.Clamp(Mathf.RoundToInt(dmg / 8f), 2, 6), 3.5f, 0.3f);
         if (hitShake > 0f) GameFx.Shake(hitShake);
     }
 
@@ -77,6 +81,18 @@ public class HitFeedback : MonoBehaviour
         if (explodeOnDeath) GameFx.Explosion(transform.position, 2.5f * fxScale);
         else GameFx.Smoke(transform.position, 0.9f * fxScale);
         if (deathShake > 0f) GameFx.Shake(deathShake);
+
+        // parçalanma + oyuncu yakınsa kısa vuruş duraklaması (öldürme hissi)
+        if (GetComponent<Enemy>() != null)
+        {
+            GameFx.Burst(transform.position, BitColor, explodeOnDeath ? 30 : 14, explodeOnDeath ? 7f : 5f, 0.55f);
+            var p = GameObject.FindGameObjectWithTag("Player");
+            if (p != null && Vector2.Distance(p.transform.position, transform.position) < 7f && Time.unscaledTime - lastStop > 0.2f)
+            {
+                lastStop = Time.unscaledTime;
+                GameFx.HitStop(explodeOnDeath ? 0.12f : 0.045f);
+            }
+        }
     }
 
     // LateUpdate: animasyon scriptleri sprite'ı değiştirdikten sonra rengi/ölçeği biz ayarlayalım.

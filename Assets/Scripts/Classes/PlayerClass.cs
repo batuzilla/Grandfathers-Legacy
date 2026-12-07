@@ -36,8 +36,8 @@ public static class PlayerClass
 
     public static bool UsesBow => Current == null || Current.attack == AttackStyle.Bow;
     public static float SpeedMul => (Current != null ? Current.speedMul : 1f) * (ClassWeapon.Blocking ? SkillBuffs.BlockSpeed : 1f) * SkillBuffs.Speed;
-    public static float DamageMul => (Current != null ? Current.damageMul : 1f) * WeaponTier.DamageMul;
-    public static float DamageTakenMul => (Current != null ? Current.damageTakenMul : 1f) * (ClassWeapon.Blocking && Current != null ? (SkillBuffs.BlockDamage >= 0f ? SkillBuffs.BlockDamage : Current.blockDamage) : 1f) * SkillBuffs.DamageTaken;
+    public static float DamageMul => (Current != null ? Current.damageMul : 1f) * WeaponTier.DamageMul * Consumables.DamageMul;
+    public static float DamageTakenMul => (Current != null ? Current.damageTakenMul : 1f) * (ClassWeapon.Blocking && Current != null ? (SkillBuffs.BlockDamage >= 0f ? SkillBuffs.BlockDamage : Current.blockDamage) : 1f) * SkillBuffs.DamageTaken * Consumables.DamageTakenMul;
 
     // Çantada / yerde silah eşyası yerine sınıfın silah ikonunu göster
     public static Sprite WeaponIcon(Sprite fallback) { var c = Current; return c != null && !UsesBow && WeaponTier.Icon(c) != null ? WeaponTier.Icon(c) : fallback; }
@@ -57,17 +57,42 @@ public static class PlayerClass
         ApplyTo(p);
     }
 
+    // Harita törpüleme: eski kutu collider ayakların altına taşıyordu ve köşelere takılıyordu.
+    // Ayak hizasında yatay, yuvarlak kapsül + sürtünmesiz malzeme: duvar ve ağaç kenarlarında kayarak ilerler.
+    static PhysicsMaterial2D slippery;
+    static void FixBody(GameObject player)
+    {
+        var rb = player.GetComponent<Rigidbody2D>();
+        if (rb != null)
+        {
+            if (slippery == null) slippery = new PhysicsMaterial2D("PlayerSlide") { friction = 0f, bounciness = 0f };
+            rb.sharedMaterial = slippery;
+        }
+        if (player.GetComponent<CapsuleCollider2D>() != null) return;
+        foreach (var box in player.GetComponents<BoxCollider2D>())
+            if (!box.isTrigger) box.enabled = false;
+        var cap = player.AddComponent<CapsuleCollider2D>();
+        cap.direction = CapsuleDirection2D.Horizontal;
+        cap.size = new Vector2(0.56f, 0.34f);
+        cap.offset = new Vector2(0f, -0.31f);
+        cap.sharedMaterial = slippery;
+    }
+
     public static void ApplyTo(GameObject player)
     {
         var c = Current;
         if (c == null) return;
+
+        FixBody(player);
 
         var h = player.GetComponent<Health>();
         if (h != null) h.SetMax(c.maxHealth);
 
         var skin = player.GetComponent<ClassSkin>();
         if (skin == null) skin = player.AddComponent<ClassSkin>();
-        skin.Set(Database.baseSheet, c.sheet);
+        // Deneme: Resources/Skins/<sınıf id> varsa yüksek çözünürlüklü (gotik) sheet onu kullanır
+        var hiRes = Resources.Load<Texture2D>("Skins/" + c.id);
+        skin.Set(Database.baseSheet, hiRes != null ? hiRes : c.sheet);
 
         var weapon = player.GetComponent<ClassWeapon>();
         if (weapon == null) weapon = player.AddComponent<ClassWeapon>();

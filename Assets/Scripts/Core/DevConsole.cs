@@ -141,7 +141,7 @@ public class DevConsole : MonoBehaviour
                 Print("god — sınırsız mod (aç/kapa): en yüksek seviye, 99 puan, 99999 altın, 99'ar malzeme, ölümsüzlük, bekleme süresi yok");
                 Print("gold N — altın ekle    level N — seviyeye çık    xp N — XP ekle    points N — yetenek puanı ekle");
                 Print("heal — canı doldur    respec — yetenekleri ücretsiz sıfırla    clear — ekranı temizle");
-                Print("day N — günü ayarla    night — akşamı getir    bloodmoon — bu gece Kanlı Ay    weapon N — silah seviyesi (0-2)    smith — demirciyi getir    bridge — köprüyü onar");
+                Print("day N — günü ayarla    night — akşamı getir    bloodmoon — bu gece Kanlı Ay    weapon N — silah seviyesi (0-2)    smith — demirciyi getir    bridge — köprüyü onar    save — şimdi kaydet");
                 break;
             case "god":
                 Progression.God = !Progression.God;
@@ -217,6 +217,9 @@ public class DevConsole : MonoBehaviour
             case "bridge":
                 GameState.BridgeRepaired = true;
                 Print("Köprü onarıldı (sahne yeniden yüklenince görünür).");
+                break;
+            case "save":
+                Print(SaveSystem.Save() ? "Kaydedildi (yuva " + (SaveSystem.CurrentSlot + 1) + ")." : "Kaydedilemedi (yuva yok: menüden yeni oyun başlat).");
                 break;
             case "clear":
                 lines.Clear();

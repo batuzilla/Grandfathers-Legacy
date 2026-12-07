@@ -51,7 +51,7 @@ public class ColdClimate : MonoBehaviour
         var frt = fill.rectTransform;
         frt.anchorMin = new Vector2(0f, 0f); frt.anchorMax = new Vector2(0f, 1f); frt.pivot = new Vector2(0f, 0.5f);
         frt.offsetMin = new Vector2(8f, 8f); frt.offsetMax = new Vector2(8f, -8f);
-        label = UIBuild.Text("Label", bg.transform, null, 16, FontStyle.Normal, Color.white, TextAnchor.MiddleCenter);
+        label = UIBuild.BodyText("Label", bg.transform, 18, Color.white, TextAnchor.MiddleCenter);
         label.gameObject.AddComponent<Outline>().effectColor = Color.black;
         UIBuild.Stretch(label.rectTransform, Vector2.zero, Vector2.zero);
 
@@ -79,7 +79,7 @@ public class ColdClimate : MonoBehaviour
         if (player == null || player.IsDead || Time.timeScale == 0f) { Draw(); return; }
 
         float heat = HeatSource.WarmthAt(playerT.position);
-        bool coat = Bag.Count("furcoat") > 0;
+        bool coat = GameState.Armor == "furcoat";   // kürk giyilmişse (envanterde karakter yuvası)
         float drain = (coat ? max / (coatMinutes * 60f) : drainPerSecond * (Atmosphere.Night > 0.5f ? nightMultiplier : 1f)) * DrainMul;
         float rate = heat > 0f ? heat : -drain;
         Warmth = Mathf.Clamp(Warmth + rate * Time.deltaTime, 0f, max);
@@ -107,7 +107,7 @@ public class ColdClimate : MonoBehaviour
         var parent = (RectTransform)fill.transform.parent;
         fill.rectTransform.sizeDelta = new Vector2((parent.rect.width - 16f) * k, fill.rectTransform.sizeDelta.y);
         fill.color = Color.Lerp(new Color(0.45f, 0.7f, 1f), new Color(1f, 0.6f, 0.25f), k);
-        label.text = (Bag.Count("furcoat") > 0 ? "SICAKLIK (KÜRK)  " : "SICAKLIK  ") + Mathf.CeilToInt(Warmth);
+        label.text = (GameState.Armor == "furcoat" ? "SICAKLIK (KÜRK)  " : "SICAKLIK  ") + Mathf.CeilToInt(Warmth);
         float a = Mathf.Clamp01(1f - Warmth / (max * 0.35f));
         frost.color = new Color(1f, 1f, 1f, a * 0.85f);
     }

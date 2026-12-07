@@ -65,7 +65,7 @@ public class BrokenBridge : MonoBehaviour
         float scale = prompt.canvas != null ? prompt.canvas.scaleFactor : 1f;
         prompt.rectTransform.anchoredPosition = sp / scale;
 
-        if (has && Input.GetKey(KeyCode.E))
+        if (has && Input.GetKey(Keybinds.Interact))
         {
             holdTime += Time.deltaTime;
             if (holdTime >= HoldNeed) Repair();
@@ -81,6 +81,8 @@ public class BrokenBridge : MonoBehaviour
         prompt.enabled = false;
         GameFx.Smoke(transform.position, 1.4f);
         GameFx.Smoke((Vector2)transform.position + Vector2.up, 1f);
+        Sfx.Play("bridge");
+        Sfx.Play("success", 0.8f);
         Pathfinder.Rebuild();
         Notice.Show("Köprü tamir edildi! Kuzeydeki ormana giden yol açıldı.");
     }

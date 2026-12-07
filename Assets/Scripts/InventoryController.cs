@@ -41,6 +41,7 @@ public class InventoryController : MonoBehaviour
         {
             var t = bowSprite; bowSprite = arrowSprite; arrowSprite = t;
         }
+        slotCount = Mathf.Max(slotCount, 6);   // silah + aletler için 6 hızlı slot
         items = new Sprite[slotCount];
         counts = new int[slotCount];
         pop = new float[slotCount];
@@ -56,6 +57,19 @@ public class InventoryController : MonoBehaviour
 
     void RestoreFromState()
     {
+        if (GameState.Inventory == null && GameState.InventoryKeys != null)
+        {
+            // Diskten yüklenen kayıt: anahtarları sprite'a çevir
+            var keys = GameState.InventoryKeys;
+            GameState.Inventory = new Sprite[keys.Length];
+            for (int i = 0; i < keys.Length; i++)
+            {
+                string k = keys[i];
+                if (string.IsNullOrEmpty(k)) continue;
+                GameState.Inventory[i] = k == "bow" ? bowSprite : k == "arrow" ? arrowSprite : Resources.Load<Sprite>("Items/" + k);
+            }
+            GameState.InventoryKeys = null;
+        }
         if (GameState.Inventory == null) return;
         for (int i = 0; i < slotCount && i < GameState.Inventory.Length; i++)
         {
@@ -91,6 +105,13 @@ public class InventoryController : MonoBehaviour
         {
             var frame = UIBuild.Image("Slot" + (i + 1), bar, Color.white);
             frames[i] = frame;
+            frame.raycastTarget = true;
+            int si = i;
+            var drag = frame.gameObject.AddComponent<ItemDrag>();
+            drag.place = ItemPlace.Hotbar;
+            drag.index = si;
+            drag.getId = () => KeyOf(items[si]);
+            drag.getIcon = () => icons[si].sprite;
             var frt = frame.rectTransform;
             frt.anchorMin = frt.anchorMax = new Vector2(0f, 0.5f);
             frt.pivot = new Vector2(0f, 0.5f);
@@ -134,6 +155,8 @@ public class InventoryController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha2)) SelectSlot(1);
         if (Input.GetKeyDown(KeyCode.Alpha3)) SelectSlot(2);
         if (Input.GetKeyDown(KeyCode.Alpha4)) SelectSlot(3);
+        if (Input.GetKeyDown(KeyCode.Alpha5)) SelectSlot(4);
+        if (Input.GetKeyDown(KeyCode.Alpha6)) SelectSlot(5);
     }
 
     void AnimateSlots()
@@ -225,6 +248,109 @@ public class InventoryController : MonoBehaviour
 
         Debug.Log("Envanter dolu!");
         return false;
+    }
+
+    // ---------------- Alet / sürükle-bırak ----------------
+    public static string KeyOf(Sprite s)
+    {
+        if (s == null) return "";
+        var inv = Instance;
+        if (inv != null && s == inv.bowSprite) return "bow";
+        if (inv != null && s == inv.arrowSprite) return "arrow";
+        return s.name;
+    }
+
+    // Elde tutulan alet (seçili slottaki balta/kazma), yoksa ""
+    public static string HeldTool
+    {
+        get
+        {
+            var inv = Instance;
+            if (inv == null || inv.items == null) return "";
+            string k = KeyOf(inv.items[inv.selected]);
+            return Inventory.IsTool(k) ? k : "";
+        }
+    }
+
+    // "axe" sorulursa demir balta da sayılır
+    public static bool Holding(string tool)
+    {
+        string h = HeldTool;
+        return h != "" && (h == tool || h == "iron_" + tool);
+    }
+
+    public bool InHotbar(string id)
+    {
+        for (int i = 0; i < slotCount; i++) if (items[i] != null && KeyOf(items[i]) == id) return true;
+        return false;
+    }
+
+    public bool SwapSlots(int a, int b)
+    {
+        if (a == b) return false;
+        var s = items[a]; items[a] = items[b]; items[b] = s;
+        int c = counts[a]; counts[a] = counts[b]; counts[b] = c;
+        for (int i = 0; i < slotCount; i++) RefreshSlot(i);
+        UpdateEquippedItem();
+        return true;
+    }
+
+    public bool PlaceTool(int slot, string id)
+    {
+        if (items[slot] != null && !Inventory.IsTool(KeyOf(items[slot])))
+        {
+            Notice.Show("Bu slotta silahın var. Aleti boş bir slota bırak.", 2.5f);
+            return false;
+        }
+        for (int i = 0; i < slotCount; i++) if (i != slot && items[i] != null && KeyOf(items[i]) == id) { items[i] = null; counts[i] = 0; }
+        items[slot] = ItemDB.Icon(id);
+        counts[slot] = 1;
+        pop[slot] = 1f;
+        for (int i = 0; i < slotCount; i++) RefreshSlot(i);
+        UpdateEquippedItem();
+        return true;
+    }
+
+    public bool ClearSlot(int slot)
+    {
+        items[slot] = null;
+        counts[slot] = 0;
+        RefreshSlot(slot);
+        UpdateEquippedItem();
+        return true;
+    }
+
+    // Eldeki alet karakterin elinde görünsün
+    Transform playerT;
+    SpriteRenderer playerSr, heldSr;
+    string heldKey;
+
+    void LateUpdate()
+    {
+        if (playerT == null)
+        {
+            var pl = GameObject.FindGameObjectWithTag("Player");
+            if (pl == null) return;
+            playerT = pl.transform;
+            playerSr = pl.GetComponent<SpriteRenderer>();
+        }
+        if (heldSr == null)
+        {
+            var go = new GameObject("HeldTool");
+            go.transform.SetParent(playerT, false);
+            heldSr = go.AddComponent<SpriteRenderer>();
+        }
+        string h = HeldTool;
+        var swing = playerT.GetComponent<ToolSwing>();
+        bool show = h != "" && (swing == null || !swing.Active);
+        heldSr.enabled = show;
+        if (!show) return;
+        if (heldKey != h) { heldKey = h; heldSr.sprite = ItemDB.Icon(h); }
+        bool left = playerSr != null && playerSr.flipX;
+        heldSr.flipX = left;
+        heldSr.transform.localPosition = new Vector3(left ? -0.24f : 0.24f, -0.2f, 0f);
+        heldSr.transform.localScale = Vector3.one * 0.6f;
+        if (playerSr != null) { heldSr.sortingLayerID = playerSr.sortingLayerID; heldSr.sortingOrder = playerSr.sortingOrder + 1; }
     }
 
     public bool HasBow()

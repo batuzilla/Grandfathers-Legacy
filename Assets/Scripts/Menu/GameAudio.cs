@@ -88,11 +88,13 @@ public class GameAudio : MonoBehaviour
     void WaveStarted()
     {
         AudioManager.Play(waveStartSfx);
+        if (DayNight.BloodMoonActive) return;
         AudioManager.Instance.PlayMusic(fightMusic);
     }
 
     void WaveEnded()
     {
+        if (DayNight.BloodMoonActive) return;   // Kanlı Ay müziği sürsün
         AudioManager.Instance.PlayMusic(peacefulMusic);
     }
 

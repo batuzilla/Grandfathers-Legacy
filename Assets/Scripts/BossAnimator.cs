@@ -28,11 +28,26 @@ public class BossAnimator : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         rb = GetComponent<Rigidbody2D>();
         health = GetComponent<Health>();
-        baseScale = transform.localScale.x;
         if (walkSheet != null) walk = SheetUtil.Slice(walkSheet, cell, cell, 16f);
         if (idleSheet != null) idle = SheetUtil.Slice(idleSheet, cell, cell, 16f);
         if (hitSheet != null) hit = SheetUtil.Slice(hitSheet, cell, cell, 16f);
         lastPos = transform.position;
+    }
+
+    void Start()
+    {
+        // Ölçek Start'ta alınır: doğduğu karede büyütülen boss'lar (Kanlı Ay) küçülmesin
+        baseScale = transform.localScale.x;
+    }
+
+    // Kanlı Ay boss'ları gibi aynı prefabdan farklı görünüm (kare hücreli sheet'ler)
+    public void Configure(Texture2D walkTex, Texture2D idleTex, Texture2D hitTex, int cellSize, float framesPerSecond)
+    {
+        cell = cellSize; fps = framesPerSecond;
+        walkSheet = walkTex; idleSheet = idleTex; hitSheet = hitTex;
+        walk = walkTex != null ? SheetUtil.Slice(walkTex, cell, cell, 16f) : null;
+        idle = idleTex != null ? SheetUtil.Slice(idleTex, cell, cell, 16f) : null;
+        hit = hitTex != null ? SheetUtil.Slice(hitTex, cell, cell, 16f) : null;
     }
 
     void OnEnable()
@@ -73,6 +88,7 @@ public class BossAnimator : MonoBehaviour
         sr.sprite = set[frame];
         sr.flipX = false;
 
+        if (baseScale <= 0f) baseScale = transform.localScale.x;
         float s = baseScale * (Time.time < punchUntil ? punchScale : 1f);
         transform.localScale = new Vector3(s, s, 1f);
     }

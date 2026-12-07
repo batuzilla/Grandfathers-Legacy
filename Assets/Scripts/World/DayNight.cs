@@ -16,7 +16,7 @@ public class DayNight : MonoBehaviour
     public WaveSpawner spawner;
 
     public static bool BloodMoonActive { get; private set; }
-    public static bool IsNight => GameState.DayTime >= 0.74f && GameState.DayTime < 0.97f;
+    public static bool IsNight => GameClock.IsNight;
 
     Text clock;
     UnityEngine.Rendering.Universal.Light2D playerLight;
@@ -48,14 +48,7 @@ public class DayNight : MonoBehaviour
         }
         BloodMoonActive = false;
 
-        var canvas = UIBuild.GetCanvas();
-        clock = UIBuild.BodyText("DayClock", canvas.transform, 22, new Color(1f, 0.95f, 0.8f), TextAnchor.UpperRight);
-        clock.supportRichText = true;
-        clock.gameObject.AddComponent<Outline>().effectColor = Color.black;
-        var rt = clock.rectTransform;
-        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
-        rt.anchoredPosition = new Vector2(-24f, -70f);
-        rt.sizeDelta = new Vector2(420f, 70f);
+        var canvas = UIBuild.GetCanvas();   // saat artık GameClock'ta (her sahnede)
 
         redVeil = UIBuild.Image("BloodVeil", canvas.transform, new Color(0.6f, 0f, 0f, 0f));
         redVeil.raycastTarget = false;
@@ -65,25 +58,15 @@ public class DayNight : MonoBehaviour
 
     void OnDestroy() { if (Instance == this) Instance = null; BloodMoonActive = false; }
 
-    bool Ticking => GameState.IntroDone && spawner != null && spawner.Started && !DialogueUI.Showing;
+    bool Ticking => GameState.IntroDone && spawner != null && spawner.Started && !spawner.HoldWaves && !DialogueUI.Showing;
+    bool hordeDone;
 
     void Update()
     {
-        if (Ticking && !(BloodMoonActive && GameState.DayTime >= 0.8f))
-        {
-            float before = GameState.DayTime;
-            GameState.DayTime += Time.deltaTime / dayLength;
-            if (before < 0.76f && GameState.DayTime >= 0.76f) OnNightfall();
-            if (GameState.DayTime >= 1f)
-            {
-                GameState.DayTime -= 1f;
-                GameState.Day++;
-                Notice.Show("Gün " + GameState.Day + (DaysToBlood() == 0 ? " — bu gece Kanlı Ay doğacak!" : ""));
-            }
-        }
+        // Saat GameClock'ta işler. Kanlı Ay gecesi (her 5. gün) 20:00'de, oyuncu kaledeyse doğar.
+        if (Ticking && !BloodMoonActive && GameClock.IsNight && GameClock.BloodTonight && !GameClock.Sleeping) StartCoroutine(BloodMoon());
         if (BloodMoonActive) CheckBloodMoon();
         ApplyLight();
-        UpdateClock();
     }
 
     static int DaysToBlood()
@@ -100,7 +83,7 @@ public class DayNight : MonoBehaviour
 
     // ---------------- Işık ----------------
     // Karanlık (0 gündüz, 1 gece). Işığı Atmosphere uygular (Kanlı Ay'da kızıl).
-    public static float Darkness { get; private set; }
+    public static float Darkness { get { return GameClock.Darkness; } }
 
     void ApplyLight()
     {
@@ -110,7 +93,6 @@ public class DayNight : MonoBehaviour
         else if (t < 0.8f) d = Mathf.SmoothStep(0f, 1f, (t - 0.66f) / 0.14f);
         else if (t < 0.94f) d = 1f;
         else d = 1f - Mathf.SmoothStep(0f, 1f, (t - 0.94f) / 0.06f);
-        Darkness = Ticking || BloodMoonActive ? d : 0f;
         if (playerLight != null) playerLight.intensity = Atmosphere.Night * 0.6f;
         if (redVeil != null)
         {
@@ -139,9 +121,12 @@ public class DayNight : MonoBehaviour
     IEnumerator BloodMoon()
     {
         BloodMoonActive = true;
+        hordeDone = false;
         bloodIndex = GameState.BloodMoons + 1;
         if (spawner != null) spawner.HoldWaves = true;
         GameFx.Shake(0.25f);
+        Sfx.Play("alert", 1f);
+        AudioManager.Instance.PlayMusic(Sfx.Clip("music_bloodmoon"));
         Notice.Show("KANLI AY DOĞDU! (" + bloodIndex + ". kez) " + BossName(bloodIndex) + " sürüsüyle geliyor!", 5f);
         yield return new WaitForSeconds(4f);
 
@@ -155,12 +140,14 @@ public class DayNight : MonoBehaviour
             if (i == count / 2 && spawner.bossPrefab != null)
             {
                 boss = SpawnBlood(spawner.bossPrefab, pts[Random.Range(0, pts.Length)].position, 1f + 0.6f * (bloodIndex - 1), 1f, 1.25f);
+                BloodBossLook.Apply(boss, bloodIndex);
                 var bb = boss.gameObject.AddComponent<BloodBoss>();
                 bb.index = bloodIndex;
                 bb.spawner = spawner;
             }
             yield return new WaitForSeconds(Mathf.Max(0.35f, 1.1f - 0.1f * bloodIndex));
         }
+        hordeDone = true;
     }
 
     Enemy SpawnBlood(Enemy prefab, Vector2 pos, float hpMul, float speedMul, float scale)
@@ -179,7 +166,7 @@ public class DayNight : MonoBehaviour
     {
         horde.RemoveAll(x => x == null || x.IsDead);
         if (horde.Count > 0 || (boss != null && !boss.IsDead)) return;
-        if (GameState.DayTime < 0.8f) return;   // hepsi daha doğmadı
+        if (!hordeDone) return;   // hepsi daha doğmadı
         BloodMoonActive = false;
         GameState.BloodMoons = bloodIndex;
         if (spawner != null) spawner.HoldWaves = false;
@@ -187,8 +174,9 @@ public class DayNight : MonoBehaviour
         Coin.Add(gold);
         Bag.Add("iron", 3 * bloodIndex);
         Progression.BossDefeated("bloodmoon_" + bloodIndex);
+        Sfx.Play("success");
+        if (GameAudio.Instance != null) AudioManager.Instance.PlayMusic(GameAudio.Instance.peacefulMusic);
         Notice.Show("Kanlı Ay'ı atlattın! +" + gold + " altın, +" + (3 * bloodIndex) + " demir, +1 yetenek puanı. Bir sonraki daha zor olacak...", 6f);
-        GameState.DayTime = Mathf.Max(GameState.DayTime, 0.93f);   // şafak söksün
     }
 }
 
@@ -239,6 +227,7 @@ public class BloodBoss : MonoBehaviour
         summonAt = Time.time + 8f;
         chargeAt = Time.time + 6f;
         FloatingText.Spawn((Vector2)transform.position + Vector2.up * 2f, DayNight.BossName(index).ToUpperInvariant(), new Color(1f, 0.3f, 0.3f), 60);
+        Sfx.Play("roar", 1f, 0.5f);
     }
 
     void Update()
@@ -283,6 +272,7 @@ public class BloodBoss : MonoBehaviour
     {
         roarAt = Time.time + Cd(9f);
         FloatingText.Spawn(me + Vector2.up * 1.6f, "KÜKREME!", new Color(1f, 0.3f, 0.3f), 52);
+        Sfx.PlayAt("roar", me, 16f, 1f, 0.55f);
         GameFx.Shake(0.15f);
         GameFx.Explosion(me, 0.9f);
         if (dist < 4f)
@@ -303,6 +293,7 @@ public class BloodBoss : MonoBehaviour
         if (spawner == null || spawner.enemyPrefab == null) return;
         int n = 2 + index / 2;
         FloatingText.Spawn(me + Vector2.up * 1.6f, "YAVRULAR!", new Color(1f, 0.5f, 0.4f), 48);
+        Sfx.PlayAt("roar", me, 16f, 0.8f, 0.75f);
         for (int i = 0; i < n; i++)
         {
             var cub = Instantiate(spawner.enemyPrefab, me + Random.insideUnitCircle * 1.5f, Quaternion.identity);
@@ -313,5 +304,37 @@ public class BloodBoss : MonoBehaviour
             cub.gameObject.AddComponent<BloodTint>().hpMul = 0.45f;
             GameFx.Smoke(cub.transform.position, 0.6f);
         }
+    }
+}
+
+// Her Kanlı Ay boss'una kendi görünümü (Ninja Adventure boss sheet'leri, SkillAssets: bloodboss/N/...)
+public static class BloodBossLook
+{
+    // index: cell, fps, ölçek, renk (beyaz değilse kızıl boyama yerine bu kullanılır)
+    static readonly int[] Cells = { 60, 40, 50, 82 };
+    static readonly float[] Fps = { 8f, 8f, 8f, 9f };
+    static readonly float[] Scales = { 1.05f, 1.5f, 1.3f, 0.95f };
+    static readonly Color[] Tints = { new Color(1f, 0.6f, 0.55f), new Color(1f, 0.55f, 0.6f), new Color(0.5f, 0.42f, 0.5f), Color.white };
+
+    public static void Apply(Enemy boss, int index)
+    {
+        if (boss == null) return;
+        int i = Mathf.Clamp(index - 1, 0, Cells.Length - 1);
+        string k = "bloodboss/" + (i + 1) + "/";
+        var walk = SkillAssets.Get<Texture2D>(k + "walk");
+        if (walk == null) return;
+        var anim = boss.GetComponent<BossAnimator>();
+        if (anim == null) return;
+        anim.Configure(walk, SkillAssets.Get<Texture2D>(k + "idle"), SkillAssets.Get<Texture2D>(k + "hit"), Cells[i], Fps[i]);
+        boss.transform.localScale = Vector3.one * Scales[i] * (1f + 0.05f * Mathf.Max(0, index - 4));
+        var sr = boss.GetComponent<SpriteRenderer>();
+        if (sr != null) sr.color = Tints[i];   // beyaz değilse BloodTint üzerine boyamaz
+        boss.name = DayNight.BossName(index);
+    }
+
+    public static Sprite Face(int index)
+    {
+        int i = Mathf.Clamp(index - 1, 0, Cells.Length - 1);
+        return SkillAssets.Get<Sprite>("bloodboss/" + (i + 1) + "/face");
     }
 }

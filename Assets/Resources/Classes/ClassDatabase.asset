@@ -176,7 +176,7 @@ MonoBehaviour:
     slowSeconds: 2
   - id: necromancer
     heroName: Vexis
-    title: NECROMANCER
+    title: NEKROMANT
     description: "\xD6l\xFCleri aya\u011Fa kald\u0131ran karanl\u0131k b\xFCy\xFCc\xFC.
       \u0130skelet ordusu onun yerine sava\u015F\u0131r."
     weapon: Lanetli kitap
@@ -282,7 +282,7 @@ MonoBehaviour:
     slowSeconds: 2
   - id: berserker
     heroName: Ulfric
-    title: BERSERKER
+    title: BARBAR
     description: "\xD6fkesiyle sava\u015Fan vah\u015Fi sava\u015F\xE7\u0131. Hasar
       ald\u0131k\xE7a g\xFC\xE7lenir, z\u0131rh giymez."
     weapon: "\xC7ift balta"

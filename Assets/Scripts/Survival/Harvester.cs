@@ -23,6 +23,15 @@ public class Harvester : MonoBehaviour
         { "TealRock",      new Kind { item = "stone", amount = 3, time = 1.8f, tree = false, tool = "pickaxe" } },
     };
 
+    // Çöl ve volkanda orman duvarı (PineSnow karosu) kaya: kazmayla taş verir
+    static readonly Kind biomeRock = new Kind { item = "stone", amount = 2, time = 1.5f, tree = false, tool = "pickaxe" };
+    static bool TryKind(string name, out Kind k)
+    {
+        string s = SceneManager.GetActiveScene().name;
+        if (name == "PineSnow" && (s == "DesertWorld" || s == "VolcanoWorld")) { k = biomeRock; return true; }
+        return table.TryGetValue(name, out k);
+    }
+
     static readonly Dictionary<string, Kind> pickups = new Dictionary<string, Kind>
     {
         { "FrostSprig",    new Kind { item = "stick",  amount = 1, pickup = true } },
@@ -87,7 +96,7 @@ public class Harvester : MonoBehaviour
             }
 
         var canvas = UIBuild.GetCanvas();
-        prompt = UIBuild.Text("HarvestPrompt", canvas.transform, null, 24, FontStyle.Normal, Color.white, TextAnchor.MiddleCenter);
+        prompt = UIBuild.BodyText("HarvestPrompt", canvas.transform, 24, Color.white, TextAnchor.MiddleCenter);
         prompt.horizontalOverflow = HorizontalWrapMode.Overflow;
         prompt.gameObject.AddComponent<Outline>().effectColor = Color.black;
         prompt.rectTransform.anchorMin = prompt.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
@@ -119,31 +128,31 @@ public class Harvester : MonoBehaviour
         if (kind.pickup)
         {
             Stop();
-            if (Input.GetKeyDown(KeyCode.E)) Pickup(cell, kind);
+            if (Input.GetKeyDown(Keybinds.Interact)) Pickup(cell, kind);
             Place(cell, kind, false, true);
             return;
         }
 
-        bool missingTool = !string.IsNullOrEmpty(kind.tool) && Bag.Count(kind.tool) == 0;
+        bool missingTool = !string.IsNullOrEmpty(kind.tool) && !InventoryController.Holding(kind.tool);
         if (missingTool)
         {
             Stop();
-            if (Input.GetKeyDown(KeyCode.E) && Time.time > nextToolNotice)
+            if (Input.GetKeyDown(Keybinds.Interact) && Time.time > nextToolNotice)
             {
                 nextToolNotice = Time.time + 2.5f;
-                Notice.Show(ItemDB.Name(kind.tool) + " gerekli! Yerden çalı çırpı ve çakıl topla, çantadan [I] üret.", 3.5f);
+                Notice.Show(Bag.Count(kind.tool) > 0 ? ItemDB.Name(kind.tool) + " elinde değil! Çantayı [I] aç, aleti alttaki bir slota sürükle ve o slotu seç." : ItemDB.Name(kind.tool) + " gerekli! Yerden çalı çırpı ve çakıl topla, çantadan [I] üret.", 3.5f);
             }
             Place(cell, kind, false, false);
             return;
         }
 
-        bool holding = Input.GetKey(KeyCode.E);
+        bool holding = Input.GetKey(Keybinds.Interact);
         if (holding)
         {
             Vector3 center = decor.GetCellCenterWorld(cell);
-            if (!string.IsNullOrEmpty(kind.tool)) swing.Begin(kind.tool, center.x - player.position.x);
+            if (!string.IsNullOrEmpty(kind.tool)) swing.Begin(InventoryController.HeldTool != "" ? InventoryController.HeldTool : kind.tool, center.x - player.position.x);
 
-            progress += Time.deltaTime / kind.time;
+            progress += Time.deltaTime / (kind.time * Consumables.ToolTimeMul(kind.tool));
             swingTimer += Time.deltaTime;
             // vuruş anı: aletin inişinin sonu
             if (swingTimer >= swingPeriod)
@@ -184,7 +193,7 @@ public class Harvester : MonoBehaviour
                 var sp = decor.GetSprite(c);
                 if (sp == null) continue;
                 Kind k;
-                if (!table.TryGetValue(sp.name, out k)) continue;
+                if (!TryKind(sp.name, out k)) continue;
                 float d = Vector2.Distance(pp, decor.GetCellCenterWorld(c) + new Vector3(0f, k.tree ? 0.2f : 0f, 0f));
                 if (d < bestD) { bestD = d; best = c; bestKind = k; onDetail = false; }
             }
@@ -348,7 +357,7 @@ public class Harvester : MonoBehaviour
         prompt.rectTransform.anchoredPosition = local;
         barBg.anchoredPosition = local + new Vector2(0f, -28f);
         if (kind.pickup) prompt.text = "[E] topla: " + ItemDB.Name(kind.item);
-        else if (!string.IsNullOrEmpty(kind.tool) && Bag.Count(kind.tool) == 0) prompt.text = "<color=#ff9a8a>" + ItemDB.Name(kind.tool) + " gerekli</color>";
+        else if (!string.IsNullOrEmpty(kind.tool) && !InventoryController.Holding(kind.tool)) prompt.text = "<color=#ff9a8a>" + ItemDB.Name(kind.tool) + (Bag.Count(kind.tool) > 0 ? " eline al" : " gerekli") + "</color>";
         else prompt.text = holding ? "" : (kind.item == "stick" ? "[E] basılı tut: topla" : kind.tree ? "[E] basılı tut: kes" : "[E] basılı tut: kır");
         barFill.rectTransform.sizeDelta = new Vector2((barBg.sizeDelta.x - 6f) * Mathf.Clamp01(progress), barFill.rectTransform.sizeDelta.y);
         Show(true, holding && !kind.pickup);

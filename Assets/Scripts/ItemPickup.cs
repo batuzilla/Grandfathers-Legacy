@@ -31,7 +31,7 @@ public class ItemPickup : MonoBehaviour
 
     void Update()
     {
-        if (playerInRange && Input.GetKeyDown(KeyCode.E))
+        if (playerInRange && Input.GetKeyDown(Keybinds.Interact))
         {
             bool added = InventoryController.Instance.AddItem(itemSprite);
             if (added)

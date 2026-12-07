@@ -139,7 +139,7 @@ public class GameOverUI : MonoBehaviour
         if (restartButton != null)
         {
             var label = restartButton.GetComponentInChildren<Text>();
-            if (label != null) label.text = win ? "YENİDEN OYNA  [R]" : "YENİDEN DENE  [R]";
+            if (label != null) label.text = win ? "YENİDEN OYNA  [R]" : SaveSystem.Exists(SaveSystem.CurrentSlot) ? "SON KAYITTAN  [R]" : "YENİDEN DENE  [R]";
         }
         panel.SetActive(true);
         Time.timeScale = 0f;
@@ -158,6 +158,9 @@ public class GameOverUI : MonoBehaviour
     void Restart()
     {
         Time.timeScale = 1f;
+        IsOver = false;
+        // Kayıt varsa son kayıttan devam; yoksa baştan
+        if (SaveSystem.Exists(SaveSystem.CurrentSlot) && SaveSystem.Load(SaveSystem.CurrentSlot)) return;
         GameState.NewGame();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }

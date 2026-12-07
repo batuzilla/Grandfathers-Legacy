@@ -39,7 +39,7 @@ public class ObjectivePointer : MonoBehaviour
         pointer.anchorMin = pointer.anchorMax = new Vector2(0.5f, 0.5f);
         pointer.sizeDelta = new Vector2(54f, 54f);
 
-        text = UIBuild.Text("Label", canvas.transform, null, 16, FontStyle.Normal, new Color(0.75f, 1f, 0.7f), TextAnchor.MiddleCenter);
+        text = UIBuild.BodyText("Label", canvas.transform, 19, new Color(0.75f, 1f, 0.7f), TextAnchor.MiddleCenter);
         text.text = label;
         text.gameObject.AddComponent<Outline>().effectColor = Color.black;
         text.rectTransform.anchorMin = text.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);

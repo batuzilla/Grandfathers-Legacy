@@ -56,7 +56,7 @@ public class BlacksmithArrival : MonoBehaviour
         var shooter = playerGo != null ? playerGo.GetComponent<BowShooter>() : null;
         var body = playerGo != null ? playerGo.GetComponent<Rigidbody2D>() : null;
         var animator = playerGo != null ? playerGo.GetComponent<Animator>() : null;
-        if (controller != null) controller.enabled = false;
+        /* diyalogda oyuncu yürüyebilir */
         if (shooter != null) shooter.enabled = false;
         if (body != null) body.linearVelocity = Vector2.zero;
         if (animator != null) animator.SetFloat("Speed", 0f);
@@ -252,6 +252,8 @@ public class Forge : MonoBehaviour
         if (!WeaponTier.Upgrade()) { Refresh(); return; }
         GameFx.Shake(0.1f);
         GameFx.HitSpark((Vector2)transform.position + new Vector2(2.4f, -1.4f), 0.6f);
+        Sfx.Play("anvil", 1f, 0.9f);
+        Sfx.Play("upgrade", 0.8f);
         Notice.Show("Yeni silah: " + WeaponTier.Current(PlayerClass.Current).name + "!");
         var inv = InventoryController.Instance;
         if (inv != null) inv.SendMessage("Refresh", SendMessageOptions.DontRequireReceiver);
@@ -265,6 +267,7 @@ public class Forge : MonoBehaviour
         {
             hammerAt = Time.time + Random.Range(1.2f, 2.2f);
             GameFx.HitSpark((Vector2)transform.position + new Vector2(2.4f, -1.35f), 0.25f);
+            Sfx.PlayAt("anvil", (Vector2)transform.position + new Vector2(2.4f, -1.35f), 10f, 0.45f, Random.Range(0.95f, 1.1f));
         }
         if (Time.time >= smokeAt)
         {
@@ -279,7 +282,7 @@ public class Forge : MonoBehaviour
         {
             prompt.enabled = false;
             if (Input.GetKeyDown(KeyCode.Escape)) { UIBlock.EscFrame = Time.frameCount; SetOpen(false); }
-            else if (Input.GetKeyDown(KeyCode.E) || !near) SetOpen(false);
+            else if (Input.GetKeyDown(Keybinds.Interact) || !near) SetOpen(false);
             else if (Time.frameCount % 15 == 0) Refresh();
             return;
         }
@@ -290,7 +293,7 @@ public class Forge : MonoBehaviour
         Vector2 sp = cam.WorldToScreenPoint(Spot + Vector2.up * 1.1f);
         float scale = prompt.canvas != null ? prompt.canvas.scaleFactor : 1f;
         prompt.rectTransform.anchoredPosition = sp / scale;
-        if (Input.GetKeyDown(KeyCode.E)) SetOpen(true);
+        if (Input.GetKeyDown(Keybinds.Interact)) SetOpen(true);
     }
 
     void OnDestroy() { UIBlock.SmithOpen = false; }

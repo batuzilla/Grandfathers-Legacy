@@ -63,6 +63,7 @@ public class PauseMenu : MonoBehaviour
     void ToMenu()
     {
         Time.timeScale = 1f;
+        SaveSystem.Save();
         SceneManager.LoadScene(menuScene);
     }
 }
